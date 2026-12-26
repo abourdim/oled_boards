@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Write README.md for every board folder, from the LAYOUTS in build_boards.py."""
+import csv
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(HERE, "build_boards.py"), encoding="utf-8").read()
+ns = {"__file__": os.path.join(HERE, "build_boards.py")}
+exec(src.split("name = sys.argv[1]")[0], ns)
+LAYOUTS = ns["LAYOUTS"]
+
+ABOUT = {
+    "face3": "Two eyes and a nose: a robot face from three screens.",
+    "face4": "Two eyes, a nose and a mouth: a full robot face from four screens.",
+    "grid4": "Four screens in a 2x2 square that act as one 256x128 display. "
+             "The bottom row is mounted upside down so the glass of all four "
+             "screens meets in the middle; turn it the right way up in "
+             "software (`setRotation(2)` in Adafruit_SSD1306, `rotate(True)` "
+             "or send 0xA0 0xC0 in MicroPython).",
+    "banner": "Four screens in a row: one 512x64 strip for scrolling text, "
+              "a name badge or a ticker.",
+    "clock": "One big digit per screen, HH:MM, with a colon printed between "
+             "the pairs and three buttons (SET, +, -) read over the same bus "
+             "by a PCF8574. There is no RTC on the board: the host keeps the "
+             "time (an ESP32-C3 can get it over WiFi with NTP).",
+    "dash": "Four gauges, each on its own screen, with a box printed under "
+            "each one to write what it shows (temperature, speed...).",
+    "macro": "Four screens, each above a 12 mm key, so every key shows its "
+             "own label or icon. The keys are read over the same bus by a "
+             "PCF8574.",
+    "robot8": "A whole robot head: eyebrows, eyes, cheeks, nose and mouth on "
+              "eight screens, driven by two switch chips at 0x70 and 0x72.",
+}
+
+
+def code(name, L):
+    chips = [b[2] for b in L["blocks"]]
+    mods = sorted(L["mods"], key=lambda m: (m[5], m[3]))
+    arr = ", ".join(f"{{0x{chips[m[5]]:02X}, {m[3]}}}" for m in mods)
+    py_arr = ", ".join(f"(0x{chips[m[5]]:02X}, {m[3]})" for m in mods)
+    names = ", ".join(f'"{m[0].lower()}"' for m in mods)
+    other = ""
+    if len(chips) > 1:
+        other = ("\n  // close the other switch so only one screen hears 0x3C\n"
+                 "  for (uint8_t a : SWITCHES) if (a != sw) {"
+                 " Wire.beginTransmission(a); Wire.write(0); "
+                 "Wire.endTransmission(); }")
+    sw_list = ", ".join(f"0x{a:02X}" for a in chips)
+    rot = ""
+    if any(m[4] for m in L["mods"]):
+        rot = ("\n    if (i >= 2) oled.setRotation(2);   "
+               "// bottom row is mounted upside down")
+    keys = ""
+    if L.get("keys"):
+        labels = ", ".join(k[0] for k in L["keys"])
+        keys = f"""
+Keys ({labels}) are on a PCF8574 at 0x20, pins P0..P{len(L['keys']) - 1}. A pressed key reads 0:
+
+```cpp
+uint8_t readKeys() {{                 // bit i set = key i pressed
+  Wire.requestFrom(0x20, 1);
+  return ~Wire.read() & 0x{(1 << len(L['keys'])) - 1:02X};
+}}
+// at start-up write 0xFF to 0x20 once so every pin is an input
+```
+"""
+    return f"""### Arduino / ESP32 (Adafruit_SSD1306)
+
+```cpp
+#include <Wire.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+const uint8_t SWITCHES[] = {{{sw_list}}};
+const uint8_t SCREENS[][2] = {{{arr}}};   // {{switch address, channel}}
+// {names}
+
+void pick(uint8_t i) {{
+  uint8_t sw = SCREENS[i][0];{other}
+  Wire.beginTransmission(sw);
+  Wire.write(1 << SCREENS[i][1]);
+  Wire.endTransmission();
+}}
+
+void setup() {{
+  Wire.begin();
+  for (uint8_t i = 0; i < {len(mods)}; i++) {{
+    pick(i);
+    oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);{rot}
+    oled.clearDisplay();
+    oled.setTextSize(2);
+    oled.setTextColor(SSD1306_WHITE);
+    oled.setCursor(0, 24);
+    oled.print(i + 1);
+    oled.display();
+  }}
+}}
+
+void loop() {{}}
+```
+{keys}
+### MicroPython (ESP32 / Pico, ssd1306.py driver)
+
+```python
+from machine import I2C, Pin
+import ssd1306
+
+i2c = I2C(0, scl=Pin(9), sda=Pin(8))        # your bus pins
+SWITCHES = [{sw_list}]
+SCREENS = [{py_arr}]                          # (switch, channel)
+
+def pick(i):
+    sw, ch = SCREENS[i]
+    for a in SWITCHES:
+        i2c.writeto(a, bytes([1 << ch if a == sw else 0]))
+
+oleds = []
+for i in range(len(SCREENS)):
+    pick(i)
+    o = ssd1306.SSD1306_I2C(128, 64, i2c)
+    o.text("screen %d" % (i + 1), 20, 28)
+    o.show()
+    oleds.append(o)
+# before drawing on screen i later: pick(i); oleds[i].show()
+```
+
+### micro:bit (MakeCode)
+
+```javascript
+function pick(sw: number, ch: number) {{
+    pins.i2cWriteNumber(sw, 1 << ch, NumberFormat.UInt8BE, false)
+}}
+// then use any SSD1306 extension at address 0x3C
+```
+"""
+
+
+for name, L in LAYOUTS.items():
+    d = os.path.join(HERE, L["folder"])
+    if not os.path.isdir(d):
+        continue
+    chips = [b[2] for b in L["blocks"]]
+    rows = []
+    for lab, _, _, ch, flipped, chip in sorted(L["mods"],
+                                               key=lambda m: (m[5], m[3])):
+        rows.append(f"| {lab.title()} | 0x{chips[chip]:02X} | {ch} | "
+                    f"0x{1 << ch:02X} |" + (" upside down |" if flipped
+                                             else " |"))
+    bom = list(csv.reader(open(os.path.join(d, "bom.csv"))))[1:]
+    parts = {}
+    for ref, val, fp, lcsc, note in bom:
+        if val.startswith("OLED"):
+            val = "OLED socket"
+        parts.setdefault((val, lcsc, note), []).append(ref)
+    plist = "\n".join(f"| {', '.join(refs)} | {v} | {lc} | {nt} |"
+                      for (v, lc, nt), refs in parts.items())
+    n = len(L["mods"])
+    title = L["title"].split("  ")[0].title().replace("Oled", "OLED")
+    sub = L["title"].split("  ")[1] if "  " in L["title"] else ""
+    md = f"""<p align="center">
+  <img src="../assets/logo_wdiy.svg" alt="workshop-diy" height="80">
+</p>
+
+# {title}{' - ' + sub if sub else ''}
+
+**powered by [workshop-diy.org](https://workshop-diy.org)**
+
+![top](top.png)
+
+{ABOUT[name]}
+
+{n} x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
+(4 wires). An NXP PCA9546A I2C switch{'es' if len(chips) > 1 else ''} at
+{' and '.join(f'0x{a:02X}' for a in chips)} connect{'' if len(chips) > 1 else 's'} one screen at a time: write one byte to
+the switch, then draw on 0x3C as usual.
+
+| Screen | Switch | Channel | Byte |   |
+|---|---|---|---|---|
+{chr(10).join(rows)}
+{'''
+Only one switch may be open at a time: write 0x00 to the other one.
+''' if len(chips) > 1 else ''}
+## Plug it in
+
+Two 4-pin plugs on the same bus. Use whichever matches your board:
+
+| Plug | Pin order | Plugs into |
+|---|---|---|
+| P1 OLED | GND VCC SCL SDA | any OLED socket: richa ESP32-C3 boards, micro:bit robot |
+| P2 SENS | VCC GND SCL SDA | a VL53L0X / GY-521 style sensor socket |
+
+The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
+there, so this board can hang off one of its channels.
+R1 and R2 (4k7 pull-ups) are optional: fit them only if the host has none.
+
+## Parts (all from the workshop stock)
+
+| Ref | Part | LCSC | Note |
+|---|---|---|---|
+{plist}
+
+The PCA9546A is a TSSOP-16 (0.65 mm pitch): use flux and a fine tip, or
+let JLCPCB assemble it.
+
+## Code
+
+{code(name, L)}
+## Check before ordering
+
+- Pin order of your modules: GND VCC SCL SDA (some batches swap GND/VCC).
+- Print the board 1:1 and lay a module on it: header and M2 holes must line
+  up (they use typical 0.96" module sizes: 27.3 x 27.8 mm, holes 1.9 mm in).
+- Have someone check the board before powering it.
+
+## Files
+
+- `oled_{name}.kicad_pcb`: KiCad 9 board
+- `gerbers.zip`: upload to a board maker
+- `bom.csv`: parts with LCSC numbers
+- `top.png`, `bottom.png`: renders
+
+Regenerate from the folder above: `./make_board.sh {name}`
+
+![bottom](bottom.png)
+
+---
+*{title} · powered by [workshop-diy.org](https://workshop-diy.org)*
+"""
+    open(os.path.join(d, "README.md"), "w", encoding="utf-8").write(md)
+    print("README", d)

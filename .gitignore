@@ -1,0 +1,9 @@
+*/gerbers/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.rpt
+*.log
+*.dsn
+*.ses
+__pycache__/
