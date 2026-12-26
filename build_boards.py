@@ -18,6 +18,12 @@ Boards (LAYOUTS below):
 Every board has two input plugs on the same bus:
     P1  OLED order    GND VCC SCL SDA  -> any OLED socket (richa, micro:bit robot)
     P2  sensor order  VCC GND SCL SDA  -> a VL53L0X / GY-521 style socket
+Plug-in version (NAME-plug, e.g. face3-plug): the board stands upright like the
+VL53L0X riser. P1/P2 become right-angle male headers (C91552) on the bottom
+edge, on the front with the screens; their pins point down into a straight
+4-pin socket on the host. The board is BAND mm taller; files go to
+<folder>/plug_in/.
+
 Switches sit at 0x70 (and 0x72), never 0x71: the micro:bit robot's own
 PCA9546A is at 0x71, so these boards can hang off it.
 
@@ -130,12 +136,22 @@ LAYOUTS = {
 
 name = sys.argv[1]
 mode = sys.argv[2]
-L = LAYOUTS[name]
+base, _, variant = name.partition("-")
+PLUG = variant == "plug"
+L = LAYOUTS[base]
+BAND = 7.0                  # plug strip added under the plug-in version
 W, H = L["W"], L["H"]
-DIR = os.path.join(HERE, L["folder"])
-os.makedirs(DIR, exist_ok=True)
-OUT = os.path.join(DIR, f"oled_{name}.kicad_pcb")
+H0 = H                      # bottom of the wired version's layout
+if PLUG:
+    H = H0 + BAND
+DIR = os.path.join(HERE, L["folder"], "plug_in" if PLUG else "")
+DIR = DIR.rstrip("/")
+OUT = os.path.join(DIR, f"oled_{base}{'_plug' if PLUG else ''}.kicad_pcb")
 BASE = OUT[:-len(".kicad_pcb")]
+if mode == "paths":
+    print(DIR, BASE)
+    sys.exit(0)
+os.makedirs(DIR, exist_ok=True)
 
 
 def mm(v):
@@ -384,6 +400,8 @@ for chip, (ux, uy, addr, plugs) in enumerate(L["blocks"]):
         place("Resistor_SMD", "R_0805_2012Metric", ref, "4k7", rx, uy + 5.0,
               rot=90, pad_nets={"1": "VCC", "2": sig}, lcsc="C17673",
               note="optional: fit only if the host has no I2C pull-ups")
+    if PLUG:
+        continue
     for ref, py, order, tag in [
             ("P1", uy + 9.5, ["GND", "VCC", "SCL", "SDA"], "OLED"),
             ("P2", uy + 15.5, ["VCC", "GND", "SCL", "SDA"], "SENS")]:
@@ -403,6 +421,39 @@ for chip, (ux, uy, addr, plugs) in enumerate(L["blocks"]):
         for i, s in enumerate(order):
             text(s, ux + (i - 1.5) * 2.54, py + 2.4, 0.8)
         text(tag, ux - 6.4, py, 0.8, bold=True, angle=90)
+
+# ---- Plug-in version: right-angle plugs on the bottom edge -----------------
+# Like the VL53L0X riser: pad row 3.54 mm above the edge, plastic body on the
+# front (screen side) resting on the host socket, pins pointing down past the
+# edge. Order read left to right seen from the front.
+if PLUG:
+    py = H - 3.54
+    for ref, xc, order, tag in [
+            ("P1", W / 2 - 6.35, ["GND", "VCC", "SCL", "SDA"], "OLED"),
+            ("P2", W / 2 + 6.35, ["VCC", "GND", "SCL", "SDA"], "SENS")]:
+        j = place("Connector_PinHeader_2.54mm",
+                  "PinHeader_1x04_P2.54mm_Horizontal", ref, f"PLUG {tag}",
+                  xc, py, rot=270, hide_ref=True,      # pin 1 lands right
+                  pad_nets={str(4 - i): s for i, s in enumerate(order)},
+                  lcsc="C91552",
+                  note=f"right-angle male header 1x4, pins down ({tag} order)")
+        p1, p4 = pad_xy(j, "1"), pad_xy(j, "4")
+        assert abs(p1[1] - p4[1]) < 0.01, "pads not in a row"
+        cy = j.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        assert pcbnew.ToMM(cy.GetBottom()) - OY > H + 3, "pins not down"
+        if p1[0] < p4[0]:   # nets were assigned from the right-hand end
+            raise SystemExit("pin 1 is on the left: fix the net order")
+        q = j.GetPosition()
+        j.SetPosition(pcbnew.VECTOR2I(q.x + mm(xc - (p1[0] + p4[0]) / 2),
+                                      q.y))
+        for g in list(j.GraphicalItems()):      # its outline crosses the edge
+            if g.GetLayer() == pcbnew.F_SilkS:
+                j.Remove(g)
+        for i, s_ in enumerate(order):
+            text(s_, xc + (i - 1.5) * 2.54, py - 2.3, 0.8)
+        text(tag, xc, py - 3.6, 0.8, bold=True)
+    text("plug ONE into a straight 4-pin socket, screens facing out",
+         W / 2, H - 1.5, 0.8, layer=pcbnew.B_SilkS)
 
 # ---- Keys on a PCF8574 (0x20) ------------------------------------------------
 if L.get("keys"):
@@ -506,7 +557,8 @@ text("powered by", lx, ly + lh / 2 + 1.6, 0.9, bold=True)
 text("workshop-diy.org", lx, ly + lh / 2 + 3.0, 0.9, bold=True)
 
 # ---- Labels ------------------------------------------------------------------
-text(L["title"], W / 2, 1.6, 1.0, bold=True)
+text(L["title"] + ("  (plug-in)" if PLUG else ""), W / 2, 1.6, 1.0,
+     bold=True)
 if L.get("table"):
     tx, ty, lines = L["table"]
     for i, s in enumerate(lines):
@@ -515,10 +567,10 @@ else:
     a = addr_txt(0)
     sel = "  ".join(f"0x{1 << m[3]:02X} {m[0].lower()}"
                     for m in sorted(L["mods"], key=lambda m: m[3]))
-    text(f"write {a} <- " + sel, W / 2, H - 1.6, 0.8, layer=pcbnew.B_SilkS)
+    text(f"write {a} <- " + sel, W / 2, H0 - 1.6, 0.8, layer=pcbnew.B_SilkS)
     if L.get("keys"):
         text("keys: PCF8574 @0x20, read P0..P3, 0 = pressed",
-             W / 2, H - 3.2, 0.8, layer=pcbnew.B_SilkS)
+             W / 2, H0 - 3.2, 0.8, layer=pcbnew.B_SilkS)
 
 board.Save(OUT)
 board = pcbnew.LoadBoard(OUT)

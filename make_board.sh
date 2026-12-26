@@ -7,8 +7,8 @@ FR=${FR:-$HOME/.local/share/kicad/9.0/3rdparty/plugins/app_freerouting_kicad-plu
 CORE=${CORE:-2}
 Q() { python3 build_boards.py "$@" 2>&1 | grep -v -E "Debug|leak|destructor"; }
 Q $N build
-D=$(python3 -c "import re;print(re.search(r'\"$N\": dict\(\s*folder=\"([^\"]+)\"',open('build_boards.py').read()).group(1))")
-B=$D/oled_$N
+read D B < <(python3 build_boards.py $N paths 2>/dev/null | tail -1)
+D=${D#$PWD/}; B=${B#$PWD/}
 nice -n 19 taskset -c $CORE java -Xmx1g -jar $FR -de $B.dsn -do $B.ses -mp 20 --gui.enabled=false > $D/fr.log 2>&1
 grep -o "incomplete connections: [0-9]*, clearance violations: [0-9]*" $D/fr.log | tail -1
 Q $N finish

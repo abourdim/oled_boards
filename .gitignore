@@ -1,4 +1,4 @@
-*/gerbers/
+**/gerbers/
 *.kicad_prl
 *-backups/
 fp-info-cache

@@ -37,6 +37,31 @@ The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
 there, so this board can hang off one of its channels.
 R1 and R2 (4k7 pull-ups) are optional: fit them only if the host has none.
 
+## Plug-in version (stands up like the VL53L0X riser)
+
+![plug-in version](plug_in/top.png)
+
+`plug_in/` holds a second version of this board that needs no wires.
+It is 7 mm taller: P1 and P2 become **right-angle male headers** (1x4,
+C91552, in stock) on the bottom edge, on the front with the screens. Their
+pins point down into a **straight 4-pin female socket** on the host and the
+plastic body rests on the socket top, exactly like the VL53L0X riser. The
+board then stands upright behind the socket, screens facing forward.
+
+| Plug | Left to right, seen from the screens | Plugs into |
+|---|---|---|
+| P1 OLED | GND VCC SCL SDA | a straight OLED socket |
+| P2 SENS | VCC GND SCL SDA | the VL53L0X riser socket: richa "VL53L0X raised", micro:bit robot J23 (VIN end; its last 2 pins stay empty) |
+
+- Fit **one** plug only, the one that matches your socket, and check the
+  order against the host's silkscreen before powering.
+- The pins are numbered from the right (pin 1 = SDA): a right-angle header
+  on the front can only point down that way. The nets follow the order above.
+- A tall board is a lever on 4 pins: screw or tie it to the
+  chassis through the M3 corner holes.
+- Files: `plug_in/oled_grid4_plug.kicad_pcb`, `plug_in/gerbers.zip`,
+  `plug_in/bom.csv`, renders. Regenerate: `./make_board.sh grid4-plug`
+
 ## Parts (all from the workshop stock)
 
 | Ref | Part | LCSC | Note |

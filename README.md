@@ -66,10 +66,31 @@ Every board has two 4-pin plugs on the same bus:
 The switches use 0x70 and 0x72, never 0x71, where the micro:bit robot's own
 PCA9546A sits.
 
+## Plug-in versions
+
+Every board also comes as a plug-in version, in its `plug_in/` folder. It
+stands upright like the VL53L0X riser: P1 and P2 become right-angle male
+headers (C91552) on the bottom edge, pins pointing down into a straight
+4-pin socket on the host, so no wires are needed. The board is 7 mm taller.
+Fit one plug only, check the pin order against the host's silkscreen, and
+screw or tie tall boards to the chassis through the M3 corner holes.
+
+| Board | Plug-in version |
+|---|---|
+| Face 3 | [face3_eyes_nose/plug_in](face3_eyes_nose/plug_in) |
+| Face 4 | [face4_eyes_nose_mouth/plug_in](face4_eyes_nose_mouth/plug_in) |
+| Big display | [grid4_big_display/plug_in](grid4_big_display/plug_in) |
+| Banner | [banner_1x4/plug_in](banner_1x4/plug_in) |
+| Clock | [clock_4digit/plug_in](clock_4digit/plug_in) |
+| Dashboard | [dashboard_4gauge/plug_in](dashboard_4gauge/plug_in) |
+| Macro pad | [macropad_4key/plug_in](macropad_4key/plug_in) |
+| Robot head | [robot_head_8/plug_in](robot_head_8/plug_in) |
+
 ## Build
 
 ```bash
 ./make_board.sh face3      # place, autoroute (Freerouting), pour GND, DRC
+./make_board.sh face3-plug # the plug-in version, into face3_eyes_nose/plug_in
 ./export_all.sh            # Gerbers + renders for every board
 python3 make_readme.py     # per-board READMEs
 ```
