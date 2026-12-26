@@ -10,7 +10,7 @@
 
 Four screens in a row: one 512x64 strip for scrolling text, a name badge or a ticker.
 
-**See it animated:** open [`../animation/index.html#banner`](../animation/index.html#banner) in a browser.
+**See it animated:** [live simulator](https://abourdim.github.io/oled_boards/animation/#banner).
 
 4 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch at

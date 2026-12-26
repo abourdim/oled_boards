@@ -10,7 +10,7 @@
 
 Two eyes and a nose: a robot face from three screens.
 
-**See it animated:** open [`../animation/index.html#face-3`](../animation/index.html#face-3) in a browser.
+**See it animated:** [live simulator](https://abourdim.github.io/oled_boards/animation/#face-3).
 
 3 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch at

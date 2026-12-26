@@ -39,8 +39,8 @@ workshop stock.
 
 ## See them animated
 
-[`animation/index.html`](animation/index.html) is a live simulator of all eight
-boards: open it in a browser (download the repo, or one file, and double-click it).
+**[Open the live simulator](https://abourdim.github.io/oled_boards/animation/)**
+([`animation/index.html`](animation/index.html)) shows all eight boards running.
 Pick a board and a demo: robot expressions, starfield and Pong on the 2x2
 display, scrolling text on the banner, a working clock with clickable buttons,
 live gauges, a macro pad with clickable keys. Every screen redraws only as fast

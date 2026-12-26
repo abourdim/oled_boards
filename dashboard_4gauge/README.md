@@ -10,7 +10,7 @@
 
 Four gauges, each on its own screen, with a box printed under each one to write what it shows (temperature, speed...).
 
-**See it animated:** open [`../animation/index.html#dashboard`](../animation/index.html#dashboard) in a browser.
+**See it animated:** [live simulator](https://abourdim.github.io/oled_boards/animation/#dashboard).
 
 4 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch at

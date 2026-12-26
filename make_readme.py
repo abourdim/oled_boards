@@ -172,7 +172,7 @@ for name, L in LAYOUTS.items():
 
 {ABOUT[name]}
 
-**See it animated:** open [`../animation/index.html#{ANIM[name]}`](../animation/index.html#{ANIM[name]}) in a browser.
+**See it animated:** [live simulator](https://abourdim.github.io/oled_boards/animation/#{ANIM[name]}).
 
 {n} x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch{'es' if len(chips) > 1 else ''} at

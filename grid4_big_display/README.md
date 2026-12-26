@@ -10,7 +10,7 @@
 
 Four screens in a 2x2 square that act as one 256x128 display. The bottom row is mounted upside down so the glass of all four screens meets in the middle; turn it the right way up in software (`setRotation(2)` in Adafruit_SSD1306, `rotate(True)` or send 0xA0 0xC0 in MicroPython).
 
-**See it animated:** open [`../animation/index.html#big-display`](../animation/index.html#big-display) in a browser.
+**See it animated:** [live simulator](https://abourdim.github.io/oled_boards/animation/#big-display).
 
 4 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch at
