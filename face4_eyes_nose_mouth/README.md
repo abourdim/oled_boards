@@ -10,6 +10,8 @@
 
 Two eyes, a nose and a mouth: a full robot face from four screens.
 
+**See it animated:** open [`../animation/index.html#face-4`](../animation/index.html#face-4) in a browser.
+
 4 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch at
 0x70 connects one screen at a time: write one byte to

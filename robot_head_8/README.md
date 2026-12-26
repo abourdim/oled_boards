@@ -10,6 +10,8 @@
 
 A whole robot head: eyebrows, eyes, cheeks, nose and mouth on eight screens, driven by two switch chips at 0x70 and 0x72.
 
+**See it animated:** open [`../animation/index.html#robot-head`](../animation/index.html#robot-head) in a browser.
+
 8 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switches at
 0x70 and 0x72 connect one screen at a time: write one byte to

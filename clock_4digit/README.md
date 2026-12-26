@@ -10,6 +10,8 @@
 
 One big digit per screen, HH:MM, with a colon printed between the pairs and three buttons (SET, +, -) read over the same bus by a PCF8574. There is no RTC on the board: the host keeps the time (an ESP32-C3 can get it over WiFi with NTP).
 
+**See it animated:** open [`../animation/index.html#clock`](../animation/index.html#clock) in a browser.
+
 4 x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch at
 0x70 connects one screen at a time: write one byte to

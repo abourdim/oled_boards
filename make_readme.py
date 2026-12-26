@@ -9,6 +9,9 @@ ns = {"__file__": os.path.join(HERE, "build_boards.py")}
 exec(src.split("name = sys.argv[1]")[0], ns)
 LAYOUTS = ns["LAYOUTS"]
 
+ANIM = {"face3": "face-3", "face4": "face-4", "grid4": "big-display", "banner": "banner",
+        "clock": "clock", "dash": "dashboard", "macro": "macro-pad", "robot8": "robot-head"}
+
 ABOUT = {
     "face3": "Two eyes and a nose: a robot face from three screens.",
     "face4": "Two eyes, a nose and a mouth: a full robot face from four screens.",
@@ -168,6 +171,8 @@ for name, L in LAYOUTS.items():
 ![top](top.png)
 
 {ABOUT[name]}
+
+**See it animated:** open [`../animation/index.html#{ANIM[name]}`](../animation/index.html#{ANIM[name]}) in a browser.
 
 {n} x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch{'es' if len(chips) > 1 else ''} at

@@ -37,6 +37,16 @@ workshop stock.
   <img src="macropad_4key/top.png" width="49%">
 </p>
 
+## See them animated
+
+[`animation/index.html`](animation/index.html) is a live simulator of all eight
+boards: open it in a browser (download the repo, or one file, and double-click it).
+Pick a board and a demo: robot expressions, starfield and Pong on the 2x2
+display, scrolling text on the banner, a working clock with clickable buttons,
+live gauges, a macro pad with clickable keys. Every screen redraws only as fast
+as a real I2C bus can send it, so you can judge how smooth each board will be
+at 100 kHz, 400 kHz or 1 MHz before building it.
+
 ## How it works
 
 Write one byte to the switch, then draw on 0x3C as usual:

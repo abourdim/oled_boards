@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLED boards animation</title>
+<meta name="claude:search" content="Live simulators of eight circuit boards that carry several 128x64 monochrome OLED screens on one I2C bus: robot faces, a robot head, a 2x2 big display, a scrolling banner, a big-digit clock, a gauge dashboard and a macro pad. Pick a board and a demo, click its buttons and keys, and watch each screen refresh only as fast as the bus allows. An emulator and preview tool, like a display simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2ee,#0f1411);--ink:light-dark(#121a15,#e6eee8);--soft:light-dark(#56665c,#9aaba0);--panel:light-dark(#ffffff,#172019);--line:light-dark(#d4ddd6,#28342c);--acc:#1f9fe0;--accink:#fff;--pcb:#2c4f33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-bottom:14px}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header p{color:var(--soft);margin:10px 0 0;max-width:66ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x proximity}
+.tabs button{flex:none;scroll-snap-align:start}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.board{position:relative;width:100%;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.board canvas{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;background:#05070a;pointer-events:none}
+.board .key{cursor:pointer}
+.board .key:hover rect{stroke:var(--acc);stroke-width:.5}
+.panel{display:grid;gap:20px}
+.grp h3{font:600 14px/1.2 Inter,sans-serif;color:var(--soft);margin:0 0 8px}
+.btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+button,.seg label{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 12px}
+button:hover,.seg label:hover{border-color:var(--acc)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button:focus-visible,.seg input:focus-visible+label,#auto:focus-visible,#txt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center}
+.seg input:checked+label{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.auto{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+#auto{width:22px;height:22px;accent-color:var(--acc)}
+#txt{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.big{font-size:clamp(24px,3vw,34px);font-weight:700}
+.stat span{display:block;font-size:13px;color:var(--soft)}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:5px}
+.row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--soft);margin:6px 0 0}
+.low{background:var(--pcb);color:#e9f3ea}
+.low h2{color:#fff}
+.low p{color:#c9dccb}
+.cmp{display:grid;gap:12px;margin:8px 0 18px}
+.cmp .row{grid-template-columns:7em minmax(0,1fr) 9.5em;font-size:15px;color:#e9f3ea}
+.cmp .bar{height:18px;border-radius:6px;background:#1d3823}
+.cmp .bar i{border-radius:6px}
+.cmp .warn i{background:#e0642f}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts p{margin:4px 0 0}
+.facts strong{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px}
+footer{font-size:14px;color:var(--soft)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1 id="title">OLED boards, animated</h1>
+  <p id="about">Eight boards that run several 128x64 OLED screens from one I2C bus. Every screen redraws only as fast as the bus can really send it.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div></header>
+
+<main class="band"><div class="wrap stage">
+  <div class="board" id="board"></div>
+  <div class="panel">
+    <div class="grp">
+      <h3 id="optsTitle">Demo</h3>
+      <div class="btns" id="opts"></div>
+      <input id="txt" type="text" maxlength="80" aria-label="Banner text" hidden>
+      <label class="auto" id="autoWrap"><input type="checkbox" id="auto" checked> <span id="autoLabel">Auto demo</span></label>
+    </div>
+    <div class="grp">
+      <h3>Screen colour</h3>
+      <div class="seg" id="colours"></div>
+    </div>
+    <div class="grp">
+      <h3>I2C bus speed</h3>
+      <div class="seg" id="speeds"></div>
+      <p class="note" id="specnote">PCA9546A and SSD1306 are rated for 400 kHz.</p>
+    </div>
+    <div class="grp">
+      <h3>Live bus</h3>
+      <div class="stats">
+        <div class="stat"><div class="big" id="sUps">0</div><span>screen updates / s</span></div>
+        <div class="stat"><div class="big" id="sLoad">0%</div><span>bus busy</span></div>
+        <div class="stat"><div class="big" id="sFull">0 ms</div><span id="sFullL">to redraw all</span></div>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>Refreshes per second, each screen</h3>
+      <div class="rows" id="per"></div>
+      <p class="note">Simulated. Screen sizes are those of typical 0.96" modules; dashboard values are made up.</p>
+    </div>
+  </div>
+</div></main>
+
+<section class="band low"><div class="wrap">
+  <h2 id="smoothT">How smooth can it be?</h2>
+  <p style="margin:0 0 6px;max-width:66ch">One full 128x64 screen is 1024 bytes. Sending it, plus one byte to the switch, takes about 23 ms at 400 kHz. Redrawing every screen of this board:</p>
+  <div class="cmp" id="cmp"></div>
+  <div class="facts">
+    <div><strong>Send only what changes</strong><p>A blink touches 2 screens, a clock digit 1. The simulator skips screens that did not change, so calm content runs fast.</p></div>
+    <div><strong>Full-screen motion splits the bus</strong><p>Scrolling text, plasma or a starfield change every screen at once: the bus is shared, so each screen gets a slice and tiles update one after another.</p></div>
+    <div><strong>Faster needs partial updates</strong><p>The SSD1306 takes part of its memory (one 8-row page or a column range). Redrawing only the moving rows cuts each update to a fraction of 1024 bytes.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  Boards: <a href="https://github.com/abourdim/oled_boards">abourdim/oled_boards</a> · powered by <a href="https://workshop-diy.org">workshop-diy.org</a>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const MW = 27.3, MH = 27.8, AX = 2.78, AY = 7.0, AW = 21.74, AH = 10.87;
+const FACE_EXPR = ["Neutral", "Happy", "Sad", "Angry", "Surprised", "Sleepy", "Love", "Dizzy", "Talking"];
+
+// mods: [label, x, y, flipped, switch, channel, part, side]
+const BOARDS = {
+  "face-3": { name: "Face 3", W: 72, H: 68, scene: "face", block: [61, 41.5], logo: [11.2, 45.5, 17],
+    about: "Two eyes and a nose on 3 screens.",
+    mods: [["Left eye", 7, 4, 0, 0x70, 1, "eye", "L"], ["Right eye", 37.7, 4, 0, 0x70, 0, "eye", "R"],
+      ["Nose", 22.35, 35.8, 0, 0x70, 2, "nose", "C"]] },
+  "face-4": { name: "Face 4", W: 72, H: 99, scene: "face", block: [61, 41.5], logo: [11.2, 45.5, 17],
+    about: "Two eyes, a nose and a mouth on 4 screens.",
+    mods: [["Left eye", 7, 4, 0, 0x70, 1, "eye", "L"], ["Right eye", 37.7, 4, 0, 0x70, 0, "eye", "R"],
+      ["Nose", 22.35, 35.8, 0, 0x70, 2, "nose", "C"], ["Mouth", 22.35, 66.6, 0, 0x70, 3, "mouth", "C"]] },
+  "robot-head": { name: "Robot head", W: 103, H: 128.5, scene: "face", block: [51.5, 43.8], block2: [20.5, 108], logo: [51.5, 13, 20],
+    about: "Brows, eyes, cheeks, nose and mouth on 8 screens, through two switches at 0x70 and 0x72.",
+    mods: [["Left brow", 7.5, 4, 0, 0x70, 0, "brow", "L"], ["Right brow", 68.1, 4, 0, 0x70, 1, "brow", "R"],
+      ["Left eye", 7.5, 34.8, 0, 0x70, 2, "eye", "L"], ["Right eye", 68.1, 34.8, 0, 0x70, 3, "eye", "R"],
+      ["Left cheek", 7.5, 65.6, 0, 0x72, 0, "cheek", "L"], ["Nose", 37.8, 65.6, 0, 0x72, 1, "nose", "C"],
+      ["Right cheek", 68.1, 65.6, 0, 0x72, 2, "cheek", "R"], ["Mouth", 37.8, 96.4, 0, 0x72, 3, "mouth", "C"]] },
+  "big-display": { name: "2x2 display", W: 87, H: 65.5, scene: "grid", block: [75, 17], logo: [75, 46, 15],
+    about: "Four screens as one 256x128 display. The bottom row is mounted upside down so the glass meets in the middle; software turns it the right way up.",
+    mods: [["Top left", 7.5, 4, 0, 0x70, 0], ["Top right", 36.3, 4, 0, 0x70, 1],
+      ["Bottom left", 7.5, 33.3, 1, 0x70, 2], ["Bottom right", 36.3, 33.3, 1, 0x70, 3]] },
+  "banner": { name: "Banner", W: 159, H: 38, scene: "banner", block: [148, 13], logo: [11.5, 13, 16],
+    about: "Four screens in a row: one 512x64 strip.",
+    mods: [0, 1, 2, 3].map(i => [`Part ${i + 1}`, 23 + i * 28.8, 4, 0, 0x70, i]) },
+  "clock": { name: "Clock", W: 166, H: 48, scene: "clock", block: [154.5, 13], logo: [11.5, 13, 16],
+    about: "One big digit per screen. Click SET, + and - on the board: SET changes mode, + and - start, stop or set.",
+    colon: [83.35, 13, 22], keys: [["SET", 63.35, 40.5, 6], ["+", 83.35, 40.5, 6], ["-", 103.35, 40.5, 6]], expander: [126, 40.5, 1],
+    mods: [["Hours 1", 23, 4, 0, 0x70, 0], ["Hours 2", 51.8, 4, 0, 0x70, 1], ["Minutes 1", 87.6, 4, 0, 0x70, 2], ["Minutes 2", 116.4, 4, 0, 0x70, 3]] },
+  "dashboard": { name: "Dashboard", W: 88, H: 78, scene: "dash", block: [76.8, 20], logo: [76.8, 52, 15], boxes: ["temperature", "humidity", "speed", "battery"],
+    about: "Four gauges, each with a box printed under it to write what it shows.",
+    mods: [["Gauge 1", 7.5, 4, 0, 0x70, 0], ["Gauge 2", 38.3, 4, 0, 0x70, 1], ["Gauge 3", 7.5, 40.5, 0, 0x70, 2], ["Gauge 4", 38.3, 40.5, 0, 0x70, 3]] },
+  "macro-pad": { name: "Macro pad", W: 148, H: 52, scene: "macro", block: [137, 13], logo: [137, 41.5, 14],
+    about: "Four screens, each above a 12 mm key. Click a key on the board: its screen changes.",
+    keys: [0, 1, 2, 3].map(i => [`K${i + 1}`, 21.15 + i * 30.3, 41.5, 12]), expander: [66.6, 41.5, 0],
+    mods: [0, 1, 2, 3].map(i => [`Key ${i + 1}`, 7.5 + i * 30.3, 4, 0, 0x70, i]) }
+};
+const IDS = Object.keys(BOARDS);
+
+// ---------------------------------------------------------------- board SVG
+const T = (x, y, s, txt, extra = "") => `<text x="${x}" y="${y}" font-size="${s}" fill="#f3f6f2" text-anchor="middle" font-family="Inter,sans-serif" ${extra}>${txt}</text>`;
+const pins = (x, y) => [0, 1, 2, 3].map(i => `<rect x="${x + (i - 1.5) * 2.54 - .8}" y="${y - .8}" width="1.6" height="1.6" rx=".3" fill="#d9b44a"/>`).join("");
+const chip = (x, y, w, h, n, label) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx=".3" fill="#16181a"/>` +
+  Array.from({ length: n }, (_, i) => { const yy = y - h / 2 + .3 + i * (h - .6) / (n - 1) - .17; return `<rect x="${x - w / 2 - 1}" y="${yy}" width="1" height=".35" fill="#cfd3d6"/><rect x="${x + w / 2}" y="${yy}" width="1" height=".35" fill="#cfd3d6"/>`; }).join("") +
+  (label ? T(x, y - h / 2 - 1.3, 1.5, label) : "");
+function boardSVG(B) {
+  const { W, H } = B;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-label="${B.name} board">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6442"/><stop offset="1" stop-color="#25452c"/></linearGradient></defs>
+<rect width="${W}" height="${H}" rx="3" fill="url(#g)"/>
+<rect x=".4" y=".4" width="${W - .8}" height="${H - .8}" rx="2.7" fill="none" stroke="#5c8a63" stroke-width=".25" opacity=".6"/>`;
+  for (const [x, y] of [[3.5, 3.5], [W - 3.5, 3.5], [3.5, H - 3.5], [W - 3.5, H - 3.5]])
+    s += `<circle cx="${x}" cy="${y}" r="2.6" fill="#d4d8cf"/><circle cx="${x}" cy="${y}" r="1.6" fill="#0d110e"/>`;
+  s += T(W / 2, 1.9, 1.5, `OLED ${B.name.toUpperCase()}`, 'font-weight="700"');
+  for (const [i, bl] of [[0, B.block], [1, B.block2]]) {
+    if (!bl) continue;
+    const [x, y] = bl;
+    s += chip(x, y, 4.4, 5, 8, `PCA9546A ${i ? "0x72" : "0x70"}`);
+    if (!i) s += pins(x, y + 9.5) + pins(x, y + 15.5) + T(x - 7, y + 10, 1.3, "OLED") + T(x - 7, y + 16, 1.3, "SENS");
+  }
+  const [lx, ly, lw] = B.logo;
+  s += T(lx, ly, lw * .19, "WORKSHOP DIY", 'font-weight="700" font-family="Space Grotesk,Inter,sans-serif"') + T(lx, ly + lw * .2, lw * .085, "powered by workshop-diy.org");
+  if (B.colon) for (const y of [B.colon[1], B.colon[2]]) s += `<circle cx="${B.colon[0]}" cy="${y}" r="1.2" fill="#f3f6f2"/>`;
+  if (B.expander) {
+    const [x, y, r] = B.expander;
+    if (!r) s += chip(x, y, 4, 10, 8, "PCF8574 0x20");
+    else s += `<rect x="${x - 5}" y="${y - 2}" width="10" height="4" rx=".3" fill="#16181a"/>` +
+      Array.from({ length: 8 }, (_, i) => `<rect x="${x - 4.6 + i * 1.27}" y="${y - 3}" width=".4" height="1" fill="#cfd3d6"/><rect x="${x - 4.6 + i * 1.27}" y="${y + 2}" width=".4" height="1" fill="#cfd3d6"/>`).join("") +
+      T(x, y - 3.8, 1.3, "PCF8574 0x20");
+  }
+  (B.keys || []).forEach(([lab, x, y, size], i) => {
+    const h = size / 2, cap = size === 12 ? 4.6 : 1.9;
+    s += `<g class="key" data-k="${i}" role="button" tabindex="0" aria-label="Key ${lab}"><rect x="${x - h}" y="${y - h}" width="${size}" height="${size}" rx=".6" fill="${size === 12 ? "#d9dcd6" : "#2b2d2e"}"/>
+<circle cx="${x}" cy="${y}" r="${cap}" fill="${size === 12 ? "#1e2124" : "#101214"}" class="cap"/>` +
+      (size === 12 ? "" : [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<circle cx="${x + a * 3.25}" cy="${y + b * 2.25}" r=".7" fill="#d9b44a"/>`).join("")) +
+      `</g>` + T(x, y + h + 2.2, size === 12 ? 1.8 : 1.6, lab, 'font-weight="700"');
+  });
+  B.mods.forEach(([label, x, y, flip, sw, ch], i) => {
+    const gy = flip ? y + MH - 4.4 - 19.3 : y + 4.4;
+    s += `<rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx=".6" fill="#163056"/>` +
+      [[1.9, 1.9], [MW - 1.9, 1.9], [1.9, MH - 1.9], [MW - 1.9, MH - 1.9]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="1.1" fill="#c8ccc4"/><circle cx="${x + a}" cy="${y + b}" r=".75" fill="#20261f"/>`).join("") +
+      pins(x + MW / 2, flip ? y + MH - 1.6 : y + 1.6) +
+      `<rect x="${x + .3}" y="${gy}" width="${MW - .6}" height="19.3" rx=".5" fill="#0b0d10"/>` +
+      `<text x="${x + MW / 2}" y="${flip ? gy + 2.2 : gy + 17}" font-size="1.5" fill="#8b95a3" text-anchor="middle" font-family="Inter,sans-serif">${label} · 0x${sw.toString(16)} ch${ch}${flip ? " · upside down" : ""}</text>`;
+    if (B.boxes) s += `<rect x="${x + 1}" y="${y + MH + .8}" width="${MW - 2}" height="4.5" fill="none" stroke="#f3f6f2" stroke-width=".25"/>` +
+      `<text x="${x + MW / 2}" y="${y + MH + 4.1}" font-size="2.4" fill="#f3f6f2" text-anchor="middle" font-style="italic" font-family="Inter,sans-serif">${B.boxes[i]}</text>`;
+  });
+  return s + "</svg>";
+}
+
+// ---------------------------------------------------------------- drawing kit
+const W1 = "#fff", B0 = "#000";
+const rr = (c, x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); };
+const heart = (c, x, y, s) => {
+  c.beginPath(); c.moveTo(x, y + .3 * s);
+  c.bezierCurveTo(x, y, x - .5 * s, y, x - .5 * s, y + .3 * s);
+  c.bezierCurveTo(x - .5 * s, y + .6 * s, x, y + .75 * s, x, y + s);
+  c.bezierCurveTo(x, y + .75 * s, x + .5 * s, y + .6 * s, x + .5 * s, y + .3 * s);
+  c.bezierCurveTo(x + .5 * s, y, x, y, x, y + .3 * s); c.fill();
+};
+const star = (c, x, y, r) => {
+  c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+  c.closePath(); c.fill();
+};
+const txt = (c, s, x, y, size, weight = 700, align = "center") => {
+  c.font = `${weight} ${size}px Inter, Arial, sans-serif`; c.textAlign = align; c.textBaseline = "middle"; c.fillText(s, x, y);
+};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------------------------------------------------------------- face scene
+const BASE = { open: 1, size: 1, happy: 0, angry: 0, sad: 0, heart: 0, spiral: 0, lookY: 0,
+  browY: 0, browAng: 0, browCurve: .3, blush: 0, tears: 0, vein: 0, zzz: 0, hearts: 0, stars: 0, excl: 0,
+  wiggle: 0, flare: 0, bubble: 0, curve: .15, mopen: 0, mw: 1, teeth: 0, wave: 0, talk: 0, look: 1 };
+const EXPR = {
+  Neutral: { wiggle: .3 },
+  Happy: { happy: 1, browY: -.5, browAng: -.3, blush: .7, curve: 1, mopen: .45, look: 0 },
+  Sad: { sad: 1, open: .8, lookY: .7, browAng: -.9, browY: -.2, tears: 1, curve: -.85, mw: .8, look: 0 },
+  Angry: { angry: 1, open: .85, browAng: 1, browY: .35, browCurve: 0, vein: 1, flare: 1, teeth: 1, look: 0 },
+  Surprised: { size: 1.25, browY: -1.25, browCurve: 1, excl: 1, curve: 0, mopen: 1, mw: .45, look: 0 },
+  Sleepy: { open: .1, browY: .45, browAng: -.2, zzz: 1, bubble: 1, curve: .05, mopen: .12, mw: .6, look: 0 },
+  Love: { heart: 1, browY: -.4, browAng: -.4, blush: 1, hearts: 1, curve: .85, mopen: .2, look: 0 },
+  Dizzy: { spiral: 1, browY: -.3, browCurve: -.4, stars: 1, wave: 1, curve: 0, look: 0 },
+  Talking: { talk: 1, curve: .3, blush: .2, look: .6 }
+};
+const cur = { ...BASE }; let target = { ...BASE };
+let blink = 1, nextBlink = 2, lookX = 0, lookYi = 0, lookT = 0, talkV = 0, lookTarget = [0, 0];
+
+function drawEye(c, p, mirror, t) {
+  const lx = (lookX * p.look) * (mirror ? -1 : 1);
+  const cx = 64 + lx * 22, cy = 32 + (p.lookY + lookYi * p.look) * 9;
+  c.fillStyle = W1; c.strokeStyle = W1;
+  if (p.spiral > .5) {
+    c.lineWidth = 4; c.beginPath();
+    for (let a = 0; a < 6 * Math.PI; a += .15) { const r = a * 2.3, b = a - t * 6; c.lineTo(64 + Math.cos(b) * r, 32 + Math.sin(b) * r * .85); }
+    c.stroke(); return;
+  }
+  if (p.heart > .5) { const s = 50 * (1 + .1 * Math.sin(t * 9)); heart(c, cx, cy - s / 2, s); return; }
+  const w = 60 * p.size, h = Math.max(3, 46 * p.size * p.open * blink);
+  rr(c, cx - w / 2, cy - h / 2, w, h, Math.min(15, h / 2)); c.fill();
+  c.fillStyle = B0;
+  if (p.happy > .02) { c.beginPath(); c.ellipse(cx, cy + h / 2 + 4 + (1 - p.happy) * h, w * .8, h * .78, 0, 0, 7); c.fill(); }
+  const top = cy - h / 2 - 3, L = cx - w / 2 - 3, R = cx + w / 2 + 3;
+  if (p.angry > .02) { c.beginPath(); c.moveTo(L, top); c.lineTo(R, top); c.lineTo(R, top + h * .7 * p.angry); c.fill(); }
+  if (p.sad > .02) { c.beginPath(); c.moveTo(L, top); c.lineTo(R, top); c.lineTo(L, top + h * .65 * p.sad); c.fill(); }
+}
+function drawBrow(c, p, mirror, t) {
+  const bob = p.talk * Math.sin(t * 5) * .15, y0 = 34 + (p.browY + bob) * 14;
+  const inner = y0 + p.browAng * 16, outer = y0 - p.browAng * 6;
+  c.strokeStyle = W1; c.lineWidth = 11; c.lineCap = "round";
+  c.beginPath(); c.moveTo(18, outer); c.quadraticCurveTo(64, (outer + inner) / 2 - p.browCurve * 12, 110, inner); c.stroke();
+}
+function drawCheek(c, p, mirror, t) {
+  c.fillStyle = W1; c.strokeStyle = W1;
+  if (p.blush > .05) {
+    c.fillStyle = `rgba(255,255,255,${.5 * p.blush})`; c.beginPath(); c.ellipse(64, 36, 40, 20, 0, 0, 7); c.fill(); c.fillStyle = W1;
+    if (p.blush > .7) { c.lineWidth = 3; c.lineCap = "round"; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(46 + i * 12, 44); c.lineTo(54 + i * 12, 30); c.stroke(); } }
+  }
+  if (p.tears > .5) for (let k = 0; k < 3; k++) {
+    const ph = (t * .6 + k / 3) % 1, x = 96 - k * 5, y = -12 + ph * 86;
+    c.beginPath(); c.arc(x, y, 5, 0, Math.PI); c.lineTo(x, y - 11); c.closePath(); c.fill();
+  }
+  if (p.vein > .5) {
+    const s = 1 + .18 * Math.sin(t * 11), x = 46, y = 30; c.lineWidth = 4; c.lineCap = "round";
+    for (const [qx, qy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { c.beginPath(); c.moveTo(x + qx * 4 * s, y + qy * 14 * s); c.quadraticCurveTo(x + qx * 4 * s, y + qy * 4 * s, x + qx * 14 * s, y + qy * 4 * s); c.stroke(); }
+  }
+  if (p.zzz > .5) {
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    for (let k = 0; k < 3; k++) { const ph = (t * .3 + k / 3) % 1, x = 30 + ph * 60; txt(c, k % 2 ? "z" : "Z", mirror ? 128 - x : x, 58 - ph * 50, 10 + ph * 16); }
+    c.restore();
+  }
+  if (p.hearts > .5) for (let k = 0; k < 3; k++) { const ph = (t * .45 + k / 3) % 1; heart(c, 34 + k * 26 + Math.sin(t * 3 + k) * 6, 70 - ph * 86, 13); }
+  if (p.stars > .5) for (let k = 0; k < 3; k++) { const a = t * 3 + k * 2.09; star(c, 64 + Math.cos(a) * 40, 32 + Math.sin(a) * 18, 8); }
+  if (p.excl > .5) txt(c, "!", 64 + Math.sin(t * 30) * 2, 34, 46, 800);
+}
+function drawNose(c, p, t) {
+  const wig = Math.sin(t * 18) * 2.5 * p.wiggle * (Math.sin(t * .9) > .6 ? 1 : 0);
+  c.fillStyle = W1; c.strokeStyle = W1;
+  if (p.blush > .7) { c.fillStyle = "rgba(255,255,255,.3)"; c.beginPath(); c.ellipse(64, 34, 52, 24, 0, 0, 7); c.fill(); c.fillStyle = W1; }
+  c.beginPath(); c.moveTo(64 + wig, 6); c.quadraticCurveTo(70 + wig, 6, 88 + wig, 40); c.quadraticCurveTo(92 + wig, 50, 64 + wig, 50);
+  c.quadraticCurveTo(36 + wig, 50, 40 + wig, 40); c.quadraticCurveTo(58 + wig, 6, 64 + wig, 6); c.fill();
+  c.fillStyle = B0;
+  const f = p.flare * (.6 + .4 * Math.sin(t * 8));
+  for (const x of [54, 74]) { c.beginPath(); c.ellipse(x + wig, 42, 4 + 3 * f, 3 + 1.5 * f, 0, 0, 7); c.fill(); }
+  if (p.bubble > .5) { const r = 4 + 9 * (.5 + .5 * Math.sin(t * 1.4)); c.strokeStyle = W1; c.lineWidth = 2; c.beginPath(); c.arc(84 + r * .7, 50 + r * .1, r, 0, 7); c.stroke(); }
+}
+function drawMouth(c, p, t) {
+  c.fillStyle = W1; c.strokeStyle = W1;
+  const wid = 96 * p.mw, x0 = 64 - wid / 2, x1 = 64 + wid / 2;
+  if (p.wave > .5) { c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); for (let x = x0; x <= x1; x += 2) c.lineTo(x, 32 + Math.sin(x * .16 + t * 7) * 7); c.stroke(); return; }
+  if (p.teeth > .5) { rr(c, 14, 16, 100, 32, 10); c.fill(); c.fillStyle = B0; for (let i = 1; i < 6; i++) c.fillRect(14 + i * 100 / 6 - 1.5, 16, 3, 32); c.fillRect(14, 30.5, 100, 3); return; }
+  let o = p.mopen; if (p.talk > .5) o = Math.max(o, talkV);
+  const k = p.curve * 26, y0 = 30 - p.curve * 9 - o * 15;
+  if (o < .06) { c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(64, y0 + k, x1, y0); c.stroke(); return; }
+  c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(64, y0 + k * .6, x1, y0); c.quadraticCurveTo(64, y0 + k + o * 44, x0, y0); c.fill();
+  if (o > .3 && p.curve > .5) { c.fillStyle = B0; c.beginPath(); c.ellipse(64, y0 + k + o * 16, 13, 7, 0, 0, 7); c.fill(); }
+}
+const faceScene = {
+  title: "Expression", opts: FACE_EXPR, autoLabel: "Auto demo, a new expression every 4 s",
+  pick(n) { target = { ...BASE, ...EXPR[n] }; },
+  frame(dt, t) {
+    const k = 1 - Math.exp(-dt * 7);
+    for (const key in target) cur[key] += (target[key] - cur[key]) * k;
+    nextBlink -= dt;
+    if (nextBlink < 0) { blink = Math.max(.05, 1 - (-nextBlink) * 12); if (nextBlink < -.17) { blink = 1; nextBlink = 2 + Math.random() * 3.5; } }
+    if (cur.heart > .5 || cur.spiral > .5) blink = 1;
+    lookT -= dt;
+    if (lookT < 0 && !reduce) { lookT = 1 + Math.random() * 2; lookTarget = [Math.random() * 2 - 1, Math.random() * 1.2 - .6]; }
+    lookX += (lookTarget[0] - lookX) * Math.min(1, dt * 9); lookYi += (lookTarget[1] - lookYi) * Math.min(1, dt * 9);
+    talkV = Math.abs(Math.sin(t * 11) * Math.sin(t * 6.7 + 1)) * .65;
+  },
+  draw(s, c, t) {
+    const m = s.part, mirror = s.side === "R";
+    if (mirror) c.setTransform(-1, 0, 0, 1, 128, 0);
+    if (m === "eye") drawEye(c, cur, mirror, t); else if (m === "brow") drawBrow(c, cur, mirror, t);
+    else if (m === "cheek") drawCheek(c, cur, mirror, t); else if (m === "nose") drawNose(c, cur, t); else drawMouth(c, cur, t);
+  }
+};
+
+// ---------------------------------------------------------------- 2x2 scene (256x128)
+const big = document.createElement("canvas"); big.width = 512; big.height = 128;
+const bg = big.getContext("2d", { willReadFrequently: true });
+const stars = Array.from({ length: 160 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }));
+let life = null, lifeT = 0, lifeAge = 0;
+const pong = { x: 128, y: 64, vx: 120, vy: 70, a: 64, b: 64 };
+function lifeSeed() { life = new Uint8Array(128 * 64).map(() => Math.random() < .3 ? 1 : 0); lifeAge = 0; }
+function lifeStep() {
+  const n = new Uint8Array(128 * 64);
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 128; x++) {
+    let k = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) k += life[((y + dy + 64) % 64) * 128 + (x + dx + 128) % 128];
+    const a = life[y * 128 + x]; n[y * 128 + x] = (k === 3 || (a && k === 2)) ? 1 : 0;
+  }
+  life = n; if (++lifeAge > 260) lifeSeed();
+}
+const gridScene = {
+  title: "Demo", opts: ["Starfield", "Big text", "Life", "Plasma", "Pong"], autoLabel: "Auto demo, a new effect every 6 s", autoEvery: 6,
+  pick(n) { if (n === "Life") lifeSeed(); },
+  frame(dt, t, opt) {
+    const g = bg; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = B0; g.fillRect(0, 0, 256, 128); g.fillStyle = W1; g.strokeStyle = W1;
+    if (opt === "Starfield") {
+      for (const p of stars) {
+        p.z -= dt * .35; if (p.z < .02) { p.x = Math.random() * 2 - 1; p.y = Math.random() * 2 - 1; p.z = 1; }
+        const sx = 128 + p.x / p.z * 60, sy = 64 + p.y / p.z * 60, sz = Math.max(1, (1 - p.z) * 4);
+        g.fillRect(sx, sy, sz, sz);
+      }
+    } else if (opt === "Big text") {
+      g.font = "800 92px Inter, Arial, sans-serif"; g.textBaseline = "middle"; g.textAlign = "left";
+      const s = "WORKSHOP DIY · 256x128 · ", w = g.measureText(s).width;
+      const x = -((t * 90) % w); g.fillText(s, x, 66); g.fillText(s, x + w, 66);
+    } else if (opt === "Life") {
+      lifeT += dt; if (!life) lifeSeed();
+      while (lifeT > .08) { lifeT -= .08; lifeStep(); }
+      for (let i = 0; i < life.length; i++) if (life[i]) g.fillRect((i % 128) * 2, Math.floor(i / 128) * 2, 2, 2);
+    } else if (opt === "Plasma") {
+      const img = g.createImageData(256, 128), d = img.data;
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) {
+        const v = Math.sin(x * .045 + t) + Math.sin(y * .07 + t * 1.3) + Math.sin((x + y) * .03 + t * .7) + Math.sin(Math.hypot(x - 128, y - 64) * .06 - t * 1.6);
+        const l = (v + 4) * 32, i = (y * 256 + x) * 4; d[i] = d[i + 1] = d[i + 2] = l; d[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+    } else {
+      const p = pong; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.y < 4 || p.y > 124) p.vy *= -1;
+      p.a += (p.y - p.a) * Math.min(1, dt * 5); p.b += (p.y - p.b) * Math.min(1, dt * 4);
+      if (p.x < 10 && Math.abs(p.y - p.a) < 16) { p.vx = Math.abs(p.vx); p.vy += (Math.random() - .5) * 60; }
+      if (p.x > 246 && Math.abs(p.y - p.b) < 16) { p.vx = -Math.abs(p.vx); p.vy += (Math.random() - .5) * 60; }
+      if (p.x < -10 || p.x > 266) { p.x = 128; p.y = 64; p.vx = (Math.random() < .5 ? -1 : 1) * 120; p.vy = 70; }
+      g.fillRect(4, p.a - 14, 4, 28); g.fillRect(248, p.b - 14, 4, 28);
+      for (let y = 0; y < 128; y += 8) g.fillRect(127, y, 2, 4);
+      g.fillRect(p.x - 3, p.y - 3, 6, 6);
+    }
+  },
+  draw(s, c) { c.drawImage(big, (s.i % 2) * 128, Math.floor(s.i / 2) * 64, 128, 64, 0, 0, 128, 64); }
+};
+
+// ---------------------------------------------------------------- banner scene (512x64)
+let bannerText = "WORKSHOP-DIY.ORG  ·  512 x 64 BANNER  ·  ";
+const eq = Array.from({ length: 32 }, () => ({ h: 0, v: 0, pk: 0 }));
+const bannerScene = {
+  title: "Demo", opts: ["Scroll text", "Equalizer", "Train"], autoLabel: "Auto demo, a new effect every 6 s", autoEvery: 6, text: true,
+  frame(dt, t, opt) {
+    const g = bg; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = B0; g.fillRect(0, 0, 512, 64); g.fillStyle = W1; g.strokeStyle = W1;
+    if (opt === "Scroll text") {
+      g.font = "800 50px Inter, Arial, sans-serif"; g.textBaseline = "middle"; g.textAlign = "left";
+      const s = bannerText || " ", w = Math.max(64, g.measureText(s).width);
+      let x = -((t * 80) % w); while (x < 512) { g.fillText(s, x, 34); x += w; }
+    } else if (opt === "Equalizer") {
+      eq.forEach((b, i) => {
+        b.v += ((Math.random() ** 2) * 60 * (1 - Math.abs(i - 10) / 40) - b.h) * dt * 6; b.h = Math.max(2, Math.min(60, b.h + b.v * dt * 8));
+        b.pk = Math.max(b.pk - dt * 25, b.h);
+        for (let y = 0; y < b.h; y += 4) g.fillRect(i * 16 + 2, 62 - y, 12, 3);
+        g.fillRect(i * 16 + 2, 62 - b.pk - 3, 12, 2);
+      });
+    } else {
+      g.fillRect(0, 60, 512, 2);
+      for (let x = (t * -40) % 16; x < 512; x += 16) g.fillRect(x, 62, 6, 2);
+      const tx = ((t * 70) % 800) - 260;
+      for (let car = 0; car < 4; car++) {
+        const x = tx + car * 64;
+        if (car === 0) { rr(g, x, 22, 58, 32, 4); g.fill(); g.fillRect(x + 6, 10, 12, 14); g.fillStyle = B0; g.fillRect(x + 36, 28, 14, 10); g.fillStyle = W1; }
+        else { rr(g, x, 26, 58, 28, 3); g.fill(); g.fillStyle = B0; for (let w = 0; w < 3; w++) g.fillRect(x + 6 + w * 17, 31, 12, 9); g.fillStyle = W1; }
+        g.fillStyle = B0; for (const wx of [12, 46]) { g.beginPath(); g.arc(x + wx, 54, 7, 0, 7); g.fill(); }
+        g.fillStyle = W1; for (const wx of [12, 46]) { g.beginPath(); g.arc(x + wx, 54, 5, 0, 7); g.fill(); }
+        if (car < 3) g.fillRect(x + 58, 46, 6, 3);
+      }
+      for (let k = 0; k < 4; k++) { const ph = (t * 1.2 + k / 4) % 1; g.beginPath(); g.arc(tx + 12 - ph * 50, 8 - ph * 6, 3 + ph * 6, 0, 7); g.fill(); }
+    }
+  },
+  draw(s, c) { c.drawImage(big, s.i * 128, 0, 128, 64, 0, 0, 128, 64); }
+};
+
+// ---------------------------------------------------------------- clock scene
+const clk = { mode: "Clock", sw: 0, swRun: true, timer: 300, tRun: true, shown: "", prev: ["", "", "", ""], at: [0, 0, 0, 0], flash: 0 };
+const pad = n => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+const clockScene = {
+  title: "Mode", opts: ["Clock", "Stopwatch", "Timer"], autoLabel: "", noAuto: true,
+  pick(n) { clk.mode = n; if (n === "Stopwatch") { clk.sw = 0; clk.swRun = true; } if (n === "Timer") { clk.timer = 300; clk.tRun = true; } },
+  press(k) {
+    if (k === 0) { const o = clockScene.opts; setOpt(o[(o.indexOf(clk.mode) + 1) % o.length]); return; }
+    if (clk.mode === "Stopwatch") { if (k === 1) clk.swRun = !clk.swRun; else { clk.sw = 0; } }
+    else if (clk.mode === "Timer") { if (k === 1) clk.timer += 60; else clk.timer = Math.max(0, clk.timer - 60); clk.tRun = true; }
+  },
+  frame(dt, t) {
+    let s;
+    if (clk.mode === "Clock") { const d = new Date(); s = pad(d.getHours()) + pad(d.getMinutes()); }
+    else if (clk.mode === "Stopwatch") { if (clk.swRun) clk.sw += dt; s = pad(clk.sw / 60 % 100) + pad(clk.sw % 60); }
+    else { if (clk.tRun) clk.timer = Math.max(0, clk.timer - dt); const r = Math.ceil(clk.timer); s = pad(r / 60) + pad(r % 60); clk.flash = clk.timer <= 0 && Math.sin(t * 8) > 0 ? 1 : 0; }
+    for (let i = 0; i < 4; i++) if (s[i] !== clk.shown[i]) { clk.prev[i] = clk.shown[i] || s[i]; clk.at[i] = t; }
+    clk.shown = s;
+  },
+  draw(s, c, t) {
+    const i = s.i, p = reduce ? 1 : Math.min(1, (t - clk.at[i]) / .35), e = 1 - (1 - p) ** 3;
+    c.fillStyle = W1;
+    if (e < 1) txt(c, clk.prev[i], 64, 34 - e * 64, 64, 800);
+    txt(c, clk.shown[i], 64, 34 + (1 - e) * 64, 64, 800);
+    if (i === 0) txt(c, clk.mode.toUpperCase(), 3, 6, 9, 700, "left");
+    if (i === 3 && clk.mode !== "Clock") txt(c, clk.mode === "Timer" ? (clk.tRun ? "RUN" : "STOP") : (clk.swRun ? "RUN" : "STOP"), 125, 6, 9, 700, "right");
+    if (clk.flash) { c.globalCompositeOperation = "difference"; c.fillRect(0, 0, 128, 64); c.globalCompositeOperation = "source-over"; }
+  }
+};
+
+// ---------------------------------------------------------------- dashboard scene
+const dash = { temp: 22.4, hum: 48, spd: 42, bat: 87, hist: Array(64).fill(42), acc: 0 };
+const dashScene = {
+  title: "Values change", opts: ["Calm", "Busy"], autoLabel: "", noAuto: true,
+  frame(dt, t, opt) {
+    const busy = opt === "Busy", step = busy ? .05 : 1;
+    dash.acc += dt;
+    while (dash.acc > step) {
+      dash.acc -= step;
+      const m = busy ? 3 : 1;
+      dash.temp = Math.min(30, Math.max(16, dash.temp + (Math.random() - .5) * .3 * m));
+      dash.hum = Math.min(80, Math.max(25, dash.hum + (Math.random() - .5) * 1.2 * m));
+      dash.spd = Math.min(120, Math.max(0, dash.spd + (Math.random() - .48) * 4 * m));
+      dash.bat = dash.bat <= 5 ? 100 : dash.bat - .05 * m;
+      dash.hist.push(dash.spd); dash.hist.shift();
+    }
+  },
+  draw(s, c) {
+    c.fillStyle = W1; c.strokeStyle = W1;
+    if (s.i === 0) {
+      c.lineWidth = 5; c.beginPath(); c.arc(64, 60, 50, Math.PI, 2 * Math.PI); c.stroke();
+      c.lineWidth = 2;
+      for (let k = 0; k <= 7; k++) { const a = Math.PI + k * Math.PI / 7; c.beginPath(); c.moveTo(64 + Math.cos(a) * 40, 60 + Math.sin(a) * 40); c.lineTo(64 + Math.cos(a) * 45, 60 + Math.sin(a) * 45); c.stroke(); }
+      const a = Math.PI + (dash.temp - 16) / 14 * Math.PI; c.lineWidth = 3; c.beginPath(); c.moveTo(64, 60); c.lineTo(64 + Math.cos(a) * 38, 60 + Math.sin(a) * 38); c.stroke();
+      c.beginPath(); c.arc(64, 60, 5, 0, 7); c.fill();
+      c.fillStyle = B0; c.fillRect(44, 31, 40, 17); c.fillStyle = W1;
+      txt(c, dash.temp.toFixed(1), 64, 40, 15); txt(c, "°C", 108, 56, 11);
+    } else if (s.i === 1) {
+      txt(c, Math.round(dash.hum) + "%", 64, 24, 34, 800);
+      c.lineWidth = 2; c.strokeRect(8, 46, 112, 12); c.fillRect(10, 48, 108 * dash.hum / 100, 8);
+    } else if (s.i === 2) {
+      txt(c, String(Math.round(dash.spd)), 4, 14, 26, 800, "left"); txt(c, "km/h", 124, 10, 11, 700, "right");
+      c.lineWidth = 2; c.beginPath(); dash.hist.forEach((v, k) => c.lineTo(k * 2, 62 - v / 120 * 30)); c.stroke();
+    } else {
+      c.lineWidth = 3; c.strokeRect(6, 12, 72, 40); c.fillRect(78, 24, 6, 16);
+      const f = Math.max(0, dash.bat) / 100;
+      for (let k = 0; k < 5; k++) if (f > k / 5) c.fillRect(11 + k * 13.4, 17, 11, 30);
+      txt(c, Math.round(dash.bat) + "", 108, 28, 22, 800); txt(c, "%", 108, 48, 12);
+    }
+  }
+};
+
+// ---------------------------------------------------------------- macro pad scene
+const mac = { on: [false, false, true, false], flash: [0, 0, 0, 0], autoT: 0 };
+const macroScene = {
+  title: "Press a key", opts: ["K1", "K2", "K3", "K4"], autoLabel: "Auto demo, a random key every 1.5 s", act: true,
+  press(k) { mac.on[k] = !mac.on[k]; mac.flash[k] = .15; },
+  auto(dt) { mac.autoT += dt; if (mac.autoT > 1.5) { mac.autoT = 0; macroScene.press(Math.floor(Math.random() * 4)); } },
+  frame(dt) { for (let k = 0; k < 4; k++) mac.flash[k] = Math.max(0, mac.flash[k] - dt); },
+  draw(s, c) {
+    const k = s.i, on = mac.on[k]; c.fillStyle = W1; c.strokeStyle = W1; c.lineWidth = 3; c.lineCap = "round";
+    let label;
+    if (k === 0) { if (on) { c.fillRect(16, 14, 10, 36); c.fillRect(34, 14, 10, 36); label = "PAUSE"; } else { c.beginPath(); c.moveTo(16, 12); c.lineTo(48, 32); c.lineTo(16, 52); c.fill(); label = "PLAY"; } }
+    else if (k === 1) {
+      c.beginPath(); c.moveTo(8, 24); c.lineTo(18, 24); c.lineTo(30, 12); c.lineTo(30, 52); c.lineTo(18, 40); c.lineTo(8, 40); c.fill();
+      if (on) { c.beginPath(); c.moveTo(38, 24); c.lineTo(52, 40); c.moveTo(52, 24); c.lineTo(38, 40); c.stroke(); label = "MUTED"; }
+      else { for (const r of [8, 15]) { c.beginPath(); c.arc(32, 32, r, -.8, .8); c.stroke(); } label = "SOUND"; }
+    } else if (k === 2) {
+      rr(c, 22, 10, 16, 28, 8); c.fill(); c.beginPath(); c.arc(30, 30, 14, 0, Math.PI); c.stroke(); c.fillRect(28.5, 44, 3, 8); c.fillRect(20, 51, 20, 3);
+      if (!on) { c.strokeStyle = B0; c.lineWidth = 7; c.beginPath(); c.moveTo(12, 10); c.lineTo(50, 54); c.stroke(); c.strokeStyle = W1; c.lineWidth = 3; c.beginPath(); c.moveTo(12, 10); c.lineTo(50, 54); c.stroke(); }
+      label = on ? "MIC ON" : "MIC OFF";
+    } else {
+      c.beginPath(); c.arc(30, 26, 13, 0, 7); on ? c.fill() : c.stroke(); c.fillRect(24, 40, 12, 4); c.fillRect(25, 46, 10, 3);
+      if (on) for (let a = 0; a < 8; a++) { const q = a * Math.PI / 4; c.beginPath(); c.moveTo(30 + Math.cos(q) * 17, 26 + Math.sin(q) * 17); c.lineTo(30 + Math.cos(q) * 22, 26 + Math.sin(q) * 22); c.stroke(); }
+      label = on ? "LIGHT ON" : "LIGHT OFF";
+    }
+    txt(c, label, 92, 32, label.length > 6 ? 12 : 15, 800);
+    if (mac.flash[k] > 0) { c.globalCompositeOperation = "difference"; c.fillRect(0, 0, 128, 64); c.globalCompositeOperation = "source-over"; }
+  }
+};
+const SCENES = { face: faceScene, grid: gridScene, banner: bannerScene, clock: clockScene, dash: dashScene, macro: macroScene };
+
+// ---------------------------------------------------------------- screens, 1-bit, bus
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(b => (b + .5) * 16);
+const COLOURS = { white: [[236, 246, 255]], blue: [[80, 196, 255]], yellow: [[255, 210, 64], [80, 196, 255]] };
+const OFF = [7, 9, 12];
+const screenMs = f => f ? (1024 + 12 + 2) * 9 / f : 0;     // f in kHz -> ms
+const st = { board: "robot-head", opt: {}, auto: true, colour: "blue", speed: 400, text: bannerText };
+let B, scene, screens = [], budget = 0, rrI = 0, busyMs = 0, winT = 0, autoT = 0;
+
+function paint(s) {
+  const img = s.vctx.createImageData(128, 64), d = img.data, pal = COLOURS[st.colour];
+  for (let i = 0; i < 8192; i++) {
+    const col = s.shown[i] ? (pal.length > 1 && i >= 16 * 128 ? pal[1] : pal[0]) : OFF;
+    d[i * 4] = col[0]; d[i * 4 + 1] = col[1]; d[i * 4 + 2] = col[2]; d[i * 4 + 3] = 255;
+  }
+  s.vctx.putImageData(img, 0, 0);
+}
+function render(s, t) {
+  const c = s.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over";
+  c.fillStyle = B0; c.fillRect(0, 0, 128, 64);
+  scene.draw(s, c, t);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const d = c.getImageData(0, 0, 128, 64).data, w = s.want; let diff = false;
+  for (let y = 0, i = 0; y < 64; y++) for (let x = 0; x < 128; x++, i++) {
+    const v = d[i * 4] > BAYER[(y & 3) * 4 + (x & 3)] ? 1 : 0; w[i] = v; if (v !== s.shown[i]) diff = true;
+  }
+  s.dirty = diff;
+}
+
+function buildBoard() {
+  B = BOARDS[st.board]; scene = SCENES[B.scene];
+  const el = $("board");
+  el.style.aspectRatio = `${B.W}/${B.H}`;
+  el.style.maxWidth = B.W > B.H * 1.6 ? "100%" : B.H > 100 ? "560px" : "520px";
+  el.innerHTML = boardSVG(B);
+  screens = B.mods.map(([label, x, y, flip, sw, ch, part, side], i) => {
+    const view = document.createElement("canvas"); view.width = 128; view.height = 64;
+    const ay = flip ? y + MH - AY - AH : y + AY;
+    Object.assign(view.style, { left: (x + AX) / B.W * 100 + "%", top: ay / B.H * 100 + "%", width: AW / B.W * 100 + "%", height: AH / B.H * 100 + "%" });
+    el.appendChild(view);
+    const off = document.createElement("canvas"); off.width = 128; off.height = 64;
+    return { i, label, part, side, view, vctx: view.getContext("2d"), off, ctx: off.getContext("2d", { willReadFrequently: true }),
+      want: new Uint8Array(8192), shown: new Uint8Array(8192), dirty: true, sends: 0, rate: 0 };
+  });
+  screens.forEach(paint);
+  el.querySelectorAll(".key").forEach(k => {
+    const go = () => { st.auto = false; $("auto").checked = false; pressKey(+k.dataset.k); };
+    k.addEventListener("click", go);
+    k.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  // panel
+  $("title").textContent = B.name + ", animated";
+  $("about").textContent = B.about;
+  $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.id === "t-" + st.board ? "true" : "false"));
+  $("optsTitle").textContent = scene.title;
+  $("opts").innerHTML = scene.opts.map(n => `<button type="button" id="o-${n.replace(/\W/g, "_")}" data-o="${n}" aria-pressed="false">${n}</button>`).join("");
+  $("txt").hidden = !scene.text; $("txt").value = st.text;
+  $("autoWrap").hidden = !!scene.noAuto; $("autoLabel").textContent = scene.autoLabel;
+  $("per").innerHTML = screens.map((s, i) => `<div class="row"><span>${s.label}</span><div class="bar"><i id="pb${i}"></i></div><b id="pv${i}">0</b></div>`).join("");
+  $("sFullL").textContent = `to redraw all ${screens.length}`;
+  $("smoothT").textContent = `How smooth can the ${B.name.toLowerCase()} be?`;
+  $("cmp").innerHTML = [[100, "100 kHz", ""], [400, "400 kHz", ""], [1000, "1 MHz", "warn"]].map(([f, l, cls]) => {
+    const ms = screenMs(f) * screens.length;
+    return `<div class="row"><span>${l}</span><div class="bar ${cls}"><i style="width:${Math.min(100, ms / 800 * 100)}%"></i></div><b>${Math.round(ms)} ms · ${(1000 / ms).toFixed(1)} /s</b></div>`;
+  }).join("") + `<p class="note" style="color:#c9dccb;margin:0">1 MHz is beyond the rating of the PCA9546A and SSD1306: some modules cope, none are guaranteed to.</p>`;
+  setOpt(st.opt[st.board] || (scene.act ? null : scene.opts[B.scene === "face" ? 1 : 0]));
+  budget = 0; rrI = 0; autoT = 0;
+  if (B.scene === "face") { Object.assign(cur, target); }
+  sync();
+}
+function setOpt(n) {
+  if (scene.act) return;
+  st.opt[st.board] = n; scene.pick?.(n); autoT = 0;
+  $("opts").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === n ? "true" : "false"));
+}
+function pressKey(k) { scene.press?.(k); }
+function sync() {
+  $("auto").checked = st.auto;
+  $("c-" + st.colour).checked = true; $("s-" + st.speed).checked = true;
+  $("specnote").textContent = st.speed > 400 ? "Above the 400 kHz rating of the PCA9546A and SSD1306." :
+    st.speed === 0 ? "No bus limit: how the animation looks with instant screens." : "PCA9546A and SSD1306 are rated for 400 kHz.";
+  $("sFull").textContent = Math.round(screenMs(st.speed) * screens.length) + " ms";
+  screens.forEach(paint);
+}
+
+// ---------------------------------------------------------------- controls
+$("tabs").innerHTML = IDS.map(id => `<button type="button" id="t-${id}" aria-pressed="false">${BOARDS[id].name}</button>`).join("");
+$("colours").innerHTML = [["white", "White"], ["blue", "Blue"], ["yellow", "Yellow + blue"]].map(([v, l]) => `<input type="radio" name="col" id="c-${v}" value="${v}"><label for="c-${v}">${l}</label>`).join("");
+$("speeds").innerHTML = [[100, "100 kHz"], [400, "400 kHz"], [1000, "1 MHz"], [0, "No limit"]].map(([v, l]) => `<input type="radio" name="spd" id="s-${v}" value="${v}"><label for="s-${v}">${l}</label>`).join("");
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; go(b.id.slice(2)); });
+$("opts").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (scene.act) { st.auto = false; $("auto").checked = false; pressKey(scene.opts.indexOf(b.dataset.o)); return; }
+  st.auto = false; $("auto").checked = false; setOpt(b.dataset.o);
+});
+$("txt").addEventListener("input", e => { st.text = bannerText = e.target.value; });
+$("auto").addEventListener("change", e => { st.auto = e.target.checked; autoT = 0; });
+$("colours").addEventListener("change", e => { st.colour = e.target.value; sync(); });
+$("speeds").addEventListener("change", e => { st.speed = +e.target.value; budget = 0; sync(); });
+addEventListener("keydown", e => { if (/^[1-4]$/.test(e.key) && scene?.press && document.activeElement?.id !== "txt") pressKey(+e.key - 1); });
+function go(id) {
+  if (!BOARDS[id]) id = "robot-head";
+  st.board = id;
+  if (location.hash.slice(1) !== id) location.hash = id;
+  buildBoard();
+}
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (BOARDS[id] && id !== st.board) go(id); });
+
+// ---------------------------------------------------------------- loop
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  const t = now / 1000, opt = st.opt[st.board];
+  if (st.auto && !scene.noAuto) {
+    if (scene.auto) scene.auto(dt);
+    else { autoT += dt; if (autoT > (scene.autoEvery || 4)) { const o = scene.opts; setOpt(o[(o.indexOf(opt) + 1) % o.length]); } }
+  }
+  scene.frame?.(dt, t, opt);
+  for (const s of screens) render(s, t);
+  const per = screenMs(st.speed);
+  if (!per) { for (const s of screens) if (s.dirty) { s.shown.set(s.want); paint(s); s.sends++; s.dirty = false; } }
+  else {
+    budget = Math.min(budget + dt * 1000, 120);
+    let n = 0;
+    while (n < screens.length && budget >= per) {
+      const s = screens[rrI]; rrI = (rrI + 1) % screens.length; n++;
+      if (!s.dirty) continue;
+      s.shown.set(s.want); paint(s); s.sends++; s.dirty = false; budget -= per; busyMs += per; n = 0;
+    }
+    if (!screens.some(s => s.dirty)) budget = Math.min(budget, per);
+  }
+  winT += dt;
+  if (winT >= .5) {
+    let total = 0;
+    screens.forEach((s, i) => {
+      s.rate = s.rate * .5 + (s.sends / winT) * .5; s.sends = 0; total += s.rate;
+      const pb = $("pb" + i), pv = $("pv" + i);
+      if (pb) { pb.style.width = Math.min(100, s.rate / 60 * 100) + "%"; pv.textContent = s.rate.toFixed(1); }
+    });
+    $("sUps").textContent = Math.round(total);
+    $("sLoad").textContent = st.speed ? Math.min(100, Math.round(busyMs / (winT * 1000) * 100)) + "%" : "0%";
+    busyMs = 0; winT = 0;
+  }
+  requestAnimationFrame(loop);
+}
+
+const start = d => {
+  if (d && typeof d === "object") {
+    if (d.opt && typeof d.opt === "object") st.opt = d.opt;
+    for (const k of ["auto", "colour", "speed", "text"]) if (k in d) st[k] = d[k];
+  }
+  if (!COLOURS[st.colour]) st.colour = "blue";
+  if (![0, 100, 400, 1000].includes(st.speed)) st.speed = 400;
+  if (typeof st.text !== "string") st.text = bannerText;
+  bannerText = st.text;
+  if (reduce && !(d && "auto" in d)) st.auto = false;
+  const h = location.hash.slice(1);
+  go(BOARDS[h] ? h : (d && BOARDS[d.board]) ? d.board : "robot-head");
+  requestAnimationFrame(loop);
+};
+window.claude?.hot?.snapshot?.(() => ({ ...st }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
