@@ -1,0 +1,65 @@
+# Shared by every board: ESP32-C3, Wi-Fi, web page, I2C bus, switch 0x70, fonts.
+# Each board file sets: name, friendly_name (and may change sda/scl/timezone).
+substitutions:
+  sda: GPIO8               # richa ESP32-C3 boards
+  scl: GPIO9
+  timezone: Europe/Paris
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  includes:
+    - oled_fun.h           # the cartoon face + drawing helpers (from the PlatformIO library)
+    - boards_fun.h         # big pictures, gauges, key screens
+  on_boot:
+    priority: 800
+    then:
+      - lambda: |-
+          oledfun::FONTS[0] = id(font_1);
+          oledfun::FONTS[1] = id(font_2);
+          oledfun::FONTS[2] = id(font_3);
+          oledfun::FONTS[3] = id(font_4);
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+logger:
+api:                       # Home Assistant
+ota:
+  - platform: esphome
+    password: !secret ota_password
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:                      # no Wi-Fi? connect to this hotspot and pick one
+    ssid: "${friendly_name} setup"
+captive_portal:
+web_server:                # control it from a phone: http://${name}.local
+  port: 80
+  version: 3
+
+i2c:
+  - id: bus_main
+    sda: ${sda}
+    scl: ${scl}
+    frequency: 400kHz
+
+# The PCA9546A works like a 4-channel TCA9548A: ESPHome opens the channel for
+# every transfer and closes it again, so a second switch (0x72) is safe too.
+tca9548a:
+  - address: 0x70
+    id: switch_70
+    i2c_id: bus_main
+    channels:
+      - {bus_id: ch0, channel: 0}
+      - {bus_id: ch1, channel: 1}
+      - {bus_id: ch2, channel: 2}
+      - {bus_id: ch3, channel: 3}
+
+font:                      # sizes 1..4 of the drawing helpers
+  - {file: "gfonts://Press Start 2P", id: font_1, size: 8}
+  - {file: "gfonts://Press Start 2P", id: font_2, size: 16}
+  - {file: "gfonts://Press Start 2P", id: font_3, size: 24}
+  - {file: "gfonts://Press Start 2P", id: font_4, size: 32}

@@ -1,0 +1,47 @@
+# Face controls (face3, face4, robot8): mood picker, auto drama, sneeze button.
+interval:
+  - interval: 30ms         # moves the face: blinks, looks around, eases moods
+    then:
+      - lambda: |-
+          static uint32_t last = millis();
+          uint32_t now = millis();
+          face().update((now - last) / 1000.0f);
+          last = now;
+  - interval: 5s           # auto drama: a random mood now and then
+    then:
+      - if:
+          condition:
+            switch.is_on: auto_drama
+          then:
+            - lambda: |-
+                int m = esphome::random_uint32() % oledfun::MOOD_COUNT;
+                id(mood).publish_state(oledfun::MOOD_NAMES[m]);
+
+select:
+  - platform: template
+    id: mood
+    name: Mood
+    optimistic: true
+    options: [neutral, happy, sad, angry, surprised, sleepy, love, dizzy, silly, suspicious]
+    initial_option: neutral
+    on_value:
+      - lambda: face().setMood((oledfun::Mood) i);
+
+switch:
+  - platform: template
+    id: auto_drama
+    name: Auto drama
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
+button:
+  - platform: template
+    name: Sneeze
+    on_press:
+      - lambda: |-
+          face().nose = 1;
+          face().setMood(oledfun::SURPRISED);
+      - delay: 1s
+      - lambda: face().setMood(oledfun::DIZZY);
+      - delay: 2s
+      - lambda: face().setMood(oledfun::HAPPY);

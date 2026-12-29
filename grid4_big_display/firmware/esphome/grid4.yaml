@@ -1,0 +1,73 @@
+# BIG DISPLAY 2x2 - "Arcade Wall" (ESPHome): four screens, one 256x128 picture.
+# The bottom row is mounted upside down: ESPHome turns it with rotation: 180.
+# Scenes: Starfield, Bounce (your text bounces around), Life (alien bacteria).
+substitutions:
+  name: oled-grid4
+  friendly_name: OLED Big Display
+
+packages:
+  base: !include common/base.yaml
+
+select:
+  - platform: template
+    id: scene
+    name: Scene
+    optimistic: true
+    options: [Starfield, Bounce, Life]
+    initial_option: Starfield
+    on_value:
+      - lambda: if (i == 2) oledfun::grid::seed();
+
+text:
+  - platform: template
+    id: bounce_text
+    name: Bounce text
+    mode: text
+    optimistic: true
+    max_length: 7
+    initial_value: "LEVEL!"
+
+interval:
+  - interval: 50ms
+    then:
+      - lambda: oledfun::grid::step(0.05f, id(scene).active_index().value_or(0));
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: top_left
+    update_interval: 60ms
+    lambda: |-
+      G g(it, 0, 0);
+      oledfun::grid::draw(g, 0, 0, id(scene).active_index().value_or(0), id(bounce_text).state.c_str());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: top_right
+    update_interval: 60ms
+    lambda: |-
+      G g(it, 128, 0);
+      oledfun::grid::draw(g, 128, 0, id(scene).active_index().value_or(0), id(bounce_text).state.c_str());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: bottom_left
+    update_interval: 60ms
+    rotation: 180
+    lambda: |-
+      G g(it, 0, 64);
+      oledfun::grid::draw(g, 0, 64, id(scene).active_index().value_or(0), id(bounce_text).state.c_str());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch3
+    address: 0x3C
+    id: bottom_right
+    update_interval: 60ms
+    rotation: 180
+    lambda: |-
+      G g(it, 128, 64);
+      oledfun::grid::draw(g, 128, 64, id(scene).active_index().value_or(0), id(bounce_text).state.c_str());

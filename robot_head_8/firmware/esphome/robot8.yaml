@@ -1,0 +1,85 @@
+# ROBOT HEAD 8 - "Drama Robot" (ESPHome): brows, eyes, cheeks, nose, mouth.
+# Two switches: 0x70 (brows, eyes) and 0x72 (cheeks, nose, mouth).
+substitutions:
+  name: oled-robot8
+  friendly_name: OLED Robot Head
+
+packages:
+  base: !include common/base.yaml
+  face: !include common/face_controls.yaml
+
+tca9548a:
+  - address: 0x72
+    id: switch_72
+    i2c_id: bus_main
+    channels:
+      - {bus_id: ch4, channel: 0}
+      - {bus_id: ch5, channel: 1}
+      - {bus_id: ch6, channel: 2}
+      - {bus_id: ch7, channel: 3}
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: left_brow
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawBrow(g, face(), false);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: right_brow
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawBrow(g, face(), true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: left_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), false, false);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch3
+    address: 0x3C
+    id: right_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), true, false);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch4
+    address: 0x3C
+    id: left_cheek
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawCheek(g, face(), false);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch5
+    address: 0x3C
+    id: nose
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawNose(g, face());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch6
+    address: 0x3C
+    id: right_cheek
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawCheek(g, face(), true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch7
+    address: 0x3C
+    id: mouth
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawMouth(g, face());

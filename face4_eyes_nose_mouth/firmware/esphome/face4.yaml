@@ -1,0 +1,74 @@
+# FACE 4 - "Joke Bot" (ESPHome): eyes, nose and a talking mouth.
+# Type something in "Say" (web page or Home Assistant): it scrolls across the
+# mouth while the robot talks. Home Assistant can make it say anything:
+#   service: text.set_value  target: text.oled_face4_say  data: {value: "Dinner is ready!"}
+substitutions:
+  name: oled-face4
+  friendly_name: OLED Face 4
+
+packages:
+  base: !include common/base.yaml
+  face: !include common/face_controls.yaml
+
+globals:
+  - {id: say_x, type: float, initial_value: "128"}
+
+text:
+  - platform: template
+    id: say
+    name: Say
+    mode: text
+    optimistic: true
+    max_length: 100
+    on_value:
+      - lambda: id(say_x) = 128;
+
+interval:
+  - interval: 30ms
+    then:
+      - lambda: |-
+          if (id(say).state.empty()) return;
+          face().talk = 0.2f;
+          id(say_x) -= 2.4f;
+          if (id(say_x) < -(int) id(say).state.size() * 16) id(say).publish_state("");
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: left_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), false, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: right_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), true, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: nose
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawNose(g, face());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch3
+    address: 0x3C
+    id: mouth
+    update_interval: 60ms
+    lambda: |-
+      G g(it);
+      drawMouth(g, face());
+      if (!id(say).state.empty()) {
+        g.fillRect(0, 0, 128, 17, 0);
+        g.setTextSize(2);
+        g.setCursor(id(say_x), 0);
+        g.print(id(say).state.c_str());
+      }

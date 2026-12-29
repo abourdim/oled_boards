@@ -1,0 +1,143 @@
+# MACRO PAD 4 keys (ESPHome): a Home Assistant control pad.
+# Every key press sends an event to Home Assistant (esphome.oled_macro_key,
+# data: key 1..4), so an automation can switch a lamp, play a sound, start
+# the movie... Each key toggles its screen ON/OFF, and you can rename the
+# keys from the web page ("Key 1 label"...).
+substitutions:
+  name: oled-macro
+  friendly_name: OLED Macro Pad
+
+packages:
+  base: !include common/base.yaml
+
+pcf8574:
+  - id: keys
+    i2c_id: bus_main
+    address: 0x20
+
+globals:
+  - {id: key_on, type: "std::array<bool, 4>", initial_value: "{}"}
+  - {id: flash, type: "std::array<float, 4>", initial_value: "{}"}
+
+text:
+  - platform: template
+    id: label_1
+    name: Key 1 label
+    mode: text
+    optimistic: true
+    max_length: 12
+    restore_value: true
+    initial_value: "LAMP"
+  - platform: template
+    id: label_2
+    name: Key 2 label
+    mode: text
+    optimistic: true
+    max_length: 12
+    restore_value: true
+    initial_value: "MUSIC"
+  - platform: template
+    id: label_3
+    name: Key 3 label
+    mode: text
+    optimistic: true
+    max_length: 12
+    restore_value: true
+    initial_value: "MOVIE"
+  - platform: template
+    id: label_4
+    name: Key 4 label
+    mode: text
+    optimistic: true
+    max_length: 12
+    restore_value: true
+    initial_value: "PARTY"
+
+binary_sensor:
+  - platform: gpio
+    name: Key 1
+    pin: {pcf8574: keys, number: 0, mode: {input: true}, inverted: true}
+    on_press:
+      - lambda: |-
+          id(key_on)[0] = !id(key_on)[0];
+          id(flash)[0] = 0.5f;
+      - homeassistant.event:
+          event: esphome.oled_macro_key
+          data:
+            key: "1"
+  - platform: gpio
+    name: Key 2
+    pin: {pcf8574: keys, number: 1, mode: {input: true}, inverted: true}
+    on_press:
+      - lambda: |-
+          id(key_on)[1] = !id(key_on)[1];
+          id(flash)[1] = 0.5f;
+      - homeassistant.event:
+          event: esphome.oled_macro_key
+          data:
+            key: "2"
+  - platform: gpio
+    name: Key 3
+    pin: {pcf8574: keys, number: 2, mode: {input: true}, inverted: true}
+    on_press:
+      - lambda: |-
+          id(key_on)[2] = !id(key_on)[2];
+          id(flash)[2] = 0.5f;
+      - homeassistant.event:
+          event: esphome.oled_macro_key
+          data:
+            key: "3"
+  - platform: gpio
+    name: Key 4
+    pin: {pcf8574: keys, number: 3, mode: {input: true}, inverted: true}
+    on_press:
+      - lambda: |-
+          id(key_on)[3] = !id(key_on)[3];
+          id(flash)[3] = 0.5f;
+      - homeassistant.event:
+          event: esphome.oled_macro_key
+          data:
+            key: "4"
+
+interval:
+  - interval: 50ms
+    then:
+      - lambda: for (int i = 0; i < 4; i++) id(flash)[i] = std::max(0.0f, id(flash)[i] - 0.05f);
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: key_1
+    update_interval: 100ms
+    lambda: |-
+      G g(it);
+      keyScreen(g, id(label_1).state.c_str(), id(key_on)[0], id(flash)[0]);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: key_2
+    update_interval: 100ms
+    lambda: |-
+      G g(it);
+      keyScreen(g, id(label_2).state.c_str(), id(key_on)[1], id(flash)[1]);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: key_3
+    update_interval: 100ms
+    lambda: |-
+      G g(it);
+      keyScreen(g, id(label_3).state.c_str(), id(key_on)[2], id(flash)[2]);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch3
+    address: 0x3C
+    id: key_4
+    update_interval: 100ms
+    lambda: |-
+      G g(it);
+      keyScreen(g, id(label_4).state.c_str(), id(key_on)[3], id(flash)[3]);

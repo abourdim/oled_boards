@@ -1,0 +1,36 @@
+# FACE 3 - "The Fly" (ESPHome): two eyes + a nose.
+# Pick a mood on the web page (http://oled-face3.local) or in Home Assistant,
+# let "Auto drama" choose for you, or press "Sneeze".
+substitutions:
+  name: oled-face3
+  friendly_name: OLED Face 3
+
+packages:
+  base: !include common/base.yaml
+  face: !include common/face_controls.yaml
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: left_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), false, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: right_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), true, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: nose
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawNose(g, face());

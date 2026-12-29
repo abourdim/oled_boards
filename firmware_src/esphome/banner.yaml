@@ -1,0 +1,70 @@
+# BANNER 1x4 - "Mega Ticker" (ESPHome): four screens, one 512x64 strip.
+# Type a message on the web page or send one from Home Assistant:
+#   service: text.set_value  target: text.oled_banner_message  data: {value: "GOAL!!!"}
+substitutions:
+  name: oled-banner
+  friendly_name: OLED Banner
+
+packages:
+  base: !include common/base.yaml
+
+select:
+  - platform: template
+    id: scene
+    name: Scene
+    optimistic: true
+    options: [Ticker, Disco]
+    initial_option: Ticker
+
+text:
+  - platform: template
+    id: message
+    name: Message
+    mode: text
+    optimistic: true
+    max_length: 60
+    restore_value: true
+    initial_value: "WARNING: CAT ON KEYBOARD"
+
+interval:
+  - interval: 40ms
+    then:
+      - lambda: oledfun::banner::step(0.04f, id(scene).active_index().value_or(0), id(message).state.size());
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: part_1
+    update_interval: 60ms
+    lambda: |-
+      G g(it, 0, 0);
+      oledfun::banner::draw(g, 0, id(scene).active_index().value_or(0), id(message).state.c_str());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: part_2
+    update_interval: 60ms
+    lambda: |-
+      G g(it, 128, 0);
+      oledfun::banner::draw(g, 128, id(scene).active_index().value_or(0), id(message).state.c_str());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: part_3
+    update_interval: 60ms
+    lambda: |-
+      G g(it, 256, 0);
+      oledfun::banner::draw(g, 256, id(scene).active_index().value_or(0), id(message).state.c_str());
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch3
+    address: 0x3C
+    id: part_4
+    update_interval: 60ms
+    lambda: |-
+      G g(it, 384, 0);
+      oledfun::banner::draw(g, 384, id(scene).active_index().value_or(0), id(message).state.c_str());

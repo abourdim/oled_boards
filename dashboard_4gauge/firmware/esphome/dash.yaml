@@ -1,0 +1,97 @@
+# DASHBOARD 4 gauges - "Robot Vital Signs" (ESPHome), with real sensors:
+#   1 chip temperature   2 Wi-Fi signal   3 free memory   4 BOREDOM (fake!)
+# Press "Entertain the robot" on the web page to reset the boredom.
+# All four values also appear in Home Assistant.
+substitutions:
+  name: oled-dash
+  friendly_name: OLED Dashboard
+
+packages:
+  base: !include common/base.yaml
+
+debug:
+
+globals:
+  - {id: boredom, type: float, initial_value: "0"}
+
+sensor:
+  - platform: internal_temperature
+    id: chip_temp
+    name: Chip temperature
+  - platform: wifi_signal
+    id: wifi_dbm
+    name: Wi-Fi signal
+    update_interval: 5s
+  - platform: debug
+    free:
+      id: free_mem
+      name: Free memory
+  - platform: template
+    name: Boredom
+    unit_of_measurement: "%"
+    lambda: return id(boredom);
+    update_interval: 10s
+
+button:
+  - platform: template
+    name: Entertain the robot
+    on_press:
+      - lambda: id(boredom) = 0;
+
+interval:
+  - interval: 250ms
+    then:
+      - lambda: id(boredom) = std::min(100.0f, id(boredom) + 0.5f);
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: gauge_1
+    update_interval: 250ms
+    lambda: |-
+      G g(it); g.fillScreen(0);
+      gaugeTitle(g, "CHIP TEMP");
+      dial(g, id(chip_temp).state, 20, 80, "%.1f C");
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: gauge_2
+    update_interval: 250ms
+    lambda: |-
+      G g(it); g.fillScreen(0);
+      gaugeTitle(g, "WI-FI SIGNAL");
+      float v = id(wifi_dbm).state;
+      int bars = std::isnan(v) ? 0 : v > -55 ? 4 : v > -65 ? 3 : v > -75 ? 2 : v > -85 ? 1 : 0;
+      for (int k = 0; k < 4; k++) {
+        int h = 10 + k * 12;
+        if (k < bars) g.fillRect(24 + k * 22, 60 - h, 16, h, 1); else g.drawRect(24 + k * 22, 60 - h, 16, h, 1);
+      }
+      char s[16]; snprintf(s, sizeof s, std::isnan(v) ? "--" : "%.0f dBm", v);
+      g.setCursor(80, 12); g.print(s);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: gauge_3
+    update_interval: 250ms
+    lambda: |-
+      G g(it); g.fillScreen(0);
+      gaugeTitle(g, "FREE MEMORY");
+      float kb = id(free_mem).state / 1024.0f;
+      char s[16]; snprintf(s, sizeof s, "%.0f KB", kb);
+      bar(g, kb / 320.0f, s);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch3
+    address: 0x3C
+    id: gauge_4
+    update_interval: 250ms
+    lambda: |-
+      G g(it); g.fillScreen(0);
+      gaugeTitle(g, "BOREDOM METER");
+      if (id(boredom) >= 100) { textCenter(g, "SO BORED", 64, 14, 2); textCenter(g, "press the button!", 64, 40, 1); return; }
+      char s[8]; snprintf(s, sizeof s, "%d%%", (int) id(boredom));
+      bar(g, id(boredom) / 100.0f, s);

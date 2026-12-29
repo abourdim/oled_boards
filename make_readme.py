@@ -8,6 +8,9 @@ src = open(os.path.join(HERE, "build_boards.py"), encoding="utf-8").read()
 ns = {"__file__": os.path.join(HERE, "build_boards.py")}
 exec(src.split("name = sys.argv[1]")[0], ns)
 LAYOUTS = ns["LAYOUTS"]
+fw = {"__name__": "fw", "__file__": os.path.join(HERE, "firmware_src", "make_firmware.py")}
+exec(open(os.path.join(HERE, "firmware_src", "make_firmware.py"), encoding="utf-8").read(), fw)
+FW = fw["BOARDS"]
 
 ANIM = {"face3": "face-3", "face4": "face-4", "grid4": "big-display", "banner": "banner",
         "clock": "clock", "dash": "dashboard", "macro": "macro-pad", "robot8": "robot-head"}
@@ -198,6 +201,21 @@ The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
 there, so this board can hang off one of its channels.
 R1 and R2 (4k7 pull-ups) are optional: fit them only if the host has none.
 
+## Firmware: {FW[name][1]}
+
+{FW[name][3]}
+
+`firmware/` is a standalone project for an ESP32-C3 (I2C on SDA GPIO8, SCL
+GPIO9), in two versions: PlatformIO (the full demo) and ESPHome (phone and
+Home Assistant control). Start the menu and follow it:
+
+```bash
+cd firmware && ./launch.sh
+```
+
+It checks and installs the tools, builds, lists the serial ports, flashes and
+shows what the board says. More in [firmware/README.md](firmware/README.md).
+
 ## Plug-in version (stands up like the VL53L0X riser)
 
 ![plug-in version](plug_in/top.png)
@@ -248,6 +266,7 @@ let JLCPCB assemble it.
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders
+- `firmware/`: demo firmware (PlatformIO + ESPHome) with `launch.sh`
 
 Regenerate from the folder above: `./make_board.sh {name}`
 

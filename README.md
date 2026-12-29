@@ -66,6 +66,35 @@ Every board has two 4-pin plugs on the same bus:
 The switches use 0x70 and 0x72, never 0x71, where the micro:bit robot's own
 PCA9546A sits.
 
+## Firmware
+
+Every board folder has a standalone `firmware/` project for an ESP32-C3 (I2C
+on SDA GPIO8, SCL GPIO9) with a fun demo that shows what the board can do,
+in two versions: PlatformIO (Arduino C++, runs by itself) and ESPHome
+(controlled from a phone or Home Assistant). In any board folder:
+
+```bash
+cd firmware && ./launch.sh
+```
+
+The menu checks and installs the tools, builds, lists the serial ports,
+flashes and shows what the board says.
+
+| Board | Demo |
+|---|---|
+| Face 3 | The Fly: the eyes chase a fly until it lands on the nose... ACHOO! |
+| Face 4 | Joke Bot: tells jokes over its mouth and laughs at them |
+| Big display | Arcade Wall: hyperspace, robot Pong, Game of Life, hacker rain, LEVEL UP! |
+| Banner | Mega Ticker: giant messages, a robot runner game, disco equalizer |
+| Clock | Rolling Clock: rolling digits, speedrun stopwatch, homework timer |
+| Dashboard | Robot Vital Signs: chip temperature, memory, pizza level, boredom meter |
+| Macro pad | Whack-a-Bot: reaction game with a saved high score, reaction board |
+| Robot head | Drama Robot: 8 screens of emotions with subtitles |
+
+The board folders are generated from `firmware_src/` (shared library, demos,
+ESPHome configs, `launch.sh`): edit there, then run
+`python3 firmware_src/make_firmware.py`.
+
 ## Plug-in versions
 
 Every board also comes as a plug-in version, in its `plug_in/` folder. It
