@@ -1,0 +1,9 @@
+# Mega Ticker
+fps 12.5
+chapter Giant ticker: 40 px letters scroll over 512 pixels
+run 20
+chapter Robot runner: jumps over piles of homework (sometimes... OOPS!)
+run 15
+skip 5
+chapter Disco mode: 32-band equalizer with a DJ
+run 10

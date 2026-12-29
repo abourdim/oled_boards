@@ -96,6 +96,11 @@ README = """<p align="center">
 
 {what}
 
+**See every feature:** [`features.html`](https://abourdim.github.io/oled_boards/{folder}/firmware/features.html)
+replays the real firmware frame by frame, with chapters, the serial monitor,
+the ESPHome controls and the build size. It also works offline: open the file
+in a browser, or choose menu 9.
+
 Everything for this board is in this folder: copy it anywhere and it still
 builds. It runs on an ESP32-C3 (richa boards, ESP32-C3 SuperMini...) with the
 board on its I2C pins: **SDA GPIO8, SCL GPIO9**.
@@ -116,7 +121,7 @@ board on its I2C pins: **SDA GPIO8, SCL GPIO9**.
 | 6 List serial ports | which USB boards are plugged in |
 | 7 Flash | build and upload to the board |
 | 8 Monitor | see what the board says (it narrates the show!) |
-| 9 Simulator | see this board animated in the browser |
+| 9 Features | open `features.html`: every feature, replayed from the real firmware |
 | 10 Clean | delete the build folders |
 
 One step at a time also works: `./launch.sh flash`, `./launch.sh monitor`.
@@ -135,6 +140,7 @@ On a hot laptop builds use one core (`JOBS=1`); on a desktop try `JOBS=4 ./launc
 - `src/main.cpp`: the demo - read it, change the texts, make it yours
 - `lib/OledBoards/`: talks to the I2C switches and the screens (+ the cartoon face)
 - `esphome/`: the ESPHome version (`oled_fun.h` is made from the library by `make_oled_fun.py`)
+- `features.html`: the replay of every feature (made by `firmware_src/sim/make_pages.py`)
 - `launch.sh`: the menu
 - `platformio.ini`: the PlatformIO settings (pins, libraries)
 
@@ -183,7 +189,7 @@ def main():
         os.chmod(j("launch.sh"), 0o755)
         copy(os.path.join(HERE, ".gitignore"), j(".gitignore"))
         open(j("README.md"), "w", encoding="utf-8").write(README.format(
-            id=bid, label=label, what=what, esphome=ESPHOME_WHAT[bid],
+            id=bid, folder=folder, label=label, what=what, esphome=ESPHOME_WHAT[bid],
             wifi=("for the clock's time (PlatformIO) and for ESPHome" if bid == "clock" else "for the ESPHome version"),
             pio_wifi=("optional, for the time" if bid == "clock" else "not needed"),
             pio_ctl=("SET / + / - buttons" if bid in ("clock",) else "the 4 keys" if bid == "macro" else "it runs by itself")))

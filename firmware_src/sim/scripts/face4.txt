@@ -1,0 +1,3 @@
+# Joke Bot: four jokes, the 4th one flops (chapters from the serial log)
+fps 12.5
+run 75

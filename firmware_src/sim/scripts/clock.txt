@@ -1,0 +1,28 @@
+# Rolling Clock: the keys are SET=1, +=2, -=4
+fps 12.5
+keys on
+skip 0.5
+# set the time to 12:59 with "-" (one minute per press), then wait for :50
+presses 4 59
+skip 40
+chapter Rolling clock: digits roll, a wave on the hour (time set with the buttons)
+run 16
+chapter SPEEDRUN stopwatch: SET, then + to start and stop, - to reset
+press 1
+run 1
+press 2
+run 12
+press 2
+run 2
+press 4
+run 1.5
+chapter HOMEWORK timer: SET, - adds 5 minutes, + starts
+press 1
+run 1
+press 4
+run 1.5
+press 2
+run 4
+skip 1792
+chapter Last seconds of homework... then GO PLAY OUT SIDE!
+run 12

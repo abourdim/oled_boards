@@ -5,7 +5,7 @@
 #   ./launch.sh              show the menu
 #   ./launch.sh <step>       run one step, for example: ./launch.sh flash
 #
-# Steps: check install builder wifi build ports flash monitor sim clean help
+# Steps: check install builder wifi build ports flash monitor sim (features page) clean help
 #
 # Two ways to build the demo:
 #   PlatformIO  (Arduino C++, src/main.cpp)   - the full fun demo, no Wi-Fi needed
@@ -276,9 +276,15 @@ do_monitor() {
 
 
 do_sim() {
-  title "🌐 Simulator"
-  info "$SIM_URL#clock (see this board animated, no hardware needed)"
+  title "🌐 Features"
   local u="$SIM_URL#clock"
+  if [ -f features.html ]; then
+    u="$PWD/features.html"
+    info "Opening features.html: every feature, replayed from the real firmware"
+    info "Live, all boards: $SIM_URL#clock"
+  else
+    info "$u (see this board animated, no hardware needed)"
+  fi
   if [ "$WINDOWS" = 1 ]; then start "" "$u"
   elif [ "$(uname -s)" = Darwin ]; then open "$u"
   else xdg-open "$u" >/dev/null 2>&1 & fi
@@ -303,7 +309,7 @@ menu() {
   ${BOLD} 1)${OFF} 🔍 Check install           ${BOLD} 6)${OFF} 🔌 List serial ports
   ${BOLD} 2)${OFF} 📦 Install                 ${BOLD} 7)${OFF} ⚡ Flash (build + upload)
   ${BOLD} 3)${OFF} 🔧 Pick a builder          ${BOLD} 8)${OFF} 👀 Monitor (see what it says)
-  ${BOLD} 4)${OFF} 📶 Wi-Fi settings          ${BOLD} 9)${OFF} 🌐 Simulator (web)
+  ${BOLD} 4)${OFF} 📶 Wi-Fi settings          ${BOLD} 9)${OFF} 🌐 Features (browser)
   ${BOLD} 5)${OFF} 🛠️  Build                   ${BOLD}10)${OFF} 🧹 Clean
                                 ${BOLD} 0)${OFF} 👋 Quit
 EOF

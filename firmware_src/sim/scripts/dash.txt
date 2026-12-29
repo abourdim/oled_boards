@@ -1,0 +1,8 @@
+# Robot Vital Signs
+fps 12.5
+chapter Real gauges: chip temperature (dial) and free memory (graph)
+run 15
+chapter PIZZA LOW: NOM NOM refill
+run 9
+chapter BOREDOM 100 %: barrel roll!
+run 6

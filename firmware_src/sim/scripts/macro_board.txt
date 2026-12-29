@@ -1,0 +1,15 @@
+# Part 2 (keys fitted): hold keys 1 + 4 for the reaction board, then press each key.
+fps 12.5
+keys on
+run 1
+chapter Reaction board: hold keys 1 + 4, then GG, LOL, BRB, RAGE
+hold 9 1.3
+run 1
+press 1
+run 1.5
+press 2
+run 1.5
+press 4
+run 1.5
+press 8
+run 2.5

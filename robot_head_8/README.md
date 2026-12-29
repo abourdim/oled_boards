@@ -58,6 +58,9 @@ cd firmware && ./launch.sh
 It checks and installs the tools, builds, lists the serial ports, flashes and
 shows what the board says. More in [firmware/README.md](firmware/README.md).
 
+**See every feature:** [`firmware/features.html`](https://abourdim.github.io/oled_boards/robot_head_8/firmware/features.html)
+replays the real firmware frame by frame, with chapters and the serial monitor.
+
 ## Plug-in version (stands up like the VL53L0X riser)
 
 ![plug-in version](plug_in/top.png)

@@ -1,0 +1,16 @@
+# Arcade Wall: a part of each 15 s scene
+fps 12.5
+chapter Hyperspace: warp speed through 160 stars
+run 7
+skip 8
+chapter Robot Pong: two bots play, with trash talk
+run 11
+skip 4
+chapter Alien bacteria: Conway's Game of Life on 128x64 cells
+run 7
+skip 8
+chapter Hacker rain: "hacking the school Wi-Fi"... just kidding
+run 14
+skip 1
+chapter LEVEL UP! bouncing box, stars on corner hits
+run 15

@@ -78,18 +78,20 @@ cd firmware && ./launch.sh
 ```
 
 The menu checks and installs the tools, builds, lists the serial ports,
-flashes and shows what the board says.
+flashes and shows what the board says. Each `features.html` replays the real
+firmware frame by frame (compiled for a PC by `firmware_src/sim/make_pages.py`),
+with chapters, the serial monitor, the ESPHome controls and the build size.
 
-| Board | Demo |
-|---|---|
-| Face 3 | The Fly: the eyes chase a fly until it lands on the nose... ACHOO! |
-| Face 4 | Joke Bot: tells jokes over its mouth and laughs at them |
-| Big display | Arcade Wall: hyperspace, robot Pong, Game of Life, hacker rain, LEVEL UP! |
-| Banner | Mega Ticker: giant messages, a robot runner game, disco equalizer |
-| Clock | Rolling Clock: rolling digits, speedrun stopwatch, homework timer |
-| Dashboard | Robot Vital Signs: chip temperature, memory, pizza level, boredom meter |
-| Macro pad | Whack-a-Bot: reaction game with a saved high score, reaction board |
-| Robot head | Drama Robot: 8 screens of emotions with subtitles |
+| Board | Demo | Every feature |
+|---|---|---|
+| Face 3 | The Fly: the eyes chase a fly until it lands on the nose... ACHOO! | [features.html](https://abourdim.github.io/oled_boards/face3_eyes_nose/firmware/features.html) |
+| Face 4 | Joke Bot: tells jokes over its mouth and laughs at them | [features.html](https://abourdim.github.io/oled_boards/face4_eyes_nose_mouth/firmware/features.html) |
+| Big display | Arcade Wall: hyperspace, robot Pong, Game of Life, hacker rain, LEVEL UP! | [features.html](https://abourdim.github.io/oled_boards/grid4_big_display/firmware/features.html) |
+| Banner | Mega Ticker: giant messages, a robot runner game, disco equalizer | [features.html](https://abourdim.github.io/oled_boards/banner_1x4/firmware/features.html) |
+| Clock | Rolling Clock: rolling digits, speedrun stopwatch, homework timer | [features.html](https://abourdim.github.io/oled_boards/clock_4digit/firmware/features.html) |
+| Dashboard | Robot Vital Signs: chip temperature, memory, pizza level, boredom meter | [features.html](https://abourdim.github.io/oled_boards/dashboard_4gauge/firmware/features.html) |
+| Macro pad | Whack-a-Bot: reaction game with a saved high score, reaction board | [features.html](https://abourdim.github.io/oled_boards/macropad_4key/firmware/features.html) |
+| Robot head | Drama Robot: 8 screens of emotions with subtitles | [features.html](https://abourdim.github.io/oled_boards/robot_head_8/firmware/features.html) |
 
 The board folders are generated from `firmware_src/` (shared library, demos,
 ESPHome configs, `launch.sh`): edit there, then run

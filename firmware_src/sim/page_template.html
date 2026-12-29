@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2ee,#0f1411);--ink:light-dark(#121a15,#e6eee8);--soft:light-dark(#56665c,#9aaba0);--panel:light-dark(#ffffff,#172019);--line:light-dark(#d4ddd6,#28342c);--acc:#1f9fe0;--accink:#fff;--pcb:#2c4f33}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 48px}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+header img{height:52px}
+header .t{flex:1 1 320px}
+header h1{font-size:clamp(28px,4vw,42px)}
+header p{margin:6px 0 0;color:var(--soft);max-width:70ch}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stage{position:relative}
+#board{display:block;width:100%;height:auto;border-radius:10px}
+#close{display:none;flex-wrap:wrap;gap:14px;justify-content:center;padding:8px 0}
+#close figure{margin:0;text-align:center;font-size:13px;color:var(--soft)}
+#close canvas{display:block;width:256px;height:128px;image-rendering:pixelated;image-rendering:crisp-edges;border:6px solid #10141a;border-radius:6px;background:#05070a}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 12px}
+button:hover{border-color:var(--acc)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;gap:4px;align-items:center}
+.seg span{font-size:13px;color:var(--soft);margin-right:4px}
+#scrub{flex:1 1 220px;accent-color:var(--acc);height:44px}
+#time{font:14px "JetBrains Mono",ui-monospace,monospace;color:var(--soft);min-width:110px;text-align:right}
+#now{margin-top:12px;font-weight:600;min-height:1.6em}
+#now small{display:block;font-weight:400;color:var(--soft)}
+h2{font-size:22px;margin-bottom:10px}
+ol.ch{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+ol.ch li button{width:100%;text-align:left;display:flex;gap:10px;align-items:baseline;border-color:transparent;background:transparent;font-weight:400;padding:6px 8px;min-height:40px}
+ol.ch li button b{font:13px "JetBrains Mono",ui-monospace,monospace;color:var(--soft);flex:0 0 58px;white-space:nowrap}
+ol.ch li button[aria-current=true]{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:var(--acc)}
+#serial{background:#0b0f0c;color:#b8f5c4;font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;border-radius:10px;padding:12px;height:230px;overflow:auto;white-space:pre-wrap;margin:0}
+#serial i{color:#6f8f77;font-style:normal}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:13px}
+td code{font:13px "JetBrains Mono",ui-monospace,monospace}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.note{color:var(--soft);font-size:14px}
+footer{margin-top:28px;color:var(--soft);font-size:14px;text-align:center}
+#err{display:none;color:#c0392b;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../../assets/logo_wdiy.svg" alt="workshop-diy.org" onerror="this.remove()">
+  <div class="t">
+    <h1 id="title"></h1>
+    <p id="what"></p>
+    <div class="links"><a id="lboard" href="#">Board on GitHub</a><a id="lfw" href="#">Firmware on GitHub</a><a id="live" href="#">Live simulator, all boards</a></div>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card" aria-label="Replay of the firmware">
+    <div class="stage">
+      <canvas id="board" role="img" aria-label="The board with its screens, replaying the firmware"></canvas>
+      <div id="close"></div>
+    </div>
+    <p id="err">This browser can't unpack the recording (it needs DecompressionStream: a 2023 or newer browser).</p>
+    <div class="ctl">
+      <button id="play" aria-label="Play or pause">▶</button>
+      <button id="restart" aria-label="Restart">⏮</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the recording">
+      <span id="time">0.0 / 0.0 s</span>
+    </div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Speed"><span>Speed</span>
+        <button data-speed="0.5">½×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div>
+      <div class="seg" role="group" aria-label="Screen colour"><span>Screens</span>
+        <button data-col="white" aria-pressed="true">White</button><button data-col="blue">Blue</button><button data-col="yb">Yellow + blue</button></div>
+      <div class="seg" role="group" aria-label="View"><span>View</span>
+        <button data-view="board" aria-pressed="true">Board</button><button data-view="close">Close-up</button></div>
+    </div>
+    <div id="now" aria-live="polite"></div>
+  </section>
+
+  <aside class="card">
+    <h2>What it does</h2>
+    <ol class="ch" id="chapters"></ol>
+  </aside>
+</div>
+
+<section class="card" style="margin-top:18px">
+  <h2>Serial monitor</h2>
+  <p class="note" style="margin-top:0">What the board prints at 115200 baud (<code>./launch.sh monitor</code>). Times are the firmware's own clock.</p>
+  <pre id="serial" aria-label="Serial output"></pre>
+</section>
+
+<div class="cols">
+  <section class="card">
+    <h2>ESPHome version</h2>
+    <p class="note" style="margin-top:0">The same board with <code>esphome/<span class="bid"></span>.yaml</code>: these appear in Home Assistant and on the board's own web page.</p>
+    <table id="esphome"><thead><tr><th>Type</th><th>Name</th><th>What it does</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="card">
+    <h2>Hardware</h2>
+    <table id="hw"><thead><tr><th>Screen</th><th>Switch</th><th>Channel</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="hwnote"></p>
+  </section>
+  <section class="card">
+    <h2>Fits easily</h2>
+    <p class="note" style="margin-top:0">PlatformIO build for the ESP32-C3.</p>
+    <div>RAM <b id="ramt"></b></div><div class="bar"><i id="ramb"></i></div>
+    <div>Flash <b id="flt"></b></div><div class="bar"><i id="flb"></i></div>
+    <p class="note" id="buildnote"></p>
+  </section>
+</div>
+
+<section class="card" style="margin-top:18px">
+  <h2>How this page was made</h2>
+  <p class="note" style="margin:0">Nothing here is redrawn by hand: the real firmware (<code>src/main.cpp</code> and <code>lib/OledBoards</code>, with the real Adafruit GFX library) was compiled for a PC with stand-ins for the clock, the I2C bus and the screens, run by a short script that presses the keys, and every picture the screens got was recorded. On the board the screens refresh as fast as the 400 kHz bus allows, so motion can look a little smoother or choppier than here.</p>
+</section>
+
+<footer>powered by <a href="https://workshop-diy.org">workshop-diy.org</a></footer>
+</div>
+
+<script>
+const P = /*PAGE*/null;
+const $ = (s) => document.querySelector(s);
+const L = P.layout, N = P.n, FS = 6 + N * 1024;
+let T = [], INV, KEYS, PX, dur = 0, cur = 0, playing = false, speed = 1, col = "white", view = "board", logShown = -1;
+
+$("#title").textContent = P.label;
+$("#what").textContent = P.what;
+$("#live").href = "https://abourdim.github.io/oled_boards/animation/#" + P.anim;
+$("#lboard").href = "https://github.com/abourdim/oled_boards/tree/main/" + P.folder;
+$("#lfw").href = "https://github.com/abourdim/oled_boards/tree/main/" + P.folder + "/firmware";
+document.querySelectorAll(".bid").forEach((e) => (e.textContent = P.id));
+
+// ---------- static sections ----------
+const esb = $("#esphome tbody");
+for (const [type, name, what] of P.esphome) {
+  const tr = esb.insertRow();
+  tr.insertCell().innerHTML = "<code></code>"; tr.cells[0].firstChild.textContent = type;
+  tr.insertCell().textContent = name;
+  tr.insertCell().textContent = what;
+}
+const hwb = $("#hw tbody");
+for (const m of L.mods) {
+  const tr = hwb.insertRow();
+  tr.insertCell().textContent = m.label + (m.flip ? " (upside down)" : "");
+  tr.insertCell().textContent = m.addr;
+  tr.insertCell().textContent = m.ch;
+}
+$("#hwnote").textContent = "Every screen is an SSD1306 at 0x3C; the PCA9546A switch" + (P.switches.length > 1 ? "es (" + P.switches.join(", ") + ")" : " (" + P.switches[0] + ")") +
+  " connects one at a time. " + (L.keys.length ? "Keys " + L.keys.map((k) => k.label).join(", ") + " are read by a PCF8574 at 0x20. " : "") +
+  "Plug: GND VCC SCL SDA, ESP32-C3 SDA GPIO8, SCL GPIO9.";
+const pct = (a, b) => ((100 * a) / b).toFixed(1) + " %";
+$("#ramt").textContent = P.ram.toLocaleString("en") + " bytes (" + pct(P.ram, 327680) + ")";
+$("#ramb").style.width = pct(P.ram, 327680).replace(" ", "");
+$("#flt").textContent = P.flash.toLocaleString("en") + " bytes (" + pct(P.flash, 1310720) + ")";
+$("#flb").style.width = pct(P.flash, 1310720).replace(" ", "");
+if (P.buildnote) $("#buildnote").textContent = P.buildnote;
+
+const chList = $("#chapters");
+P.chapters.forEach(([t, title], i) => {
+  const li = document.createElement("li"), b = document.createElement("button");
+  b.innerHTML = "<b></b><span></span>";
+  b.firstChild.textContent = (t / 1000).toFixed(1) + " s";
+  b.lastChild.textContent = title;
+  b.onclick = () => { seek(t + 1); if (!playing) toggle(); };
+  li.append(b); chList.append(li);
+});
+
+// ---------- decoding ----------
+async function decode() {
+  const bin = Uint8Array.from(atob(P.frames), (c) => c.charCodeAt(0));
+  const raw = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  const n = raw.length / FS;
+  INV = new Uint8Array(n); KEYS = new Uint8Array(n); PX = new Uint8Array(n * N * 1024);
+  const dv = new DataView(raw.buffer);
+  for (let f = 0; f < n; f++) {
+    const o = f * FS;
+    T.push(dv.getUint32(o, true)); INV[f] = raw[o + 4]; KEYS[f] = raw[o + 5];
+    const dst = f * N * 1024, prev = dst - N * 1024;
+    for (let k = 0; k < N * 1024; k++) PX[dst + k] = raw[o + 6 + k] ^ (f ? PX[prev + k] : 0);
+  }
+  dur = T[n - 1];
+  $("#scrub").max = dur;
+}
+
+// ---------- drawing ----------
+const shots = L.mods.map(() => { const c = document.createElement("canvas"); c.width = 128; c.height = 64; return c; });
+const imgs = shots.map((c) => c.getContext("2d").createImageData(128, 64));
+const COL = { white: [[232, 244, 255]], blue: [[90, 200, 255]], yb: [[255, 214, 74], [90, 200, 255]] };
+function paintScreens(f) {
+  for (let s = 0; s < N; s++) {
+    const d = imgs[s].data, base = (f * N + s) * 1024, inv = (INV[f] >> s) & 1;
+    for (let y = 0; y < 64; y++) {
+      const c = COL[col][col === "yb" && y >= 16 ? 1 : 0];
+      for (let x = 0; x < 128; x++) {
+        const on = ((PX[base + y * 16 + (x >> 3)] >> (7 - (x & 7))) & 1) ^ inv, i = (y * 128 + x) * 4;
+        if (on) { d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; } else { d[i] = 6; d[i + 1] = 8; d[i + 2] = 12; }
+        d[i + 3] = 255;
+      }
+    }
+    shots[s].getContext("2d").putImageData(imgs[s], 0, 0);
+  }
+}
+const cv = $("#board"), g = cv.getContext("2d");
+let S = 6;
+function sizeBoard() {
+  const w = cv.parentElement.clientWidth, dpr = window.devicePixelRatio || 1;
+  S = Math.min(w / (L.W + 4), 8, (window.innerHeight * 0.62) / (L.H + 4));
+  cv.style.width = (L.W + 4) * S + "px"; cv.style.height = (L.H + 4) * S + "px";
+  cv.width = Math.round((L.W + 4) * S * dpr); cv.height = Math.round((L.H + 4) * S * dpr);
+  g.setTransform(S * dpr, 0, 0, S * dpr, 2 * S * dpr, 2 * S * dpr);
+  draw();
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function blit(ctx, img, x, y, w, h, flip, smooth) {
+  ctx.save(); ctx.imageSmoothingEnabled = smooth;
+  if (flip) { ctx.translate(x + w, y + h); ctx.rotate(Math.PI); ctx.drawImage(img, 0, 0, w, h); }
+  else ctx.drawImage(img, x, y, w, h);
+  ctx.restore();
+}
+function draw() {
+  if (!T.length) return;
+  const f = frameAt(cur), dpr = window.devicePixelRatio || 1, keys = KEYS[f];
+  paintScreens(f);
+  if (view === "close") return drawClose();
+  g.clearRect(-2, -2, L.W + 4, L.H + 4);
+  g.fillStyle = "#2c4f33"; rr(0, 0, L.W, L.H, 3); g.fill();
+  g.strokeStyle = "#467a50"; g.lineWidth = 0.5; g.stroke();
+  const smooth = L.aw * S * dpr < 128;
+  L.mods.forEach((m, s) => {
+    g.fillStyle = "#1c3d8f"; rr(m.x, m.y, L.mw, L.mh, 1); g.fill();
+    g.fillStyle = "#10141a"; g.fillRect(m.ax - 1, m.ay - 1, L.aw + 2, L.ah + 2);
+    blit(g, shots[s], m.ax, m.ay, L.aw, L.ah, m.flip, smooth);
+    g.fillStyle = "#e9f3ea"; g.font = "600 2.1px Inter, sans-serif"; g.textAlign = "center";
+    const ty = m.flip ? m.ay - 2.2 : m.ay + L.ah + 3.6;
+    g.fillText(m.label + "  " + m.addr + " ch" + m.ch, m.x + L.mw / 2, ty);
+  });
+  if (L.colon) { g.fillStyle = "#e9f3ea"; for (const y of [L.colon[1], L.colon[2]]) { g.beginPath(); g.arc(L.colon[0], y, 1.3, 0, 7); g.fill(); } }
+  L.keys.forEach((k, i) => {
+    const down = (keys >> i) & 1, h = k.size / 2;
+    g.fillStyle = "#c9cfd4"; rr(k.x - h, k.y - h, k.size, k.size, 1); g.fill();
+    g.fillStyle = down ? "#1f9fe0" : "#3a3f45"; g.beginPath(); g.arc(k.x, k.y, h * 0.62 * (down ? 0.85 : 1), 0, 7); g.fill();
+    g.fillStyle = "#e9f3ea"; g.font = "600 2.4px Inter, sans-serif"; g.textAlign = "center";
+    g.fillText(k.label, k.x, k.y - h - 1);
+  });
+}
+const closeBox = $("#close");
+const closeCv = L.mods.map((m) => {
+  const fig = document.createElement("figure"), c = document.createElement("canvas"), cap = document.createElement("figcaption");
+  c.width = 256; c.height = 128; cap.textContent = m.label;
+  fig.append(c, cap); closeBox.append(fig); return c;
+});
+function drawClose() {
+  L.mods.forEach((m, s) => blit(closeCv[s].getContext("2d"), shots[s], 0, 0, 256, 128, m.flip, false));
+}
+
+// ---------- serial + chapters ----------
+const ser = $("#serial");
+function showLog(t) {
+  let k = 0;
+  while (k < P.log.length && P.log[k][0] <= t) k++;
+  if (k === logShown) return;
+  const from = k < logShown ? Math.max(0, k - 300) : Math.max(logShown, k - 300, 0);
+  if (k < logShown || logShown < 0) ser.textContent = "";
+  const frag = document.createDocumentFragment();
+  for (let i = from; i < k; i++) {
+    const it = document.createElement("i"); it.textContent = P.log[i][1].toFixed(1).padStart(7) + " s  ";
+    frag.append(it, P.log[i][2] + "\n");
+  }
+  ser.append(frag);
+  while (ser.childNodes.length > 700) ser.removeChild(ser.firstChild);
+  ser.scrollTop = ser.scrollHeight;
+  logShown = k;
+}
+let curCh = -1;
+function showChapter(t) {
+  let c = -1;
+  P.chapters.forEach(([ct], i) => { if (ct <= t) c = i; });
+  if (c === curCh) return;
+  curCh = c;
+  chList.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === c));
+  $("#now").innerHTML = c < 0 ? "" : "<small>Now</small>";
+  if (c >= 0) $("#now").append(P.chapters[c][1]);
+}
+
+// ---------- playback ----------
+function frameAt(t) { let lo = 0, hi = T.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (T[m] <= t) lo = m; else hi = m - 1; } return lo; }
+function update() {
+  $("#scrub").value = cur;
+  $("#time").textContent = (cur / 1000).toFixed(1) + " / " + (dur / 1000).toFixed(1) + " s";
+  draw(); showLog(cur); showChapter(cur);
+}
+function seek(t) { cur = Math.max(0, Math.min(dur, t)); logShown = -1; update(); }
+let last = 0;
+function tick(now) {
+  if (playing) {
+    cur += (now - last) * speed;
+    if (cur > dur) { cur = 0; logShown = -1; }
+    update();
+  }
+  last = now;
+  requestAnimationFrame(tick);
+}
+function toggle() { playing = !playing; $("#play").textContent = playing ? "⏸" : "▶"; $("#play").setAttribute("aria-pressed", playing); }
+$("#play").onclick = toggle;
+$("#restart").onclick = () => seek(0);
+$("#scrub").oninput = (e) => seek(+e.target.value);
+function seg(attr, fn) {
+  document.querySelectorAll("[data-" + attr + "]").forEach((b) => (b.onclick = () => {
+    document.querySelectorAll("[data-" + attr + "]").forEach((o) => o.setAttribute("aria-pressed", o === b));
+    fn(b.dataset[attr]); draw();
+  }));
+}
+seg("speed", (v) => (speed = +v));
+seg("col", (v) => (col = v));
+seg("view", (v) => { view = v; cv.style.display = v === "board" ? "block" : "none"; closeBox.style.display = v === "close" ? "flex" : "none"; });
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.key !== " ") return;
+  if (e.key === " ") { e.preventDefault(); toggle(); }
+  if (e.key === "ArrowRight") seek(cur + 2000);
+  if (e.key === "ArrowLeft") seek(cur - 2000);
+});
+new ResizeObserver(sizeBoard).observe(cv.parentElement);
+decode().then(() => { sizeBoard(); update(); toggle(); requestAnimationFrame((n) => { last = n; tick(n); }); })
+  .catch((e) => { $("#err").style.display = "block"; console.error(e); });
+</script>
+</body>
+</html>

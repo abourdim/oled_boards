@@ -1,0 +1,4 @@
+# Whack-a-Bot: keys 1..4 = 1 2 4 8. Part 1: no keys fitted, the demo player plays.
+fps 12.5
+chapter Whack-a-Bot: hit the key under the angry bot (the demo player plays here)
+run 50
