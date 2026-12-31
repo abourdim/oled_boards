@@ -37,6 +37,11 @@ workshop stock.
   <img src="macropad_4key/top.png" width="49%">
 </p>
 
+The boards are compact and light: 2 mm margins, 6 mm rounded corners, windows
+milled behind the screens, and the switch chip hidden under a screen. Fit the
+screens in the female sockets (not soldered flat) and screw the board
+down before plugging them in: some M3 holes are under a screen.
+
 ## See them animated
 
 **[Open the live simulator](https://abourdim.github.io/oled_boards/animation/)**
@@ -104,7 +109,7 @@ stands upright like the VL53L0X riser: P1 and P2 become right-angle male
 headers (C91552) on the bottom edge, pins pointing down into a straight
 4-pin socket on the host, so no wires are needed. The board is 7 mm taller.
 Fit one plug only, check the pin order against the host's silkscreen, and
-screw or tie tall boards to the chassis through the M3 corner holes.
+screw or tie tall boards to the chassis through the M3 holes.
 
 | Board | Plug-in version |
 |---|---|

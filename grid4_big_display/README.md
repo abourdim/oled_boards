@@ -24,6 +24,14 @@ the switch, then draw on 0x3C as usual.
 | Bottom Left | 0x70 | 2 | 0x04 | upside down |
 | Bottom Right | 0x70 | 3 | 0x08 | upside down |
 
+## Size and mounting
+
+60.1 x 70.4 mm (plug-in version 77.4 mm tall), 6 mm rounded corners, with
+windows milled behind the screens to save weight. The switch chip sits **under
+a screen**, so fit the screens in the female sockets from the parts
+list: do not solder them flat on the board. Some of the four M3 holes are under
+a screen too: screw the board down first, then plug the screens in.
+
 ## Plug it in
 
 Two 4-pin plugs on the same bus. Use whichever matches your board:
@@ -76,7 +84,7 @@ board then stands upright behind the socket, screens facing forward.
 - The pins are numbered from the right (pin 1 = SDA): a right-angle header
   on the front can only point down that way. The nets follow the order above.
 - A tall board is a lever on 4 pins: screw or tie it to the
-  chassis through the M3 corner holes.
+  chassis through the M3 holes.
 - Files: `plug_in/oled_grid4_plug.kicad_pcb`, `plug_in/gerbers.zip`,
   `plug_in/bom.csv`, renders. Regenerate: `./make_board.sh grid4-plug`
 
