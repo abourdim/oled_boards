@@ -100,7 +100,7 @@
 	(net 20 "SCL")
 	(net 21 "SDA")
 	(net 22 "RST1")
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "028caea0-7364-4e88-9e85-41c2d1c76eff")
 		(at 156.2 162.5)
@@ -153,7 +153,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -196,7 +196,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "0e1571b6-c880-4aee-bd91-324a68d629f5")
 		(at 132.699999 186.5)
@@ -249,7 +249,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -292,7 +292,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "136cac75-30f2-4b54-a198-36622d44a11e")
 		(at 185 157.2)
@@ -345,7 +345,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -388,7 +388,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "1cd6f3c8-d8c2-48fc-9e26-14334a7641da")
 		(at 182.2 181.2)
@@ -441,7 +441,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -484,7 +484,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "1ce689b1-6891-4f53-a5f2-1b3b146959ae")
 		(at 182.2 109.2)
@@ -537,7 +537,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -580,7 +580,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "1dfc4f73-d9f6-414a-8640-b6cc969b065f")
 		(at 161.5 127.9)
@@ -633,7 +633,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -676,7 +676,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "210fda1d-2545-4801-bb1f-560682bae555")
 		(at 127.4 133.199999)
@@ -729,7 +729,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -772,7 +772,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "TSSOP-16_4.4x5mm_P0.65mm"
+	(footprint "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "2236986b-d841-4b22-9b0c-5e54b33bed79")
 		(at 144.45 133.5)
@@ -812,7 +812,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "NXP PCA9546APW,118 4-ch I2C switch @0x70"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -836,6 +836,9 @@
 				)
 			)
 		)
+		(path "/580714d6-fc67-5e1f-b829-2e6d0887804b")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.31 -2.735)
@@ -1153,7 +1156,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "26a338c7-3119-446a-a6af-18b69cc64e2c")
 		(at 185 133.199999)
@@ -1206,7 +1209,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -1249,7 +1252,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "302c5f87-3877-4cb1-ad1c-1d20219b59af")
 		(at 169.44 162.1 90)
@@ -1289,7 +1292,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1313,6 +1316,9 @@
 				)
 			)
 		)
+		(path "/259f61fd-847e-59ae-883d-0a0ebb3ce5f8")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -1524,7 +1530,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "30ce5912-3be7-4833-89df-3e2e4c7b7b4f")
 		(at 156.2 186.5)
@@ -1577,7 +1583,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -1620,7 +1626,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "340e088d-69e4-48cd-a993-65eb7095e723")
 		(at 132.699999 191.8)
@@ -1673,7 +1679,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -1716,7 +1722,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "3aa0cc0d-c67a-4a0e-8a23-2237fee7288b")
 		(at 140.64 162.1 90)
@@ -1756,7 +1762,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1780,6 +1786,9 @@
 				)
 			)
 		)
+		(path "/6f6cf933-d247-5558-97e8-d3edecefc507")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -1991,7 +2000,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "3e000198-1319-44de-9bb4-07744595853d")
 		(at 103.9 127.9)
@@ -2044,7 +2053,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2087,7 +2096,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "414754b6-79a0-453a-9cc8-e575f876b757")
 		(at 127.4 103.9)
@@ -2140,7 +2149,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2183,7 +2192,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "4b01ec9e-4ae2-4c44-aeec-9545b4f97112")
 		(at 103.9 133.199999)
@@ -2236,7 +2245,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2279,7 +2288,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "R_0805_2012Metric"
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "528f752d-1eb4-49b8-ab2b-7762e8693d6b")
 		(at 141.7 173.5)
@@ -2319,7 +2328,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RESET pull-up"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2343,6 +2352,9 @@
 				)
 			)
 		)
+		(path "/728cbcd2-6a34-512b-b0a5-0c24eaa9d1fa")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2426,7 +2438,7 @@
 			)
 		)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "697a9f4d-791c-4e86-b632-181a8901d2c4")
 		(at 169.44 132.8 90)
@@ -2466,7 +2478,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2490,6 +2502,9 @@
 				)
 			)
 		)
+		(path "/67c2c301-355d-584f-ab53-e3e0846b7e80")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -2701,7 +2716,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "6c55b67f-064b-4f18-a2ec-a0f309b0910a")
 		(at 185 186.5)
@@ -2754,7 +2769,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2797,7 +2812,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "6cf82af7-5340-4d50-802e-c1ce0216e5df")
 		(at 161.5 162.5)
@@ -2850,7 +2865,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2893,7 +2908,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "6d0eef10-9e72-4091-aa16-4932e19fb265")
 		(at 103.9 162.5)
@@ -2946,7 +2961,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2989,7 +3004,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "R_0805_2012Metric"
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "6fae81d9-b2e6-43aa-bfc4-60d4586d1782")
 		(at 144.45 128.199999)
@@ -3029,7 +3044,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RESET pull-up"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3053,6 +3068,9 @@
 				)
 			)
 		)
+		(path "/a4f90a01-8621-532f-a012-bede55a7ede6")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -3136,7 +3154,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "725bd9be-5f9d-49d1-afa1-8a8f18d86fc8")
 		(at 161.5 186.5)
@@ -3189,7 +3207,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3232,7 +3250,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "80dc25bf-3fa3-471a-82a5-71c114435ad5")
 		(at 111.84 132.8 90)
@@ -3272,7 +3290,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3296,6 +3314,9 @@
 				)
 			)
 		)
+		(path "/1bc343f7-32cd-5cf7-b6ae-73605762bf2a")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -3507,7 +3528,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "83772b47-1032-4b98-b038-42e10c7a3e80")
 		(at 106.7 181.2)
@@ -3560,7 +3581,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -3603,7 +3624,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "889ef66f-8707-4d55-a22b-d8aa6c8ce79b")
 		(at 185 103.9)
@@ -3656,7 +3677,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3699,7 +3720,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "8baaf4be-4f1d-43f2-9cfc-77e66ee7b420")
 		(at 103.9 186.5)
@@ -3752,7 +3773,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3795,7 +3816,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "8e42115d-1809-47cb-ac4c-a6eaef7163b6")
 		(at 169.44 103.5 90)
@@ -3835,7 +3856,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3859,6 +3880,9 @@
 				)
 			)
 		)
+		(path "/3a9b16dc-d7b3-5875-9255-62767c8452a7")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -4070,7 +4094,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "908243e4-d6f7-402b-bba4-5571f5950de5")
 		(at 140.64 145.5 90)
@@ -4111,7 +4135,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "pin header, cut 4 from a 1x40 strip (OLED order)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4135,6 +4159,9 @@
 				)
 			)
 		)
+		(path "/ac752baa-b89b-52a2-a40c-b4a2ef601ab3")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -4317,7 +4344,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "9683636d-4954-489f-85bd-8752d08b3afd")
 		(at 106.7 109.2)
@@ -4370,7 +4397,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -4413,7 +4440,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "9b2368ee-26aa-4389-bdc6-2a665cf8d2c6")
 		(at 161.5 133.199999)
@@ -4466,7 +4493,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -4509,7 +4536,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "b05bc5fe-db55-431e-aec6-cfcd3436cc31")
 		(at 127.4 162.5)
@@ -4562,7 +4589,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -4605,7 +4632,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "b3811191-1b94-4fab-a298-407b98936584")
 		(at 185 162.5)
@@ -4658,7 +4685,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -4701,7 +4728,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "b8172060-c1bf-4049-8936-ccfe3b5d11fb")
 		(at 161.5 157.2)
@@ -4754,7 +4781,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -4797,7 +4824,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "b91e8246-a131-4089-869a-877ff7e05804")
 		(at 140.64 191.4 90)
@@ -4837,7 +4864,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4861,6 +4888,9 @@
 				)
 			)
 		)
+		(path "/f2129641-e0e8-5b1c-8b82-5a6aef7beeea")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -5072,7 +5102,7 @@
 			)
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "b93b9ccf-56ad-4d3f-8542-53df3ce1d113")
 		(at 153.25 132.1 90)
@@ -5112,7 +5142,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5136,6 +5166,9 @@
 				)
 			)
 		)
+		(path "/24f0e7e6-325b-5682-8a57-55651cbb9255")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5219,7 +5252,7 @@
 			)
 		)
 	)
-	(footprint "R_0805_2012Metric"
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "bcacbc27-3101-4c0a-80e5-1d4639834577")
 		(at 147.65 138.5 90)
@@ -5259,7 +5292,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "optional: fit only if the host has no I2C pull-ups"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5283,6 +5316,9 @@
 				)
 			)
 		)
+		(path "/f16c4ba3-341b-526d-9a34-49ebe32dccd6")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -5366,7 +5402,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "c5aab995-35fb-4e42-9cb2-17ee85ace305")
 		(at 103.9 103.9)
@@ -5419,7 +5455,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -5462,7 +5498,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "c5b95b7c-fc71-4306-be17-cf0ce1b3d15f")
 		(at 151.05 132.1 90)
@@ -5502,7 +5538,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5526,6 +5562,9 @@
 				)
 			)
 		)
+		(path "/3cba09be-7f92-5019-83fe-a496f1b7723e")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5609,7 +5648,7 @@
 			)
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "c6787a82-1608-4cce-8f67-dace9a8ec26b")
 		(at 150.5 177.399999 90)
@@ -5649,7 +5688,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5673,6 +5712,9 @@
 				)
 			)
 		)
+		(path "/0720a6c2-7841-5989-96c5-93512b74f7c4")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5756,7 +5798,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "c77fb136-d815-4ef6-b26a-a5ad8d4358a3")
 		(at 103.9 157.2)
@@ -5809,7 +5851,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -5852,7 +5894,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "cbce6f6e-07a0-4b10-b25f-f98598f25ea2")
 		(at 148.3 177.399999 90)
@@ -5892,7 +5934,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5916,6 +5958,9 @@
 				)
 			)
 		)
+		(path "/738da25e-c2e1-5c2c-acdc-afef8e81dad0")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5999,7 +6044,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "cc4566ef-ed87-4386-9eae-a7a64ecedf65")
 		(at 132.699999 215.8)
@@ -6052,7 +6097,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -6095,7 +6140,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "cf44d55a-2ff6-43b1-99c4-c9f400c932f8")
 		(at 161.5 103.9)
@@ -6148,7 +6193,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -6191,7 +6236,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "d0bd8eb0-3502-4480-9130-e3311c957bc5")
 		(at 111.84 103.5 90)
@@ -6231,7 +6276,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6255,6 +6300,9 @@
 				)
 			)
 		)
+		(path "/8ec9f7e2-bd0e-5c6c-a6ac-70b3b4a7628b")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -6466,7 +6514,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "dcc8aef5-c2ca-41d7-924a-53712cc10245")
 		(at 140.64 152 90)
@@ -6507,7 +6555,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "pin header, cut 4 from a 1x40 strip (SENS order)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6531,6 +6579,9 @@
 				)
 			)
 		)
+		(path "/1002ddd5-056a-51db-8a04-2471b47352c7")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -6713,7 +6764,7 @@
 			)
 		)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "e52ac498-cbde-4e2f-a6a3-cc11edaa0f1a")
 		(at 111.84 162.1 90)
@@ -6753,7 +6804,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6777,6 +6828,9 @@
 				)
 			)
 		)
+		(path "/201ed8ec-82d9-506a-a332-64df52543323")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -6989,7 +7043,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "e643b8ca-82f5-449e-8dea-8099ccbd7554")
 		(at 156.2 191.8)
@@ -7042,7 +7096,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -7085,7 +7139,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "eb0312dd-7099-486f-9bb3-6a598106a7fb")
 		(at 156.2 215.8)
@@ -7138,7 +7192,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -7181,7 +7235,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "ef415842-7868-4eca-bd07-3370fbac4919")
 		(at 127.4 186.5)
@@ -7234,7 +7288,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -7277,7 +7331,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "efd98894-c9b0-435b-963e-3bd13f1c6811")
 		(at 132.699999 162.5)
@@ -7330,7 +7384,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -7373,7 +7427,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "R_0805_2012Metric"
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "f1700fa4-1dea-40bc-a247-01da4ca5194d")
 		(at 141.25 138.5 90)
@@ -7413,7 +7467,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "optional: fit only if the host has no I2C pull-ups"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7437,6 +7491,9 @@
 				)
 			)
 		)
+		(path "/6535a747-327e-5d3d-af1b-ae9d5f90f5e6")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -7520,7 +7577,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "f9394da7-8ae6-48c9-9672-7558d22ecbb8")
 		(at 127.4 127.9)
@@ -7573,7 +7630,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -7616,7 +7673,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "faca643b-1953-4bfc-b738-c92184c3d517")
 		(at 127.4 157.2)
@@ -7669,7 +7726,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -7712,7 +7769,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "TSSOP-16_4.4x5mm_P0.65mm"
+	(footprint "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "fbd1fb60-e46f-469a-8628-176e9d891879")
 		(at 141.7 178.8)
@@ -7752,7 +7809,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "NXP PCA9546APW,118 4-ch I2C switch @0x72"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7776,6 +7833,9 @@
 				)
 			)
 		)
+		(path "/971a8629-6fc1-5d14-843e-1c082d11f817")
+		(sheetname "/")
+		(sheetfile "oled_robot8.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.31 -2.735)
@@ -8093,7 +8153,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "fdd65493-4de5-472e-b789-f55b4225b085")
 		(at 185 127.9)
@@ -8146,7 +8206,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)

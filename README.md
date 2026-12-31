@@ -125,7 +125,7 @@ screw or tie tall boards to the chassis through the M3 holes.
 ## Build
 
 ```bash
-./make_board.sh face3      # place, autoroute (Freerouting), pour GND, DRC
+./make_board.sh face3      # place, autoroute (Freerouting), pour GND, schematic, ERC, DRC
 ./make_board.sh face3-plug # the plug-in version, into face3_eyes_nose/plug_in
 ./export_all.sh            # Gerbers + renders for every board
 python3 make_readme.py     # per-board READMEs
@@ -133,6 +133,10 @@ python3 make_readme.py     # per-board READMEs
 
 `build_boards.py` holds every layout (`LAYOUTS`): add one there to make a new
 board. Routing runs on one CPU core at low priority.
+
+`make_schematic.py` writes a schematic for every board and links the PCB to it,
+with the same references and nets. The PCA9546A and PCF8574 symbols are in
+`symbols/`, the plug footprint in `footprints/`.
 
 ---
 *powered by [workshop-diy.org](https://workshop-diy.org)*

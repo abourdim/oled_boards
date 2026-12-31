@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "oled_boards")(type "KiCad")(uri "${KIPRJMOD}/../../footprints/oled_boards.pretty")(options "")(descr "OLED boards plug"))
+)

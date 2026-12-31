@@ -94,7 +94,13 @@
 	(net 14 "KEY1")
 	(net 15 "KEY2")
 	(net 16 "KEY3")
-	(footprint "R_0805_2012Metric"
+	(net 17 "unconnected-(U5-P3-Pad7)")
+	(net 18 "unconnected-(U5-P4-Pad9)")
+	(net 19 "unconnected-(U5-P5-Pad10)")
+	(net 20 "unconnected-(U5-P6-Pad11)")
+	(net 21 "unconnected-(U5-P7-Pad12)")
+	(net 22 "unconnected-(U5-~{INT}-Pad13)")
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "0210b755-d226-4d7b-b342-78026b33445d")
 		(at 141.7 114.9)
@@ -134,7 +140,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RESET pull-up"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -158,6 +164,9 @@
 				)
 			)
 		)
+		(path "/c2c8dbee-d5b9-5976-b45b-fbbd00e2e6d8")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -241,7 +250,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "022d156a-7f9e-4062-8037-b3ceffc3c04e")
 		(at 218.299999 127.9)
@@ -294,7 +303,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -337,7 +346,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "05e97466-435c-4c9d-bc39-64d447a636b9")
 		(at 103.9 103.9)
@@ -390,7 +399,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -433,7 +442,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "0c2871fe-59cf-417b-aaae-13389bb93686")
 		(at 202.74 103.5 90)
@@ -473,7 +482,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -497,6 +506,9 @@
 				)
 			)
 		)
+		(path "/ca93cb3c-41da-518c-8319-d770d83fae0d")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -709,7 +721,7 @@
 			)
 		)
 	)
-	(footprint "SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm"
 		(layer "F.Cu")
 		(uuid "0f5fecae-e9b4-464c-8249-acf7763e2683")
 		(at 137.85 132.35)
@@ -751,7 +763,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "tactile switch 6.2x6.2 THT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -776,6 +788,9 @@
 				)
 			)
 		)
+		(path "/7bcb662f-379e-51f4-9a44-55325e823168")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.25 1.5)
@@ -1058,7 +1073,7 @@
 			)
 		)
 	)
-	(footprint "SOIC-16_3.9x9.9mm_P1.27mm"
+	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "0f93020c-4dee-47c7-be0c-ac06fe019924")
 		(at 177.75 118)
@@ -1098,7 +1113,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "8-bit I2C I/O expander @0x20 (keys P0..P3 to GND)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1122,6 +1137,9 @@
 				)
 			)
 		)
+		(path "/b39b303f-78c6-5bde-9649-fcdfb277b4c6")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.06 -5.06)
@@ -1391,6 +1409,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net 17 "unconnected-(U5-P3-Pad7)")
 			(uuid "6d5b7848-f6ea-41f0-9879-ac6d19d0a72a")
 		)
 		(pad "8" smd roundrect
@@ -1406,6 +1425,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net 18 "unconnected-(U5-P4-Pad9)")
 			(uuid "7ed148e6-6377-420b-bf64-04226051fc84")
 		)
 		(pad "10" smd roundrect
@@ -1413,6 +1433,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net 19 "unconnected-(U5-P5-Pad10)")
 			(uuid "4d9f30be-b65f-4eb5-aee8-77ff874a91c5")
 		)
 		(pad "11" smd roundrect
@@ -1420,6 +1441,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net 20 "unconnected-(U5-P6-Pad11)")
 			(uuid "8b048443-26d8-4e7c-8e60-72f8b965fac9")
 		)
 		(pad "12" smd roundrect
@@ -1427,6 +1449,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net 21 "unconnected-(U5-P7-Pad12)")
 			(uuid "b960c0cb-f8c2-4f35-ad54-4d8ac27c4f4b")
 		)
 		(pad "13" smd roundrect
@@ -1434,6 +1457,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(net 22 "unconnected-(U5-~{INT}-Pad13)")
 			(uuid "dca4585b-7d25-496d-9f6c-cfc003fe85fe")
 		)
 		(pad "14" smd roundrect
@@ -1473,7 +1497,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "0fd8fa5b-7b8e-4a98-93f7-925cb08a1e56")
 		(at 191.59 134 90)
@@ -1514,7 +1538,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "pin header, cut 4 from a 1x40 strip (OLED order)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1538,6 +1562,9 @@
 				)
 			)
 		)
+		(path "/5232779d-f039-5e2f-94a9-a9c33b59fe5e")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -1720,7 +1747,7 @@
 			)
 		)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "15cbba5e-ae00-4e7d-9969-76016b72e56e")
 		(at 111.84 103.5 90)
@@ -1760,7 +1787,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1784,6 +1811,9 @@
 				)
 			)
 		)
+		(path "/6cb3f713-e393-5220-ac09-c4a4479ca58f")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -1995,7 +2025,7 @@
 			)
 		)
 	)
-	(footprint "R_0805_2012Metric"
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "25e2d1cd-1786-4b1c-ae99-65b4f5169eae")
 		(at 138.5 125.2 90)
@@ -2035,7 +2065,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "optional: fit only if the host has no I2C pull-ups"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2059,6 +2089,9 @@
 				)
 			)
 		)
+		(path "/8feb54be-9f43-526b-a3f0-33abea19b993")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2142,7 +2175,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "25e5cfbd-0405-4dbf-b178-0358752fb2de")
 		(at 156.2 127.9)
@@ -2195,7 +2228,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2238,7 +2271,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "288b98b1-5aa5-497b-8a84-7af5e971c25b")
 		(at 105.2 136.4)
@@ -2291,7 +2324,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -2334,7 +2367,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "2959b885-20a7-409c-bf81-68629d43cdc6")
 		(at 194.8 127.9)
@@ -2387,7 +2420,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2430,7 +2463,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "2f98886b-e5b4-4643-b554-d74fece6f769")
 		(at 217 136.4)
@@ -2483,7 +2516,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -2526,7 +2559,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "347f07d4-223f-429f-b517-6376cae03671")
 		(at 150.5 118.8 90)
@@ -2566,7 +2599,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2590,6 +2623,9 @@
 				)
 			)
 		)
+		(path "/0d23e127-99b1-5e81-8d8e-bad29b621d6c")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -2673,7 +2709,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "3617c3a0-5872-4aad-af17-7e604a8b9c75")
 		(at 218.299999 103.9)
@@ -2726,7 +2762,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2769,7 +2805,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "36563c0c-db2f-4ce9-87a6-f11a6bda9a3d")
 		(at 127.4 127.9)
@@ -2822,7 +2858,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2865,7 +2901,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "4bcbdea9-8ff5-4feb-8af0-99771968a9a0")
 		(at 127.4 103.9)
@@ -2918,7 +2954,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -2961,7 +2997,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "4c9d01fc-30bc-4887-a0bb-54b5943ff59e")
 		(at 166 127.9)
@@ -3014,7 +3050,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3057,7 +3093,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "4cab9cb2-9451-4c40-9b93-799adb49ac35")
 		(at 215.5 109.2)
@@ -3110,7 +3146,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -3153,7 +3189,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "598b067c-feb9-4aa8-8d72-c3091ef8cbe8")
 		(at 166 103.9)
@@ -3206,7 +3242,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3249,7 +3285,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "5c5e7faa-087e-4fd4-9ef8-6b51b29fa0f1")
 		(at 189.5 103.9)
@@ -3302,7 +3338,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3345,7 +3381,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "66914095-8325-40d2-ba1c-6fbba24bdba2")
 		(at 173.94 103.5 90)
@@ -3385,7 +3421,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3409,6 +3445,9 @@
 				)
 			)
 		)
+		(path "/6c1f46df-5e31-5b76-97c8-f5ff48267471")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -3620,7 +3659,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "69b0d35b-2024-4d11-a532-ddc3f0be635c")
 		(at 132.699999 103.9)
@@ -3673,7 +3712,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3716,7 +3755,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "6eebaaec-669d-4321-81ea-eedfb25e8714")
 		(at 177.75 125.8)
@@ -3756,7 +3795,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3780,6 +3819,9 @@
 				)
 			)
 		)
+		(path "/802b22da-54fc-5876-b8cb-3dc014862a50")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -3864,7 +3906,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "751a3ed0-ed6b-4d06-b0a6-7a5dc93cb699")
 		(at 103.9 127.9)
@@ -3917,7 +3959,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -3960,7 +4002,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "7a9458d1-adf7-43e9-ac0f-c8739df92c0f")
 		(at 156.2 103.9)
@@ -4013,7 +4055,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -4056,7 +4098,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm"
 		(layer "F.Cu")
 		(uuid "7db0aaba-8383-4655-a506-7efec4087e18")
 		(at 157.85 132.35)
@@ -4098,7 +4140,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "tactile switch 6.2x6.2 THT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4123,6 +4165,9 @@
 				)
 			)
 		)
+		(path "/cc960a7e-d311-5fda-bca0-31f70fbeafd7")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.25 1.5)
@@ -4405,7 +4450,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "7eb54518-32ad-41d4-ae26-1cf1197b137b")
 		(at 204.19 134 90)
@@ -4446,7 +4491,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "pin header, cut 4 from a 1x40 strip (SENS order)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4470,6 +4515,9 @@
 				)
 			)
 		)
+		(path "/42fe38e6-4df9-5d2d-a1df-888c47ea3620")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -4652,7 +4700,7 @@
 			)
 		)
 	)
-	(footprint "R_0805_2012Metric"
+	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "7fa87f16-3186-41c7-af3f-f2a272f9738d")
 		(at 144.9 125.2 90)
@@ -4692,7 +4740,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "optional: fit only if the host has no I2C pull-ups"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4716,6 +4764,9 @@
 				)
 			)
 		)
+		(path "/49e0461f-c562-5338-85fb-776e6fe7df7c")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -4799,7 +4850,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_3.2mm_M3"
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "8c5c19f7-55f4-48f0-b440-a04abbbb5a5f")
 		(at 106.7 109.2)
@@ -4852,7 +4903,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 3.2 0)
@@ -4895,7 +4946,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "9b1de0ca-2fb1-412d-96fc-9876f0650f6e")
 		(at 132.699999 127.9)
@@ -4948,7 +4999,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -4991,7 +5042,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "TSSOP-16_4.4x5mm_P0.65mm"
+	(footprint "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "9e2dbbfc-0d05-4a73-9844-d94ac64a3d02")
 		(at 141.7 120.2)
@@ -5031,7 +5082,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "NXP PCA9546APW,118 4-ch I2C switch @0x70"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5055,6 +5106,9 @@
 				)
 			)
 		)
+		(path "/42f17a8b-39ac-5399-aa10-23d603fc23cc")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.31 -2.735)
@@ -5372,7 +5426,7 @@
 			)
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "b93e850f-1f95-43d3-a300-92eb39062618")
 		(at 148.3 118.8 90)
@@ -5412,7 +5466,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5436,6 +5490,9 @@
 				)
 			)
 		)
+		(path "/d98471a8-d2ec-5ed1-908e-bea91c9d0a66")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5519,7 +5576,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "c9b0f59b-3547-46ef-acfe-3c3f83bfaf5b")
 		(at 194.8 103.9)
@@ -5572,7 +5629,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)
@@ -5615,7 +5672,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm"
 		(layer "F.Cu")
 		(uuid "d57554e4-be78-48a1-9eb7-9944371a0bb4")
 		(at 177.85 132.35)
@@ -5657,7 +5714,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "tactile switch 6.2x6.2 THT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5682,6 +5739,9 @@
 				)
 			)
 		)
+		(path "/1797e563-e811-5f77-8486-7b0831b2bc3d")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -0.25 1.5)
@@ -5964,7 +6024,7 @@
 			)
 		)
 	)
-	(footprint "PinSocket_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "f497b910-02ce-4def-84fc-8d8aef482d1d")
 		(at 140.64 103.5 90)
@@ -6004,7 +6064,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "female header 1x4, 2.54 mm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6028,6 +6088,9 @@
 				)
 			)
 		)
+		(path "/f13cde20-5706-5c79-bf9d-46709fec8a25")
+		(sheetname "/")
+		(sheetfile "oled_clock.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.33 -1.33)
@@ -6239,7 +6302,7 @@
 			)
 		)
 	)
-	(footprint "MountingHole_2.2mm_M2"
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "fc2e1057-5908-4fd9-b24d-3c36a2622d96")
 		(at 189.5 127.9)
@@ -6292,7 +6355,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
 			(end 2.2 0)

@@ -184,7 +184,9 @@ function pick(sw: number, ch: number) {
 
 ## Files
 
-- `oled_face4.kicad_pcb`: KiCad 9 board
+- `oled_face4.kicad_pro`: open this in KiCad 9 (schematic + board)
+- `oled_face4.kicad_sch`, `oled_face4.kicad_pcb`: linked, so Annotate,
+  Update PCB from Schematic and DRC with schematic parity all work
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders

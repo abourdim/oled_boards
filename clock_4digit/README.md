@@ -198,7 +198,9 @@ function pick(sw: number, ch: number) {
 
 ## Files
 
-- `oled_clock.kicad_pcb`: KiCad 9 board
+- `oled_clock.kicad_pro`: open this in KiCad 9 (schematic + board)
+- `oled_clock.kicad_sch`, `oled_clock.kicad_pcb`: linked, so Annotate,
+  Update PCB from Schematic and DRC with schematic parity all work
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders

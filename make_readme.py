@@ -273,7 +273,9 @@ let JLCPCB assemble it.
 
 ## Files
 
-- `oled_{name}.kicad_pcb`: KiCad 9 board
+- `oled_{name}.kicad_pro`: open this in KiCad 9 (schematic + board)
+- `oled_{name}.kicad_sch`, `oled_{name}.kicad_pcb`: linked, so Annotate,
+  Update PCB from Schematic and DRC with schematic parity all work
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders
