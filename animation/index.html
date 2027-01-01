@@ -132,39 +132,69 @@ const MW = 27.3, MH = 27.8, AX = 2.78, AY = 7.0, AW = 21.74, AH = 10.87;
 const FACE_EXPR = ["Neutral", "Happy", "Sad", "Angry", "Surprised", "Sleepy", "Love", "Dizzy", "Talking"];
 
 // mods: [label, x, y, flipped, switch, channel, part, side]
-const BOARDS = {
-  "face-3": { name: "Face 3", W: 72, H: 68, scene: "face", block: [61, 41.5], logo: [11.2, 45.5, 17],
+const BOARDS = {   // geometry in mm, from LAYOUTS in build_boards.py
+  "face-3": { name: "Face 3", W: 60.4, H: 69, scene: "face", block: [42.8, 19.4], logo: [8.1, 32.7, 11], plugs: [[23.85, 65.46], [36.55, 65.46]],
+    m3: [[5.9, 8.4], [54.5, 8.4], [21.25, 53.6], [39.15, 53.6]], words: [52.4, 32.7], outline: [[0, 0], [60.4, 0], [60.4, 36.7], [45.05, 36.7], [45.05, 69], [15.35, 69], [15.35, 36.7], [0, 36.7]],
     about: "Two eyes and a nose on 3 screens.",
-    mods: [["Left eye", 7, 4, 0, 0x70, 1, "eye", "L"], ["Right eye", 37.7, 4, 0, 0x70, 0, "eye", "R"],
-      ["Nose", 22.35, 35.8, 0, 0x70, 2, "nose", "C"]] },
-  "face-4": { name: "Face 4", W: 72, H: 99, scene: "face", block: [61, 41.5], logo: [11.2, 45.5, 17],
+    mods: [["Left eye", 1.2, 1.2, 0, 0x70, 1, "eye", "L"],
+      ["Right eye", 31.9, 1.2, 0, 0x70, 0, "eye", "R"],
+      ["Nose", 16.55, 33, 0, 0x70, 2, "nose", "C"]] },
+  "face-4": { name: "Face 4", W: 60.4, H: 99.8, scene: "face", block: [42.8, 19.4], logo: [8.1, 32.7, 11], plugs: [[23.85, 96.26], [36.55, 96.26]],
+    m3: [[5.9, 8.4], [54.5, 8.4], [21.25, 84.4], [39.15, 84.4]], words: [52.4, 32.7], outline: [[0, 0], [60.4, 0], [60.4, 36.7], [45.05, 36.7], [45.05, 99.8], [15.35, 99.8], [15.35, 36.7], [0, 36.7]],
     about: "Two eyes, a nose and a mouth on 4 screens.",
-    mods: [["Left eye", 7, 4, 0, 0x70, 1, "eye", "L"], ["Right eye", 37.7, 4, 0, 0x70, 0, "eye", "R"],
-      ["Nose", 22.35, 35.8, 0, 0x70, 2, "nose", "C"], ["Mouth", 22.35, 66.6, 0, 0x70, 3, "mouth", "C"]] },
-  "robot-head": { name: "Robot head", W: 103, H: 128.5, scene: "face", block: [51.5, 43.8], block2: [20.5, 108], logo: [51.5, 13, 20],
+    mods: [["Left eye", 1.2, 1.2, 0, 0x70, 1, "eye", "L"],
+      ["Right eye", 31.9, 1.2, 0, 0x70, 0, "eye", "R"],
+      ["Nose", 16.55, 33, 0, 0x70, 2, "nose", "C"],
+      ["Mouth", 16.55, 63.8, 0, 0x70, 3, "mouth", "C"]] },
+  "robot-head": { name: "Robot head", W: 90.3, H: 129.6, scene: "face", block: [12.1, 50.2], block2: [42.4, 81], logo: [45.15, 51.7, 19], plugs: [[38.8, 126.06], [51.5, 126.06]],
+    m3: [[5.9, 8.4], [84.4, 8.4], [5.9, 83.4], [84.4, 83.4]], outline: [[0, 0], [29.7, 0], [29.7, 45.5], [60.6, 45.5], [60.6, 0], [90.3, 0], [90.3, 91.8], [60, 91.8], [60, 129.6], [30.3, 129.6], [30.3, 91.8], [0, 91.8]],
     about: "Brows, eyes, cheeks, nose and mouth on 8 screens, through two switches at 0x70 and 0x72.",
-    mods: [["Left brow", 7.5, 4, 0, 0x70, 0, "brow", "L"], ["Right brow", 68.1, 4, 0, 0x70, 1, "brow", "R"],
-      ["Left eye", 7.5, 34.8, 0, 0x70, 2, "eye", "L"], ["Right eye", 68.1, 34.8, 0, 0x70, 3, "eye", "R"],
-      ["Left cheek", 7.5, 65.6, 0, 0x72, 0, "cheek", "L"], ["Nose", 37.8, 65.6, 0, 0x72, 1, "nose", "C"],
-      ["Right cheek", 68.1, 65.6, 0, 0x72, 2, "cheek", "R"], ["Mouth", 37.8, 96.4, 0, 0x72, 3, "mouth", "C"]] },
-  "big-display": { name: "2x2 display", W: 87, H: 65.5, scene: "grid", block: [75, 17], logo: [75, 46, 15],
+    mods: [["Left brow", 1.2, 1.2, 0, 0x70, 0, "brow", "L"],
+      ["Right brow", 61.8, 1.2, 0, 0x70, 1, "brow", "R"],
+      ["Left eye", 1.2, 32, 0, 0x70, 2, "eye", "L"],
+      ["Right eye", 61.8, 32, 0, 0x70, 3, "eye", "R"],
+      ["Left cheek", 1.2, 62.8, 0, 0x72, 0, "cheek", "L"],
+      ["Nose", 31.5, 62.8, 0, 0x72, 1, "nose", "C"],
+      ["Right cheek", 61.8, 62.8, 0, 0x72, 2, "cheek", "R"],
+      ["Mouth", 31.5, 93.6, 0, 0x72, 3, "mouth", "C"]] },
+  "big-display": { name: "2x2 display", W: 58.5, H: 66.5, scene: "grid", block: [40.9, 19.4], logo: [9, 62.8, 11.4], plugs: [[22.9, 62.96], [35.6, 62.96]],
+    m3: [[5.9, 8.4], [52.6, 8.4], [5.9, 51.1], [52.6, 51.1]], words: [49.5, 62.8],
     about: "Four screens as one 256x128 display. The bottom row is mounted upside down so the glass meets in the middle; software turns it the right way up.",
-    mods: [["Top left", 7.5, 4, 0, 0x70, 0], ["Top right", 36.3, 4, 0, 0x70, 1],
-      ["Bottom left", 7.5, 33.3, 1, 0x70, 2], ["Bottom right", 36.3, 33.3, 1, 0x70, 3]] },
-  "banner": { name: "Banner", W: 159, H: 38, scene: "banner", block: [148, 13], logo: [11.5, 13, 16],
+    mods: [["Top left", 1.2, 1.2, 0, 0x70, 0],
+      ["Top right", 30, 1.2, 0, 0x70, 1],
+      ["Bottom left", 1.2, 30.5, 1, 0x70, 2],
+      ["Bottom right", 30, 30.5, 1, 0x70, 3]] },
+  "banner": { name: "Banner", W: 116.1, H: 37.2, scene: "banner", block: [69.7, 19.4], logo: [12, 33.4, 11.4], plugs: [[51.7, 33.66], [64.4, 33.66]],
+    m3: [[5.9, 8.4], [110.2, 8.4], [5.9, 21.8], [110.2, 21.8]], words: [103.5, 33.4],
     about: "Four screens in a row: one 512x64 strip.",
-    mods: [0, 1, 2, 3].map(i => [`Part ${i + 1}`, 23 + i * 28.8, 4, 0, 0x70, i]) },
-  "clock": { name: "Clock", W: 166, H: 48, scene: "clock", block: [154.5, 13], logo: [11.5, 13, 16],
+    mods: [["Part 1", 1.2, 1.2, 0, 0x70, 0],
+      ["Part 2", 30, 1.2, 0, 0x70, 1],
+      ["Part 3", 58.8, 1.2, 0, 0x70, 2],
+      ["Part 4", 87.6, 1.2, 0, 0x70, 3]] },
+  "clock": { name: "Clock", W: 123.1, H: 38.2, scene: "clock", block: [38.45, 19.4], logo: [14.2, 32.9, 10.4], plugs: [[55.2, 34.66], [67.9, 34.66]],
+    m3: [[5.9, 8.4], [117.2, 8.4], [4.2, 33.5], [118.9, 33.5]], words: [26.6, 32.9],
     about: "One big digit per screen. Click SET, + and - on the board: SET changes mode, + and - start, stop or set.",
-    colon: [83.35, 13, 22], keys: [["SET", 63.35, 40.5, 6], ["+", 83.35, 40.5, 6], ["-", 103.35, 40.5, 6]], expander: [126, 40.5, 1],
-    mods: [["Hours 1", 23, 4, 0, 0x70, 0], ["Hours 2", 51.8, 4, 0, 0x70, 1], ["Minutes 1", 87.6, 4, 0, 0x70, 2], ["Minutes 2", 116.4, 4, 0, 0x70, 3]] },
-  "dashboard": { name: "Dashboard", W: 88, H: 78, scene: "dash", block: [76.8, 20], logo: [76.8, 52, 15], boxes: ["temperature", "humidity", "speed", "battery"],
+    colon: [61.55, 10.2, 19.2],
+    keys: [["SET", 84, 33.5, 6], ["+", 96, 33.5, 6], ["-", 108, 33.5, 6]], expander: [52.05, 16.1, 0],
+    mods: [["Hours 1", 1.2, 1.2, 0, 0x70, 0],
+      ["Hours 2", 30, 1.2, 0, 0x70, 1],
+      ["Minutes 1", 65.8, 1.2, 0, 0x70, 2],
+      ["Minutes 2", 94.6, 1.2, 0, 0x70, 3]] },
+  "dashboard": { name: "Dashboard", W: 60.5, H: 78.4, scene: "dash", block: [42.9, 19.4], logo: [9, 74.5, 11.4], plugs: [[23.9, 74.86], [36.6, 74.86]],
+    m3: [[5.9, 8.4], [54.6, 8.4], [5.9, 58.3], [54.6, 58.3]], words: [51, 74.5], cuts: [[4, 34.7, 25, 37], [36, 34.7, 56.5, 37]], boxes: ["temperature", "humidity", "speed", "battery"],
     about: "Four gauges, each with a box printed under it to write what it shows.",
-    mods: [["Gauge 1", 7.5, 4, 0, 0x70, 0], ["Gauge 2", 38.3, 4, 0, 0x70, 1], ["Gauge 3", 7.5, 40.5, 0, 0x70, 2], ["Gauge 4", 38.3, 40.5, 0, 0x70, 3]] },
-  "macro-pad": { name: "Macro pad", W: 148, H: 52, scene: "macro", block: [137, 13], logo: [137, 41.5, 14],
+    mods: [["Gauge 1", 1.2, 1.2, 0, 0x70, 0],
+      ["Gauge 2", 32, 1.2, 0, 0x70, 1],
+      ["Gauge 3", 1.2, 37.7, 0, 0x70, 2],
+      ["Gauge 4", 32, 37.7, 0, 0x70, 3]] },
+  "macro-pad": { name: "Macro pad", W: 120.6, H: 49.2, scene: "macro", block: [70.25, 19.4], logo: [12, 45.6, 11.4], plugs: [[53.95, 45.66], [66.65, 45.66]],
+    m3: [[5.9, 8.4], [114.7, 8.4], [30, 37.6], [90.6, 37.6]], words: [108, 45.6], cuts: [[55.2, 33.2, 65.4, 39.4]],
     about: "Four screens, each above a 12 mm key. Click a key on the board: its screen changes.",
-    keys: [0, 1, 2, 3].map(i => [`K${i + 1}`, 21.15 + i * 30.3, 41.5, 12]), expander: [66.6, 41.5, 0],
-    mods: [0, 1, 2, 3].map(i => [`Key ${i + 1}`, 7.5 + i * 30.3, 4, 0, 0x70, i]) }
+    keys: [["K1", 14.85, 35.6, 12], ["K2", 45.15, 35.6, 12], ["K3", 75.45, 35.6, 12], ["K4", 105.75, 35.6, 12]], expander: [83.85, 16.1, 0],
+    mods: [["Key 1", 1.2, 1.2, 0, 0x70, 0],
+      ["Key 2", 31.5, 1.2, 0, 0x70, 1],
+      ["Key 3", 61.8, 1.2, 0, 0x70, 2],
+      ["Key 4", 92.1, 1.2, 0, 0x70, 3]] }
 };
 const IDS = Object.keys(BOARDS);
 
@@ -174,24 +204,31 @@ const pins = (x, y) => [0, 1, 2, 3].map(i => `<rect x="${x + (i - 1.5) * 2.54 - 
 const chip = (x, y, w, h, n, label) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx=".3" fill="#16181a"/>` +
   Array.from({ length: n }, (_, i) => { const yy = y - h / 2 + .3 + i * (h - .6) / (n - 1) - .17; return `<rect x="${x - w / 2 - 1}" y="${yy}" width="1" height=".35" fill="#cfd3d6"/><rect x="${x + w / 2}" y="${yy}" width="1" height=".35" fill="#cfd3d6"/>`; }).join("") +
   (label ? T(x, y - h / 2 - 1.3, 1.5, label) : "");
+// clockwise right-angled polygon -> path with rounded corners (5 mm out, 3 mm in)
+function outlinePath(p, rOut = 5, rIn = 3) {
+  return p.map(([x, y], i) => {
+    const [ax, ay] = p[(i + p.length - 1) % p.length], [bx, by] = p[(i + 1) % p.length];
+    const u = [Math.sign(x - ax), Math.sign(y - ay)], v = [Math.sign(bx - x), Math.sign(by - y)];
+    const out = u[0] * v[1] - u[1] * v[0] > 0, r = Math.min(out ? rOut : rIn, (Math.abs(x - ax) + Math.abs(y - ay)) / 2, (Math.abs(bx - x) + Math.abs(by - y)) / 2);
+    return `${i ? "L" : "M"}${x - u[0] * r} ${y - u[1] * r}A${r} ${r} 0 0 ${out ? 1 : 0} ${x + v[0] * r} ${y + v[1] * r}`;
+  }).join("") + "Z";
+}
 function boardSVG(B) {
   const { W, H } = B;
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-label="${B.name} board">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6442"/><stop offset="1" stop-color="#25452c"/></linearGradient></defs>
-<rect width="${W}" height="${H}" rx="3" fill="url(#g)"/>
-<rect x=".4" y=".4" width="${W - .8}" height="${H - .8}" rx="2.7" fill="none" stroke="#5c8a63" stroke-width=".25" opacity=".6"/>`;
-  for (const [x, y] of [[3.5, 3.5], [W - 3.5, 3.5], [3.5, H - 3.5], [W - 3.5, H - 3.5]])
+<path d="${outlinePath(B.outline || [[0, 0], [W, 0], [W, H], [0, H]])}${(B.cuts || []).map(([a, b, c, d]) => outlinePath([[a, b], [c, b], [c, d], [a, d]], 3)).join("")}" fill-rule="evenodd" fill="url(#g)" stroke="#5c8a63" stroke-width=".25"/>`;
+  for (const [x, y] of B.m3)
     s += `<circle cx="${x}" cy="${y}" r="2.6" fill="#d4d8cf"/><circle cx="${x}" cy="${y}" r="1.6" fill="#0d110e"/>`;
-  s += T(W / 2, 1.9, 1.5, `OLED ${B.name.toUpperCase()}`, 'font-weight="700"');
   for (const [i, bl] of [[0, B.block], [1, B.block2]]) {
     if (!bl) continue;
     const [x, y] = bl;
     s += chip(x, y, 4.4, 5, 8, `PCA9546A ${i ? "0x72" : "0x70"}`);
-    if (!i) s += pins(x, y + 9.5) + pins(x, y + 15.5) + T(x - 7, y + 10, 1.3, "OLED") + T(x - 7, y + 16, 1.3, "SENS");
+    if (!i) B.plugs.forEach(([px, py], k) => { s += `<rect x="${px - 5.1}" y="${B.H - 1.6}" width="10.2" height="1.6" fill="#1b1d1e"/>` + pins(px, py) + T(px, py - 2.1, 1.3, k ? "SENS" : "OLED"); });
   }
   const [lx, ly, lw] = B.logo;
-  s += T(lx, ly, lw * .19, "WORKSHOP DIY", 'font-weight="700" font-family="Space Grotesk,Inter,sans-serif"') + T(lx, ly + lw * .2, lw * .085, "powered by workshop-diy.org");
-  if (B.colon) for (const y of [B.colon[1], B.colon[2]]) s += `<circle cx="${B.colon[0]}" cy="${y}" r="1.2" fill="#f3f6f2"/>`;
+  s += T(lx, ly, lw * .125, "WORKSHOP DIY", 'font-weight="700" font-family="Space Grotesk,Inter,sans-serif"') + (([wx, wy]) => T(wx, wy, 1.3, "powered by") + T(wx, wy + 1.6, 1.3, "workshop-diy.org"))(B.words || [lx, ly + lw * .2]);
+  if (B.colon) for (const y of [B.colon[1], B.colon[2]]) s += `<circle cx="${B.colon[0]}" cy="${y}" r="1.1" fill="#f3f6f2"/>`;
   if (B.expander) {
     const [x, y, r] = B.expander;
     if (!r) s += chip(x, y, 4, 10, 8, "PCF8574 0x20");
@@ -204,7 +241,7 @@ function boardSVG(B) {
     s += `<g class="key" data-k="${i}" role="button" tabindex="0" aria-label="Key ${lab}"><rect x="${x - h}" y="${y - h}" width="${size}" height="${size}" rx=".6" fill="${size === 12 ? "#d9dcd6" : "#2b2d2e"}"/>
 <circle cx="${x}" cy="${y}" r="${cap}" fill="${size === 12 ? "#1e2124" : "#101214"}" class="cap"/>` +
       (size === 12 ? "" : [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<circle cx="${x + a * 3.25}" cy="${y + b * 2.25}" r=".7" fill="#d9b44a"/>`).join("")) +
-      `</g>` + T(x, y + h + 2.2, size === 12 ? 1.8 : 1.6, lab, 'font-weight="700"');
+      `</g>` + T(x + (size === 12 ? 9.6 : 5.7), y + (size === 12 ? -3.7 : .5), size === 12 ? 1.8 : 1.6, lab, 'font-weight="700"');
   });
   B.mods.forEach(([label, x, y, flip, sw, ch], i) => {
     const gy = flip ? y + MH - 4.4 - 19.3 : y + 4.4;

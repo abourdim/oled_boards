@@ -1,7 +1,7 @@
 #!/bin/bash
 # export_all.sh : Gerbers + drill (zip) and basic-quality renders for every board folder.
 cd "$(dirname "$0")"
-for pcb in ${BOARDS:-*/oled_*.kicad_pcb */plug_in/oled_*.kicad_pcb}; do
+for pcb in ${BOARDS:-*/oled_*.kicad_pcb}; do
   d=$(dirname $pcb); g=$d/gerbers; mkdir -p $g
   kicad-cli pcb export gerbers -o $g/ $pcb >/dev/null
   kicad-cli pcb export drill -o $g/ $pcb >/dev/null

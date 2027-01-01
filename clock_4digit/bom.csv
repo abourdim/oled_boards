@@ -9,8 +9,8 @@ C10,100nF,C_0805_2012Metric,C314285,
 C11,10uF,C_0805_2012Metric,C386085,
 R1,4k7,R_0805_2012Metric,C17673,optional: fit only if the host has no I2C pull-ups
 R2,4k7,R_0805_2012Metric,C17673,optional: fit only if the host has no I2C pull-ups
-P1,IN OLED,PinHeader_1x04_P2.54mm_Vertical,C429959,"pin header, cut 4 from a 1x40 strip (OLED order)"
-P2,IN SENS,PinHeader_1x04_P2.54mm_Vertical,C429959,"pin header, cut 4 from a 1x40 strip (SENS order)"
+P1,PLUG OLED,PinHeader_1x04_P2.54mm_Horizontal,C91552,"right-angle male header 1x4, pins down (OLED order)"
+P2,PLUG SENS,PinHeader_1x04_P2.54mm_Horizontal,C91552,"right-angle male header 1x4, pins down (SENS order)"
 SW1,SET,SW_PUSH_6mm,C141873,tactile switch 6.2x6.2 THT
 SW2,+,SW_PUSH_6mm,C141873,tactile switch 6.2x6.2 THT
 SW3,-,SW_PUSH_6mm,C141873,tactile switch 6.2x6.2 THT

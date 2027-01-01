@@ -23,14 +23,33 @@ the switch, then draw on 0x3C as usual.
 | Left Eye | 0x70 | 1 | 0x02 | |
 | Nose | 0x70 | 2 | 0x04 | |
 
+## Size and mounting
+
+60.4 x 69 mm, 5 mm rounded corners, with
+windows milled behind the screens to save weight. The screens sit exactly where
+they were on the first boards (tag `TAG_V1`). **Order it 1.2 mm thick**: the
+fab asks, the Gerbers do not say. The chips sit **under a screen**, so fit the screens in the female sockets from the parts
+list: do not solder them flat on the board. Some of the four M3 holes are under
+a screen too: screw the board down first, then plug the screens in.
+
 ## Plug it in
 
-Two 4-pin plugs on the same bus. Use whichever matches your board:
+No wires: the board stands upright like the VL53L0X riser. Two **right-angle
+male headers** (1x4, C91552) sit at the middle of the bottom edge, on the front
+with the screens. Their pins point down into a **straight 4-pin female socket**
+on the host, and the plastic body rests on the socket top.
 
-| Plug | Pin order | Plugs into |
+| Plug | Left to right, seen from the screens | Plugs into |
 |---|---|---|
-| P1 OLED | GND VCC SCL SDA | any OLED socket: richa ESP32-C3 boards, micro:bit robot |
-| P2 SENS | VCC GND SCL SDA | a VL53L0X / GY-521 style sensor socket |
+| P1 OLED | GND VCC SCL SDA | a straight OLED socket: richa ESP32-C3 boards, micro:bit robot |
+| P2 SENS | VCC GND SCL SDA | the VL53L0X riser socket: richa "VL53L0X raised", micro:bit robot J23 (VIN end; its last 2 pins stay empty) |
+
+- Fit **one** plug only, the one that matches your socket, and check the
+  order against the host's silkscreen before powering.
+- The pins are numbered from the right (pin 1 = SDA): a right-angle header
+  on the front can only point down that way. The nets follow the order above.
+- A tall board is a lever on 4 pins: screw or tie it to the
+  chassis through the M3 holes.
 
 The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
 there, so this board can hang off one of its channels.
@@ -54,31 +73,6 @@ shows what the board says. More in [firmware/README.md](firmware/README.md).
 **See every feature:** [`firmware/features.html`](https://abourdim.github.io/oled_boards/face3_eyes_nose/firmware/features.html)
 replays the real firmware frame by frame, with chapters and the serial monitor.
 
-## Plug-in version (stands up like the VL53L0X riser)
-
-![plug-in version](plug_in/top.png)
-
-`plug_in/` holds a second version of this board that needs no wires.
-It is 7 mm taller: P1 and P2 become **right-angle male headers** (1x4,
-C91552, in stock) on the bottom edge, on the front with the screens. Their
-pins point down into a **straight 4-pin female socket** on the host and the
-plastic body rests on the socket top, exactly like the VL53L0X riser. The
-board then stands upright behind the socket, screens facing forward.
-
-| Plug | Left to right, seen from the screens | Plugs into |
-|---|---|---|
-| P1 OLED | GND VCC SCL SDA | a straight OLED socket |
-| P2 SENS | VCC GND SCL SDA | the VL53L0X riser socket: richa "VL53L0X raised", micro:bit robot J23 (VIN end; its last 2 pins stay empty) |
-
-- Fit **one** plug only, the one that matches your socket, and check the
-  order against the host's silkscreen before powering.
-- The pins are numbered from the right (pin 1 = SDA): a right-angle header
-  on the front can only point down that way. The nets follow the order above.
-- A tall board is a lever on 4 pins: screw or tie it to the
-  chassis through the M3 corner holes.
-- Files: `plug_in/oled_face3_plug.kicad_pcb`, `plug_in/gerbers.zip`,
-  `plug_in/bom.csv`, renders. Regenerate: `./make_board.sh face3-plug`
-
 ## Parts (all from the workshop stock)
 
 | Ref | Part | LCSC | Note |
@@ -89,8 +83,8 @@ board then stands upright behind the socket, screens facing forward.
 | C10 | 100nF | C314285 |  |
 | C11 | 10uF | C386085 |  |
 | R1, R2 | 4k7 | C17673 | optional: fit only if the host has no I2C pull-ups |
-| P1 | IN OLED | C429959 | pin header, cut 4 from a 1x40 strip (OLED order) |
-| P2 | IN SENS | C429959 | pin header, cut 4 from a 1x40 strip (SENS order) |
+| P1 | PLUG OLED | C91552 | right-angle male header 1x4, pins down (OLED order) |
+| P2 | PLUG SENS | C91552 | right-angle male header 1x4, pins down (SENS order) |
 
 The PCA9546A is a TSSOP-16 (0.65 mm pitch): use flux and a fine tip, or
 let JLCPCB assemble it.
@@ -175,7 +169,9 @@ function pick(sw: number, ch: number) {
 
 ## Files
 
-- `oled_face3.kicad_pcb`: KiCad 9 board
+- `oled_face3.kicad_pro`: open this in KiCad 9 (schematic + board)
+- `oled_face3.kicad_sch`, `oled_face3.kicad_pcb`: linked, so Annotate,
+  Update PCB from Schematic and DRC with schematic parity all work
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders

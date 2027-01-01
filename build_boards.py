@@ -15,14 +15,11 @@ Boards (LAYOUTS below):
     macro    4 screens, a 12 mm key under each (PCF8574 at 0x20)
     robot8   brows, eyes, cheeks, nose, mouth: 8 screens, switches 0x70 + 0x72
 
-Every board has two input plugs on the same bus:
+Every board stands upright like the VL53L0X riser, on right-angle male headers
+(C91552) at the middle of the bottom edge, on the front with the screens. Their
+pins point down into a straight 4-pin socket on the host. Two plugs, same bus:
     P1  OLED order    GND VCC SCL SDA  -> any OLED socket (richa, micro:bit robot)
     P2  sensor order  VCC GND SCL SDA  -> a VL53L0X / GY-521 style socket
-Plug-in version (NAME-plug, e.g. face3-plug): the board stands upright like the
-VL53L0X riser. P1/P2 become right-angle male headers (C91552) on the bottom
-edge, on the front with the screens; their pins point down into a straight
-4-pin socket on the host. The board is BAND mm taller; files go to
-<folder>/plug_in/.
 
 Switches sit at 0x70 (and 0x72), never 0x71: the micro:bit robot's own
 PCA9546A is at 0x71, so these boards can hang off it.
@@ -30,9 +27,11 @@ PCA9546A is at 0x71, so these boards can hang off it.
 Usage (make_board.sh runs all of it):
     python3 build_boards.py NAME build    place parts, save, write the DSN
     java -jar freerouting.jar -de X.dsn -do X.ses ...
-    python3 build_boards.py NAME finish   import routes, pour GND
+    python3 build_boards.py NAME finish   import routes, add GND zones
+    python3 build_boards.py NAME solid    fill the zones
 """
 import csv
+import math
 import os
 import re
 import sys
@@ -45,108 +44,171 @@ OX, OY = 100.0, 100.0
 # 0.96" OLED module (typical): 27.3 x 27.8 mm, M2 holes inset 1.9 mm,
 # 4-pin header centred on one short edge, pin row 1.5 mm in from that edge.
 MOD_W, MOD_H, HOLE_INSET, PIN_ROW = 27.3, 27.8, 1.9, 1.5
-NOSE_X = (72 - MOD_W) / 2
+# The screens stay where they were on the first boards (git tag TAG_V1), to the
+# same KiCad coordinates: only the board around them shrinks. Each layout starts
+# at its own corner, MARGIN from the first screen; "shift" is that corner on the
+# first board.
+MARGIN = 1.2
+THICK = 1.2                             # board thickness, to save weight
+
+
+def under(x, y):
+    """Chip centre for a PCA9546A block that hides under the screen at x, y."""
+    return x + 10.9, y + 18.2
 
 
 def row(x0, y, labels, gap=1.5, chip=0):
-    return [(lab, x0 + i * (MOD_W + gap), y, i, False, chip)
+    return [(lab, round(x0 + i * (MOD_W + gap), 3), y, i, False, chip)
             for i, lab in enumerate(labels)]
 
 
+def m3(x, y, right=False, bottom=False):
+    """M3 hole under the screen at x, y: as near its corner as the M2 allows."""
+    return (round(x + (MOD_W - 4.7 if right else 4.7), 3),
+            round(y + (20.6 if bottom else 7.2), 3))
+
+
+FACE_W = 60.4                           # two screens wide
+EYE_L, EYE_R, NOSE_X = (1.2, 1.2), (31.9, 1.2), 16.55
+FL, FR = NOSE_X - MARGIN, NOSE_X + MOD_W + MARGIN       # the nose column
+
+
+def face(bottom, shoulder):
+    """T outline: two screens wide at the top, one screen wide below."""
+    return [(0, 0), (FACE_W, 0), (FACE_W, shoulder), (FR, shoulder),
+            (FR, bottom), (FL, bottom), (FL, shoulder), (0, shoulder)]
+
+
+def head(notch):
+    """Robot head: notch between the brows, chin around the mouth."""
+    return [(0, 0), (29.7, 0), (29.7, notch), (60.6, notch), (60.6, 0),
+            (90.3, 0), (90.3, 91.8), (60.0, 91.8), (60.0, 129.6),
+            (30.3, 129.6), (30.3, 91.8), (0, 91.8)]
+
+
 # mods: (label, x, y, channel, flipped, chip)  flipped = header at the bottom
-# blocks: (x, y, address, with_plugs)   chip centre of each PCA9546A
+# blocks: (x, y, address, with_pullups)   chip centre of each PCA9546A
+# H includes the 7 mm band at the bottom for the plugs, centred at W / 2
+# m3: mounting holes; those under a screen are reached with the screen unplugged
+# logo: (x, y, width) on the front; words: where "powered by" goes if not below
+# back: (x, first text line y, logo width) title + address table + logo
+# back_logo: (x, top y, width) when the logo is not under the table
+# outline: polygon to round off (default: the W x H rectangle)
+# shift: where this layout's corner was on the first board
+# cuts: extra weight-saving windows (x1, y1, x2, y2)
 LAYOUTS = {
     "face3": dict(
-        folder="face3_eyes_nose", W=72, H=68,
+        folder="face3_eyes_nose", W=FACE_W, H=69.0, shift=(5.8, 2.8),
         title="OLED FACE 3  eyes + nose",
-        mods=[("LEFT EYE", 7.0, 4.0, 1, False, 0),
-              ("RIGHT EYE", 37.7, 4.0, 0, False, 0),
-              ("NOSE", NOSE_X, 35.8, 2, False, 0)],
-        blocks=[(61.0, 41.5, 0x70, True)], logo=(11.2, 45.5, 17.0)),
+        mods=[("LEFT EYE", *EYE_L, 1, False, 0),
+              ("RIGHT EYE", *EYE_R, 0, False, 0),
+              ("NOSE", NOSE_X, 33.0, 2, False, 0)],
+        blocks=[(*under(*EYE_R), 0x70, True)],
+        m3=[m3(*EYE_L), m3(*EYE_R, True),
+            m3(NOSE_X, 33.0, False, True), m3(NOSE_X, 33.0, True, True)],
+        outline=face(69.0, 36.7), logo=(8.1, 32.7, 11.0), words=(52.4, 32.7),
+        back=(EYE_R[0] + MOD_W / 2, 10.8, 13.0)),
     "face4": dict(
-        folder="face4_eyes_nose_mouth", W=72, H=99,
+        folder="face4_eyes_nose_mouth", W=FACE_W, H=99.8, shift=(5.8, 2.8),
         title="OLED FACE 4  eyes + nose + mouth",
-        mods=[("LEFT EYE", 7.0, 4.0, 1, False, 0),
-              ("RIGHT EYE", 37.7, 4.0, 0, False, 0),
-              ("NOSE", NOSE_X, 35.8, 2, False, 0),
-              ("MOUTH", NOSE_X, 66.6, 3, False, 0)],
-        blocks=[(61.0, 41.5, 0x70, True)], logo=(11.2, 45.5, 17.0)),
+        mods=[("LEFT EYE", *EYE_L, 1, False, 0),
+              ("RIGHT EYE", *EYE_R, 0, False, 0),
+              ("NOSE", NOSE_X, 33.0, 2, False, 0),
+              ("MOUTH", NOSE_X, 63.8, 3, False, 0)],
+        blocks=[(*under(*EYE_R), 0x70, True)],
+        m3=[m3(*EYE_L), m3(*EYE_R, True),
+            m3(NOSE_X, 63.8, False, True), m3(NOSE_X, 63.8, True, True)],
+        outline=face(99.8, 36.7), logo=(8.1, 32.7, 11.0), words=(52.4, 32.7),
+        back=(EYE_R[0] + MOD_W / 2, 10.8, 13.0)),
     "grid4": dict(
-        folder="grid4_big_display", W=87, H=65.5,
+        folder="grid4_big_display", W=58.5, H=66.5, shift=(6.3, 2.8),
         title="OLED 2x2 BIG DISPLAY 256x128",
-        mods=[("TOP LEFT", 7.5, 4.0, 0, False, 0),
-              ("TOP RIGHT", 36.3, 4.0, 1, False, 0),
-              ("BOTTOM LEFT", 7.5, 33.3, 2, True, 0),
-              ("BOTTOM RIGHT", 36.3, 33.3, 3, True, 0)],
-        blocks=[(75.0, 17.0, 0x70, True)], logo=(75.0, 46.0, 15.0)),
+        mods=[("TOP LEFT", 1.2, 1.2, 0, False, 0),
+              ("TOP RIGHT", 30.0, 1.2, 1, False, 0),
+              ("BOTTOM LEFT", 1.2, 30.5, 2, True, 0),
+              ("BOTTOM RIGHT", 30.0, 30.5, 3, True, 0)],
+        blocks=[(*under(30.0, 1.2), 0x70, True)],
+        m3=[m3(1.2, 1.2), m3(30.0, 1.2, True),
+            m3(1.2, 30.5, False, True), m3(30.0, 30.5, True, True)],
+        logo=(9.0, 62.8, 11.4), words=(49.5, 62.8),
+        back=(30.0 + MOD_W / 2, 10.8, 13.0)),
     "banner": dict(
-        folder="banner_1x4", W=159, H=38,
+        folder="banner_1x4", W=116.1, H=37.2, shift=(21.8, 2.8),
         title="OLED BANNER 1x4  512x64",
-        mods=row(23.0, 4.0, ["PART 1", "PART 2", "PART 3", "PART 4"]),
-        blocks=[(148.0, 13.0, 0x70, True)], logo=(11.5, 13.0, 16.0)),
+        mods=row(1.2, 1.2, ["PART 1", "PART 2", "PART 3", "PART 4"]),
+        blocks=[(*under(58.8, 1.2), 0x70, True)],
+        m3=[m3(1.2, 1.2), m3(87.6, 1.2, True),
+            m3(1.2, 1.2, False, True), m3(87.6, 1.2, True, True)],
+        logo=(12.0, 33.4, 11.4), words=(103.5, 33.4),
+        back=(58.8 + MOD_W / 2, 7.2, 16.0)),
     "clock": dict(
-        folder="clock_4digit", W=166, H=48,
+        folder="clock_4digit", W=123.1, H=38.2, shift=(21.8, 2.8),
         title="OLED BIG-DIGIT CLOCK  HH:MM",
-        mods=row(23.0, 4.0, ["HOURS 1", "HOURS 2"]) +
-        [(lab, 87.6 + i * (MOD_W + 1.5), 4.0, 2 + i, False, 0)
-         for i, lab in enumerate(["MINUTES 1", "MINUTES 2"])],
-        colon=(83.35, 13.0, 22.0),
-        keys=[("SET", 63.35, 40.5, 6), ("+", 83.35, 40.5, 6),
-              ("-", 103.35, 40.5, 6)],
-        expander=(126.0, 40.5, 90),
-        blocks=[(154.5, 13.0, 0x70, True)], logo=(11.5, 13.0, 16.0)),
+        mods=row(1.2, 1.2, ["HOURS 1", "HOURS 2"]) +
+        [("MINUTES 1", 65.8, 1.2, 2, False, 0),
+         ("MINUTES 2", 94.6, 1.2, 3, False, 0)],
+        colon=(61.55, 10.2, 19.2),
+        keys=[("SET", 84.0, 33.5, 6), ("+", 96.0, 33.5, 6),
+              ("-", 108.0, 33.5, 6)],
+        expander=(30.0 + 22.05, 16.1, 0), c5=(30.0 + 20.0, 24.3),
+        blocks=[(30.0 + 8.45, 19.4, 0x70, True)],
+        m3=[m3(1.2, 1.2), m3(94.6, 1.2, True),
+            (4.2, 33.5), (118.9, 33.5)],
+        logo=(14.2, 32.9, 10.4), words=(26.6, 32.9), keys_note=(23.5, 36.6),
+        back=(30.0 + MOD_W / 2, 7.2, 16.0)),
     "dash": dict(
-        folder="dashboard_4gauge", W=88, H=78,
+        folder="dashboard_4gauge", W=60.5, H=78.4, shift=(6.3, 2.8),
         title="OLED DASHBOARD  4 gauges",
-        mods=[("GAUGE 1", 7.5, 4.0, 0, False, 0),
-              ("GAUGE 2", 38.3, 4.0, 1, False, 0),
-              ("GAUGE 3", 7.5, 40.5, 2, False, 0),
-              ("GAUGE 4", 38.3, 40.5, 3, False, 0)],
+        mods=[("GAUGE 1", 1.2, 1.2, 0, False, 0),
+              ("GAUGE 2", 32.0, 1.2, 1, False, 0),
+              ("GAUGE 3", 1.2, 37.7, 2, False, 0),
+              ("GAUGE 4", 32.0, 37.7, 3, False, 0)],
         boxes=True,
-        blocks=[(76.8, 20.0, 0x70, True)], logo=(76.8, 52.0, 15.0)),
+        blocks=[(*under(32.0, 1.2), 0x70, True)],
+        m3=[m3(1.2, 1.2), m3(32.0, 1.2, True),
+            m3(1.2, 37.7, False, True), m3(32.0, 37.7, True, True)],
+        cuts=[(4.0, 34.7, 25.0, 37.0), (36.0, 34.7, 56.5, 37.0)],
+        logo=(9.0, 74.5, 11.4), words=(51.0, 74.5),
+        back=(32.0 + MOD_W / 2, 10.8, 13.0)),
     "macro": dict(
-        folder="macropad_4key", W=148, H=52,
+        folder="macropad_4key", W=120.6, H=49.2, shift=(6.3, 2.8),
         title="OLED MACRO PAD  4 keys",
-        mods=row(7.5, 4.0, ["KEY 1", "KEY 2", "KEY 3", "KEY 4"], gap=3.0),
-        keys=[(f"K{i + 1}", 7.5 + MOD_W / 2 + i * 30.3, 41.5, 12)
+        mods=row(1.2, 1.2, ["KEY 1", "KEY 2", "KEY 3", "KEY 4"], gap=3.0),
+        keys=[(f"K{i + 1}", round(14.85 + i * 30.3, 3), 35.6, 12)
               for i in range(4)],
-        expander=(66.6, 41.5, 0),
-        blocks=[(137.0, 13.0, 0x70, True)], logo=(137.0, 41.5, 14.0)),
+        expander=(61.8 + 22.05, 16.1, 0), c5=(61.8 + 20.0, 24.3),
+        blocks=[(61.8 + 8.45, 19.4, 0x70, True)],
+        m3=[m3(1.2, 1.2), m3(92.1, 1.2, True), (30.0, 37.6), (90.6, 37.6)],
+        cuts=[(55.2, 33.2, 65.4, 39.4)],
+        logo=(12.0, 45.6, 11.4), words=(108.0, 45.6), keys_note=(60.3, 40.9),
+        back=(61.8 + MOD_W / 2, 7.2, 16.0)),
     "robot8": dict(
-        folder="robot_head_8", W=103, H=128.5,
+        folder="robot_head_8", W=90.3, H=129.6, shift=(6.3, 2.8),
         title="OLED ROBOT HEAD  8 screens",
-        mods=[("LEFT BROW", 7.5, 4.0, 0, False, 0),
-              ("RIGHT BROW", 68.1, 4.0, 1, False, 0),
-              ("LEFT EYE", 7.5, 34.8, 2, False, 0),
-              ("RIGHT EYE", 68.1, 34.8, 3, False, 0),
-              ("LEFT CHEEK", 7.5, 65.6, 0, False, 1),
-              ("NOSE", 37.8, 65.6, 1, False, 1),
-              ("RIGHT CHEEK", 68.1, 65.6, 2, False, 1),
-              ("MOUTH", 37.8, 96.4, 3, False, 1)],
-        blocks=[(51.5, 43.8, 0x70, True), (20.5, 108.0, 0x72, False)],
-        logo=(51.5, 13.0, 20.0),
-        table=(84.0, 101.0, [
-            "SELECT: write 1 byte",
-            "0x70: 01 L brow  02 R brow",
-            "      04 L eye   08 R eye",
-            "0x72: 01 L cheek 02 nose",
-            "      04 R cheek 08 mouth",
-            "write 0x00 to the other one"])),
+        mods=[("LEFT BROW", 1.2, 1.2, 0, False, 0),
+              ("RIGHT BROW", 61.8, 1.2, 1, False, 0),
+              ("LEFT EYE", 1.2, 32.0, 2, False, 0),
+              ("RIGHT EYE", 61.8, 32.0, 3, False, 0),
+              ("LEFT CHEEK", 1.2, 62.8, 0, False, 1),
+              ("NOSE", 31.5, 62.8, 1, False, 1),
+              ("RIGHT CHEEK", 61.8, 62.8, 2, False, 1),
+              ("MOUTH", 31.5, 93.6, 3, False, 1)],
+        blocks=[(*under(1.2, 32.0), 0x70, True),
+                (*under(31.5, 62.8), 0x72, False)],
+        m3=[m3(1.2, 1.2), m3(61.8, 1.2, True),
+            m3(1.2, 62.8, False, True), m3(61.8, 62.8, True, True)],
+        outline=head(45.5), logo=(45.15, 51.7, 19.0),
+        back=(45.15, 68.8, 0), back_logo=(45.15, 46.7, 18.0)),
 }
+
 
 name = sys.argv[1]
 mode = sys.argv[2]
-base, _, variant = name.partition("-")
-PLUG = variant == "plug"
-L = LAYOUTS[base]
-BAND = 7.0                  # plug strip added under the plug-in version
+L = LAYOUTS[name]
+OX, OY = OX + L["shift"][0], OY + L["shift"][1]
 W, H = L["W"], L["H"]
-H0 = H                      # bottom of the wired version's layout
-if PLUG:
-    H = H0 + BAND
-DIR = os.path.join(HERE, L["folder"], "plug_in" if PLUG else "")
-DIR = DIR.rstrip("/")
-OUT = os.path.join(DIR, f"oled_{base}{'_plug' if PLUG else ''}.kicad_pcb")
+DIR = os.path.join(HERE, L["folder"])
+OUT = os.path.join(DIR, f"oled_{name}.kicad_pcb")
 BASE = OUT[:-len(".kicad_pcb")]
 if mode == "paths":
     print(DIR, BASE)
@@ -180,15 +242,15 @@ if mode == "finish":
                      (0.3, H - 0.3)]:
             ol.Append(mm(OX + x), mm(OY + y))
         board.Add(z)
+    # router keep-outs: job done. Last, as Remove() upsets later SWIG calls.
+    for old in [z for z in board.Zones() if z.GetIsRuleArea()]:
+        board.Remove(old)
     board.Save(OUT)
-    board = pcbnew.LoadBoard(OUT)
-    board.BuildConnectivity()
-    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
-    board.Save(OUT)
-    print("finished", OUT)
+    print("finished", OUT, "- now run: solid")
     sys.exit(0)
 
-if mode == "solid":       # pads whose thermal relief lands on an island
+if mode == "solid":       # fill the zones (own process: Remove() above upsets
+    # SWIG); arguments REF:PAD are pads whose thermal relief lands on an island
     board = pcbnew.LoadBoard(OUT)
     for item in sys.argv[3:]:
         ref, num = item.split(":")
@@ -204,6 +266,7 @@ if mode == "solid":       # pads whose thermal relief lands on an island
 board = pcbnew.NewBoard(OUT)
 ds = board.GetDesignSettings()
 ds.SetCopperLayerCount(2)
+ds.SetBoardThickness(mm(THICK))
 nc = ds.m_NetSettings.GetDefaultNetclass()
 nc.SetTrackWidth(mm(0.25))
 nc.SetClearance(mm(0.2))
@@ -298,26 +361,128 @@ def text(s, x, y, size=1.0, layer=pcbnew.F_SilkS, bold=False, angle=0,
     board.Add(t)
 
 
-# ---- Outline, 3 mm rounded corners, M3 holes --------------------------------
-R = 3.0
-D = R * (1 - 0.70710678)
-for a, b in [((R, 0), (W - R, 0)), ((W, R), (W, H - R)),
-             ((W - R, H), (R, H)), ((0, H - R), (0, R))]:
-    line(*a, *b, pcbnew.Edge_Cuts, 0.1)
-for s, m, e in [((0, R), (D, D), (R, 0)),
-                ((W - R, 0), (W - D, D), (W, R)),
-                ((W, H - R), (W - D, H - D), (W - R, H)),
-                ((R, H), (D, H - D), (0, H - R))]:
-    arc = pcbnew.PCB_SHAPE(board)
-    arc.SetShape(pcbnew.SHAPE_T_ARC)
-    arc.SetArcGeometry(pt(*s), pt(*m), pt(*e))
-    arc.SetLayer(pcbnew.Edge_Cuts)
-    arc.SetWidth(mm(0.1))
-    board.Add(arc)
-for i, (x, y) in enumerate([(3.5, 3.5), (W - 3.5, 3.5),
-                            (3.5, H - 3.5), (W - 3.5, H - 3.5)], 1):
+# ---- Outline: rounded polygon, weight-saving windows, M3 holes ---------------
+R_OUT, R_IN, R_WIN = 5.0, 3.0, 2.5      # outer corners, inside corners, windows
+
+
+def arc(s, m, e, layer=pcbnew.Edge_Cuts, width=0.1):
+    a = pcbnew.PCB_SHAPE(board)
+    a.SetShape(pcbnew.SHAPE_T_ARC)
+    a.SetArcGeometry(pt(*s), pt(*m), pt(*e))
+    a.SetLayer(layer)
+    a.SetWidth(mm(width))
+    board.Add(a)
+
+
+def rounded(poly, r_convex, r_concave):
+    """Clockwise right-angled polygon -> Edge.Cuts lines and corner arcs."""
+    n, corners = len(poly), []
+    for i, (x, y) in enumerate(poly):
+        ax, ay = poly[i - 1]
+        bx, by = poly[(i + 1) % n]
+        la, lb = abs(x - ax) + abs(y - ay), abs(bx - x) + abs(by - y)
+        ux_, uy_ = (x - ax) / la, (y - ay) / la
+        vx_, vy_ = (bx - x) / lb, (by - y) / lb
+        r = r_convex if ux_ * vy_ - uy_ * vx_ > 0 else r_concave
+        r = min(r, la / 2, lb / 2)
+        k = r * (1 - 0.70710678)
+        corners.append(((x - ux_ * r, y - uy_ * r),
+                        (x - ux_ * k + vx_ * k, y - uy_ * k + vy_ * k),
+                        (x + vx_ * r, y + vy_ * r)))
+    for i, (s, m, e) in enumerate(corners):
+        arc(s, m, e)
+        nxt = corners[(i + 1) % n][0]
+        if abs(nxt[0] - e[0]) + abs(nxt[1] - e[1]) > 0.001:
+            line(*e, *nxt, pcbnew.Edge_Cuts, 0.1)
+
+
+def keepout(pts):
+    """Area without tracks and vias, for the router only (see finish)."""
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetZoneName("window")
+    z.SetDoNotAllowTracks(True)
+    z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    ls = pcbnew.LSET()
+    ls.AddLayer(pcbnew.F_Cu)
+    ls.AddLayer(pcbnew.B_Cu)
+    z.SetLayerSet(ls)
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in pts:
+        ol.Append(mm(OX + x), mm(OY + y))
+    board.Add(z)
+
+
+def edge_keepouts(poly, d=0.55):
+    """Keep the router d mm inside the board edge, rounded corners included."""
+    n = len(poly)
+    for i, (x, y) in enumerate(poly):
+        bx, by = poly[(i + 1) % n]
+        ax, ay = poly[i - 1]
+        lb, la = abs(bx - x) + abs(by - y), abs(x - ax) + abs(y - ay)
+        vx, vy = (bx - x) / lb, (by - y) / lb
+        ux, uy = (x - ax) / la, (y - ay) / la
+        keepout([(x, y), (bx, by), (bx - vy * d, by + vx * d),
+                 (x - vy * d, y + vx * d)])
+        if ux * vy - uy * vx > 0:               # outer corner: follow the arc
+            r = min(R_OUT, la / 2, lb / 2)
+            cx, cy = x - ux * r + vx * r, y - uy * r + vy * r
+            keepout([(x, y)] + [
+                (cx + (r - d) * (-vx * math.cos(t) + ux * math.sin(t)),
+                 cy + (r - d) * (-vy * math.cos(t) + uy * math.sin(t)))
+                for t in [math.pi / 2 * q / 8 for q in range(9)]])
+        else:                                   # inside corner
+            r = min(R_IN, la / 2, lb / 2)
+            keepout([(x - ux * r, y - uy * r), (x + vx * r, y + vy * r),
+                     (x + vx * r - vy * d, y + vy * r + vx * d),
+                     (x - ux * r - uy * d, y - uy * r + ux * d)])
+
+
+def window(x1, y1, x2, y2, notch=None):
+    """Milled window + a temporary keep-out so the router stays clear of it.
+    notch: corner ("TL" "TR" "BR" "BL") -> (w, h) left standing, for a screw."""
+    n = notch or {}
+    w = []
+    a, b = n.get("TL", (0, 0))
+    w += [(x1, y1 + b), (x1 + a, y1 + b), (x1 + a, y1)] if a else [(x1, y1)]
+    a, b = n.get("TR", (0, 0))
+    w += [(x2 - a, y1), (x2 - a, y1 + b), (x2, y1 + b)] if a else [(x2, y1)]
+    a, b = n.get("BR", (0, 0))
+    w += [(x2, y2 - b), (x2 - a, y2 - b), (x2 - a, y2)] if a else [(x2, y2)]
+    a, b = n.get("BL", (0, 0))
+    w += [(x1 + a, y2), (x1 + a, y2 - b), (x1, y2 - b)] if a else [(x1, y2)]
+    rounded(w, R_WIN, 2.0)
+    pts = []
+    for i, (x, y) in enumerate(w):      # 0.5 mm outwards on both edges
+        (ax, ay), (bx, by) = w[i - 1], w[(i + 1) % len(w)]
+        for dx, dy in ((x - ax, y - ay), (bx - x, by - y)):
+            d = abs(dx) + abs(dy)
+            x, y = x + 0.5 * dy / d, y - 0.5 * dx / d
+        pts.append((x, y))
+    keepout(pts)
+
+
+poly = list(L.get("outline") or [(0, 0), (W, 0), (W, H), (0, H)])
+BOTTOM_W = max(x for x, y in poly if y == H) - \
+    min(x for x, y in poly if y == H)
+rounded(poly, R_OUT, R_IN)
+edge_keepouts(poly)
+for i, (x, y) in enumerate(L["m3"], 1):
     place("MountingHole", "MountingHole_3.2mm_M3", f"H{i}", "M3", x, y,
           hide_ref=True)
+for c in L.get("cuts", []):
+    window(*c)
+
+
+def hosts(mx, my):
+    """True if a chip sits under the screen at (mx, my): no window there."""
+    spots = [(b[0], b[1]) for b in L["blocks"]]
+    if L.get("expander"):
+        spots.append(L["expander"][:2])
+    return any(mx < x < mx + MOD_W and my < y < my + MOD_H for x, y in spots)
 
 
 def ch_net(chip, ch, sig):
@@ -351,21 +516,46 @@ for idx, (label, mx, my, ch, flipped, chip) in enumerate(L["mods"], 1):
             place("MountingHole", "MountingHole_2.2mm_M2", f"H{idx}{k}",
                   "M2", x, y, hide_ref=True)
             k += 1
-    rect(mx, my, mx + MOD_W, my + MOD_H, pcbnew.F_SilkS)
-    mid = my + MOD_H / 2 + (-1.5 if flipped else 1.5)
-    text(label, cx, mid - 2.6, 1.5, bold=True)
-    text(f"{addr_txt(chip)} <- 0x{1 << ch:02X}", cx, mid, 1.0, bold=True)
-    text("128x64 0.96in @0x3C" + ("  UPSIDE DOWN" if flipped else ""),
-         cx, mid + 2.2, 0.8)
+    c, x2, y2 = 1.4, mx + MOD_W, my + MOD_H     # corners cut: board is rounded
+    o = [(mx + c, my), (x2 - c, my), (x2, my + c), (x2, y2 - c),
+         (x2 - c, y2), (mx + c, y2), (mx, y2 - c), (mx, my + c)]
+    for k in range(8):
+        line(*o[k], *o[(k + 1) % 8], pcbnew.F_SilkS, 0.12)
+
+    def fy(d):              # d mm from the header edge of the module
+        return my + (MOD_H - d if flipped else d)
+    chip_here = hosts(mx, my)
+    rows_ = (5.9, 7.9) if chip_here else (5.5, 7.1)
+    if flipped:
+        rows_ = rows_[::-1]
+    size = 1.2
+    text(label, cx, fy(rows_[0]), size, bold=True)
+    text(f"{addr_txt(chip)} <- 0x{1 << ch:02X}", cx, fy(rows_[1]), 0.9,
+         bold=True)
+    text("0.96in @0x3C  UPSIDE DOWN" if flipped else "128x64 0.96in @0x3C",
+         cx, fy(MOD_H - 1.4), 0.8)
+    if not chip_here:       # window behind the screen, clear of the M3 holes
+        x1, x2 = mx + 3.6, mx + MOD_W - 3.6
+        y1, y2 = sorted((fy(8.1), fy(25.2)))
+        keep = {}
+        for hx, hy in L["m3"]:
+            if mx < hx < mx + MOD_W and my < hy < my + MOD_H:
+                top, lft = hy < (y1 + y2) / 2, hx < cx
+                w_ = hx + 3.3 - x1 if lft else x2 - hx + 3.3
+                h_ = hy + 3.3 - y1 if top else y2 - hy + 3.3
+                if h_ > 0.5:
+                    keep[("T" if top else "B") + ("L" if lft else "R")] = \
+                        (w_, max(h_, 2.0))
+        window(x1, y1, x2, y2, keep)
     text("SDA SCL VCC GND" if flipped else "GND VCC SCL SDA",
          cx, sy + (-2.6 if flipped else 2.6), 0.8)
     if L.get("boxes"):                  # write-on label box under the screen
-        rect(mx + 1.0, my + MOD_H + 0.8, mx + MOD_W - 1.0, my + MOD_H + 5.3,
+        rect(mx + 1.0, my + MOD_H + 0.5, mx + MOD_W - 1.0, my + MOD_H + 5.0,
              pcbnew.F_SilkS, 0.15)
 
 # ---- PCA9546A blocks ---------------------------------------------------------
 used = {(m[5], m[3]) for m in L["mods"]}
-for chip, (ux, uy, addr, plugs) in enumerate(L["blocks"]):
+for chip, (ux, uy, addr, pullups) in enumerate(L["blocks"]):
     a = addr - 0x70
     u_nets = {"1": "VCC" if a & 1 else "GND", "2": "VCC" if a & 2 else "GND",
               "13": "VCC" if a & 4 else "GND", "3": f"RST{chip}",
@@ -379,7 +569,7 @@ for chip, (ux, uy, addr, plugs) in enumerate(L["blocks"]):
     place("Package_SO", "TSSOP-16_4.4x5mm_P0.65mm", f"U{n}", "PCA9546APW",
           ux, uy, pad_nets=u_nets, lcsc="C149507",
           note=f"NXP PCA9546APW,118 4-ch I2C switch @0x{addr:02X}")
-    text(f"PCA9546A @0x{addr:02X}", ux, uy - 9.0, 0.8)
+    text(f"PCA9546A @0x{addr:02X}", ux + 2.75, uy - 8.7, 0.8)
     place("Resistor_SMD", "R_0805_2012Metric", f"R{10 + chip}", "10k", ux,
           uy - 5.3, pad_nets={"1": f"RST{chip}", "2": "VCC"},
           lcsc="C2930231", note="RESET pull-up")
@@ -394,66 +584,45 @@ for chip, (ux, uy, addr, plugs) in enumerate(L["blocks"]):
         c.Reference().SetPosition(pt(cx_, uy + 2.8))
         c.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
         c.Reference().SetTextThickness(mm(0.12))
-    if not plugs:
+    if not pullups:
         continue
     for ref, rx, sig in [("R1", ux - 3.2, "SCL"), ("R2", ux + 3.2, "SDA")]:
         place("Resistor_SMD", "R_0805_2012Metric", ref, "4k7", rx, uy + 5.0,
               rot=90, pad_nets={"1": "VCC", "2": sig}, lcsc="C17673",
               note="optional: fit only if the host has no I2C pull-ups")
-    if PLUG:
-        continue
-    for ref, py, order, tag in [
-            ("P1", uy + 9.5, ["GND", "VCC", "SCL", "SDA"], "OLED"),
-            ("P2", uy + 15.5, ["VCC", "GND", "SCL", "SDA"], "SENS")]:
-        j = place("Connector_PinHeader_2.54mm",
-                  "PinHeader_1x04_P2.54mm_Vertical", ref, f"IN {tag}",
-                  ux, py, rot=90, hide_ref=True,
-                  pad_nets={str(i + 1): s for i, s in enumerate(order)},
-                  lcsc="C429959",
-                  note=f"pin header, cut 4 from a 1x40 strip ({tag} order)")
-        p1, p4 = pad_xy(j, "1"), pad_xy(j, "4")
-        if p1[0] > p4[0]:
-            j.SetOrientationDegrees(270)
-        p1, p4 = pad_xy(j, "1"), pad_xy(j, "4")
-        q = j.GetPosition()
-        j.SetPosition(pcbnew.VECTOR2I(q.x + mm(ux - (p1[0] + p4[0]) / 2),
-                                      q.y))
-        for i, s in enumerate(order):
-            text(s, ux + (i - 1.5) * 2.54, py + 2.4, 0.8)
-        text(tag, ux - 6.4, py, 0.8, bold=True, angle=90)
 
-# ---- Plug-in version: right-angle plugs on the bottom edge -----------------
+# ---- Plugs: right-angle headers on the bottom edge --------------------------
 # Like the VL53L0X riser: pad row 3.54 mm above the edge, plastic body on the
 # front (screen side) resting on the host socket, pins pointing down past the
 # edge. Order read left to right seen from the front.
-if PLUG:
-    py = H - 3.54
-    for ref, xc, order, tag in [
-            ("P1", W / 2 - 6.35, ["GND", "VCC", "SCL", "SDA"], "OLED"),
-            ("P2", W / 2 + 6.35, ["VCC", "GND", "SCL", "SDA"], "SENS")]:
-        j = place("Connector_PinHeader_2.54mm",
-                  "PinHeader_1x04_P2.54mm_Horizontal", ref, f"PLUG {tag}",
-                  xc, py, rot=270, hide_ref=True,      # pin 1 lands right
-                  pad_nets={str(4 - i): s for i, s in enumerate(order)},
-                  lcsc="C91552",
-                  note=f"right-angle male header 1x4, pins down ({tag} order)")
-        p1, p4 = pad_xy(j, "1"), pad_xy(j, "4")
-        assert abs(p1[1] - p4[1]) < 0.01, "pads not in a row"
-        cy = j.GetCourtyard(pcbnew.F_CrtYd).BBox()
-        assert pcbnew.ToMM(cy.GetBottom()) - OY > H + 3, "pins not down"
-        if p1[0] < p4[0]:   # nets were assigned from the right-hand end
-            raise SystemExit("pin 1 is on the left: fix the net order")
-        q = j.GetPosition()
-        j.SetPosition(pcbnew.VECTOR2I(q.x + mm(xc - (p1[0] + p4[0]) / 2),
-                                      q.y))
-        for g in list(j.GraphicalItems()):      # its outline crosses the edge
-            if g.GetLayer() == pcbnew.F_SilkS:
-                j.Remove(g)
-        for i, s_ in enumerate(order):
-            text(s_, xc + (i - 1.5) * 2.54, py - 2.3, 0.8)
-        text(tag, xc, py - 3.6, 0.8, bold=True)
-    text("plug ONE into a straight 4-pin socket, screens facing out",
-         W / 2, H - 1.5, 0.8, layer=pcbnew.B_SilkS)
+py = H - 3.54
+for ref, xc, order, tag in [
+        ("P1", W / 2 - 6.35, ["GND", "VCC", "SCL", "SDA"], "OLED"),
+        ("P2", W / 2 + 6.35, ["VCC", "GND", "SCL", "SDA"], "SENS")]:
+    j = place("Connector_PinHeader_2.54mm",
+              "PinHeader_1x04_P2.54mm_Horizontal", ref, f"PLUG {tag}",
+              xc, py, rot=270, hide_ref=True,      # pin 1 lands right
+              pad_nets={str(4 - i): s for i, s in enumerate(order)},
+              lcsc="C91552",
+              note=f"right-angle male header 1x4, pins down ({tag} order)")
+    p1, p4 = pad_xy(j, "1"), pad_xy(j, "4")
+    assert abs(p1[1] - p4[1]) < 0.01, "pads not in a row"
+    cy = j.GetCourtyard(pcbnew.F_CrtYd).BBox()
+    assert pcbnew.ToMM(cy.GetBottom()) - OY > H + 3, "pins not down"
+    if p1[0] < p4[0]:   # nets were assigned from the right-hand end
+        raise SystemExit("pin 1 is on the left: fix the net order")
+    q = j.GetPosition()
+    j.SetPosition(pcbnew.VECTOR2I(q.x + mm(xc - (p1[0] + p4[0]) / 2),
+                                  q.y))
+    for g in list(j.GraphicalItems()):      # its outline crosses the edge
+        if g.GetLayer() == pcbnew.F_SilkS:
+            j.Remove(g)
+    for i, s_ in enumerate(order):
+        text(s_, xc + (i - 1.5) * 2.54, py - 2.3, 0.8)
+    text(tag, xc, py - 3.6, 0.8, bold=True)
+text("plug ONE into a 4-pin socket, screens out"
+     if BOTTOM_W > 50 else "plug ONE in, screens out",
+     W / 2, H - 1.5, 0.8, layer=pcbnew.B_SilkS)
 
 # ---- Keys on a PCF8574 (0x20) ------------------------------------------------
 if L.get("keys"):
@@ -472,22 +641,23 @@ if L.get("keys"):
                   kx, ky, pad_nets={"1": f"KEY{i + 1}", "2": "GND"},
                   hide_ref=True, lcsc="C141873", centre=True,
                   note="tactile switch 6.2x6.2 THT")
-        text(lab, kx, ky + (7.6 if size == 12 else 4.6),
-             1.2 if size == 12 else 1.0, bold=True)
+        text(lab, kx + (9.6 if size == 12 else 5.7),
+             ky - (4.3 if size == 12 else 0), 1.2 if size == 12 else 1.0,
+             bold=True)
     place("Package_SO", "SOIC-16_3.9x9.9mm_P1.27mm", "U5", "PCF8574M",
           ex, ey, rot=erot, pad_nets=e_nets, lcsc="C5310792",
           note="8-bit I2C I/O expander @0x20 (keys P0..P3 to GND)")
     place("Capacitor_SMD", "C_0805_2012Metric", "C5", "100nF",
-          ex + (0 if erot == 0 else 7.8), ey + (7.8 if erot == 0 else 0),
-          rot=0 if erot == 0 else 90, pad_nets={"1": "VCC", "2": "GND"},
+          *L["c5"], pad_nets={"1": "VCC", "2": "GND"},
           lcsc="C314285")
 if L.get("colon"):
     cx, y1, y2 = L["colon"]
-    dot(cx, y1, 1.2)
-    dot(cx, y2, 1.2)
+    dot(cx, y1, 1.1)
+    dot(cx, y2, 1.1)
 
 # ---- workshop-diy.org logo ---------------------------------------------------
-def svg_logo(path, cx, cy, width, layer=pcbnew.F_SilkS, steps=10):
+def svg_logo(path, cx, cy, width, layer=pcbnew.F_SilkS, steps=10,
+             mirror=False):
     """Filled SVG logo (absolute M/L/C/Z paths, even-odd fill) as silkscreen
     polygons, centred on (cx, cy), `width` mm wide. Returns its height."""
     svg = open(path, encoding="utf-8").read()
@@ -496,7 +666,8 @@ def svg_logo(path, cx, cy, width, layer=pcbnew.F_SilkS, steps=10):
     k = width / vw
 
     def P(x, y):
-        return pcbnew.VECTOR2I(mm(OX + cx + (x - vx - vw / 2) * k),
+        return pcbnew.VECTOR2I(mm(OX + cx + (x - vx - vw / 2) *
+                                  (-k if mirror else k)),
                                mm(OY + cy + (y - vy - vh / 2) * k))
 
     def close(shape, pts):
@@ -551,26 +722,38 @@ def svg_logo(path, cx, cy, width, layer=pcbnew.F_SilkS, steps=10):
             board.Add(g)
     return vh * k
 
+LOGO = os.path.join(HERE, "assets", "logo_wdiy.svg")
 lx, ly, lw = L["logo"]
-lh = svg_logo(os.path.join(HERE, "assets", "logo_wdiy.svg"), lx, ly, lw)
-text("powered by", lx, ly + lh / 2 + 1.6, 0.9, bold=True)
-text("workshop-diy.org", lx, ly + lh / 2 + 3.0, 0.9, bold=True)
+lh = svg_logo(LOGO, lx, ly, lw)
+wx, wy = L.get("words", (lx, ly + lh / 2 + 1.7))
+text("powered by", wx, wy - 0.7, 0.8, bold=True)
+text("workshop-diy.org", wx, wy + 0.7, 0.8, bold=True)
 
-# ---- Labels ------------------------------------------------------------------
-text(L["title"] + ("  (plug-in)" if PLUG else ""), W / 2, 1.6, 1.0,
-     bold=True)
-if L.get("table"):
-    tx, ty, lines = L["table"]
-    for i, s in enumerate(lines):
-        text(s, tx - 10.0, ty + i * 1.6, 0.8, left=True)
-else:
-    a = addr_txt(0)
-    sel = "  ".join(f"0x{1 << m[3]:02X} {m[0].lower()}"
-                    for m in sorted(L["mods"], key=lambda m: m[3]))
-    text(f"write {a} <- " + sel, W / 2, H0 - 1.6, 0.8, layer=pcbnew.B_SilkS)
-    if L.get("keys"):
-        text("keys: PCF8574 @0x20, read P0..P3, 0 = pressed",
-             W / 2, H0 - 3.2, 0.8, layer=pcbnew.B_SilkS)
+# ---- Back: title, address table, big logo --------------------------------------
+B = pcbnew.B_SilkS
+bx, by, bw = L["back"]
+text(L["title"], bx, by, 0.8, layer=B, bold=True)
+for i, b in enumerate(L["blocks"]):
+    by += 1.5
+    text(f"write 1 byte to 0x{b[2]:02X}:", bx, by, 0.8, layer=B)
+    entries = [f"0x{1 << m[3]:02X} {m[0].lower()}"
+               for m in sorted(L["mods"], key=lambda m: m[3]) if m[5] == i]
+    for k in range(0, len(entries), 2):
+        by += 1.4
+        text("  ".join(entries[k:k + 2]), bx, by, 0.8, layer=B)
+if len(L["blocks"]) > 1:
+    by += 1.5
+    text("write 0x00 to the other one", bx, by, 0.8, layer=B)
+if L.get("back_logo"):
+    bx, by, bw = L["back_logo"]
+    by -= 1.2
+bh = svg_logo(LOGO, bx, by + 1.2 + bw * 0.5365 / 2, bw, layer=B, mirror=True)
+by += 1.2 + bh
+text("powered by", bx, by + 1.3, 0.9, layer=B, bold=True)
+text("workshop-diy.org", bx, by + 2.7, 0.9, layer=B, bold=True)
+if L.get("keys"):
+    text("keys: PCF8574 @0x20, read P0..P3, 0 = pressed",
+         *L["keys_note"], 0.8, layer=B)
 
 board.Save(OUT)
 board = pcbnew.LoadBoard(OUT)

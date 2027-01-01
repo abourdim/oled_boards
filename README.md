@@ -37,6 +37,13 @@ workshop stock.
   <img src="macropad_4key/top.png" width="49%">
 </p>
 
+The screens sit exactly where they were on the first boards (tag `TAG_V1`);
+only the board around them is smaller and lighter: 1.2 mm margins, 5 mm rounded corners, windows
+milled behind the screens, the chips hidden under a screen, and 1.2 mm thick
+(choose that when you order: Gerbers do not carry the thickness). Fit the
+screens in the female sockets (not soldered flat) and screw the board
+down before plugging them in: some M3 holes are under a screen.
+
 ## See them animated
 
 **[Open the live simulator](https://abourdim.github.io/oled_boards/animation/)**
@@ -56,12 +63,17 @@ and micro:bit.
 
 ## Plugs
 
-Every board has two 4-pin plugs on the same bus:
+Every board stands upright like the VL53L0X riser, with no wires: right-angle
+male headers (C91552) at the middle of the bottom edge, pins pointing down into
+a straight 4-pin socket on the host. Two plugs, same bus:
 
-| Plug | Pin order | Plugs into |
+| Plug | Left to right, seen from the screens | Plugs into |
 |---|---|---|
-| P1 OLED | GND VCC SCL SDA | any OLED socket: richa ESP32-C3 boards, micro:bit robot |
+| P1 OLED | GND VCC SCL SDA | any straight OLED socket: richa ESP32-C3 boards, micro:bit robot |
 | P2 SENS | VCC GND SCL SDA | a VL53L0X / GY-521 style sensor socket |
+
+Fit one plug only, check the pin order against the host's silkscreen, and
+screw or tie tall boards to the chassis through the M3 holes.
 
 The switches use 0x70 and 0x72, never 0x71, where the micro:bit robot's own
 PCA9546A sits.
@@ -97,37 +109,20 @@ The board folders are generated from `firmware_src/` (shared library, demos,
 ESPHome configs, `launch.sh`): edit there, then run
 `python3 firmware_src/make_firmware.py`.
 
-## Plug-in versions
-
-Every board also comes as a plug-in version, in its `plug_in/` folder. It
-stands upright like the VL53L0X riser: P1 and P2 become right-angle male
-headers (C91552) on the bottom edge, pins pointing down into a straight
-4-pin socket on the host, so no wires are needed. The board is 7 mm taller.
-Fit one plug only, check the pin order against the host's silkscreen, and
-screw or tie tall boards to the chassis through the M3 corner holes.
-
-| Board | Plug-in version |
-|---|---|
-| Face 3 | [face3_eyes_nose/plug_in](face3_eyes_nose/plug_in) |
-| Face 4 | [face4_eyes_nose_mouth/plug_in](face4_eyes_nose_mouth/plug_in) |
-| Big display | [grid4_big_display/plug_in](grid4_big_display/plug_in) |
-| Banner | [banner_1x4/plug_in](banner_1x4/plug_in) |
-| Clock | [clock_4digit/plug_in](clock_4digit/plug_in) |
-| Dashboard | [dashboard_4gauge/plug_in](dashboard_4gauge/plug_in) |
-| Macro pad | [macropad_4key/plug_in](macropad_4key/plug_in) |
-| Robot head | [robot_head_8/plug_in](robot_head_8/plug_in) |
-
 ## Build
 
 ```bash
-./make_board.sh face3      # place, autoroute (Freerouting), pour GND, DRC
-./make_board.sh face3-plug # the plug-in version, into face3_eyes_nose/plug_in
+./make_board.sh face3      # place, autoroute (Freerouting), pour GND, schematic, ERC, DRC
 ./export_all.sh            # Gerbers + renders for every board
 python3 make_readme.py     # per-board READMEs
 ```
 
 `build_boards.py` holds every layout (`LAYOUTS`): add one there to make a new
 board. Routing runs on one CPU core at low priority.
+
+`make_schematic.py` writes a schematic for every board and links the PCB to it,
+with the same references and nets. The PCA9546A and PCF8574 symbols are in
+`symbols/`, the plug footprint in `footprints/`.
 
 ---
 *powered by [workshop-diy.org](https://workshop-diy.org)*
