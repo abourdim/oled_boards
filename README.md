@@ -37,8 +37,9 @@ workshop stock.
   <img src="macropad_4key/top.png" width="49%">
 </p>
 
-The boards are compact and light: 2 mm margins, 6 mm rounded corners, windows
-milled behind the screens, and the switch chip hidden under a screen. Fit the
+The boards are compact and light: 1.2 mm margins, 5 mm rounded corners, windows
+milled behind the screens, the chips hidden under a screen, and 1.2 mm thick
+(choose that when you order: Gerbers do not carry the thickness). Fit the
 screens in the female sockets (not soldered flat) and screw the board
 down before plugging them in: some M3 holes are under a screen.
 

@@ -142,6 +142,7 @@ function pick(sw: number, ch: number) {{
 
 
 for name, L in LAYOUTS.items():
+    LP = ns["layout"](name, True)         # plug-in version
     d = os.path.join(HERE, L["folder"])
     if not os.path.isdir(d):
         continue
@@ -190,9 +191,9 @@ Only one switch may be open at a time: write 0x00 to the other one.
 ''' if len(chips) > 1 else ''}
 ## Size and mounting
 
-{L['W']:g} x {L['H']:g} mm (plug-in version {L['H'] + 7:g} mm tall), 6 mm rounded corners, with
-windows milled behind the screens to save weight. The switch chip sits **under
-a screen**, so fit the screens in the female sockets from the parts
+{L['W']:g} x {L['H']:g} mm (plug-in version {LP['W']:g} x {LP['H'] + 7:g} mm), 5 mm rounded corners, with
+windows milled behind the screens to save weight. **Order it {ns['THICK']:g} mm thick**: the
+fab asks, the Gerbers do not say. The chips sit **under a screen**, so fit the screens in the female sockets from the parts
 list: do not solder them flat on the board. Some of the four M3 holes are under
 a screen too: screw the board down first, then plug the screens in.
 

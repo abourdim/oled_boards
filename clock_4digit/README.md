@@ -26,9 +26,9 @@ the switch, then draw on 0x3C as usual.
 
 ## Size and mounting
 
-122.2 x 41.6 mm (plug-in version 48.6 mm tall), 6 mm rounded corners, with
-windows milled behind the screens to save weight. The switch chip sits **under
-a screen**, so fit the screens in the female sockets from the parts
+119 x 37.8 mm (plug-in version 119 x 38.2 mm), 5 mm rounded corners, with
+windows milled behind the screens to save weight. **Order it 1.2 mm thick**: the
+fab asks, the Gerbers do not say. The chips sit **under a screen**, so fit the screens in the female sockets from the parts
 list: do not solder them flat on the board. Some of the four M3 holes are under
 a screen too: screw the board down first, then plug the screens in.
 
