@@ -27,4 +27,4 @@ for try in 1 2 3 4; do
 done
 grep -q filled_polygon $B.kicad_pcb || echo "WARNING $N: the GND zones are not filled"
 echo "DRC $N: $(grep -o 'Found [0-9]* DRC violations' $D/drc.rpt), $(grep -o 'Found [0-9]* unconnected pads' $D/drc.rpt), $(grep -o 'Found [0-9]* Footprint errors' $D/drc.rpt)$(grep -o 'ERC messages: [0-9]*' $D/erc.rpt | sed 's/^/, /')"
-rm -f $B.dsn $B.ses
+rm -f $B.dsn $B.ses $B.vias

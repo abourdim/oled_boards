@@ -26,8 +26,10 @@ the switch, then draw on 0x3C as usual.
 
 ## Size and mounting
 
-60.4 x 99.8 mm, 5 mm rounded corners, with
-windows milled behind the screens to save weight. The screens sit exactly where
+60.4 x 99.8 mm, 45 degree lines and rounded corners, with
+faceted windows milled behind the screens to save weight. For the look in the
+picture order **black solder mask, white print and gold (ENIG) finish**: every
+window has a frame of bare copper that comes out gold. The screens sit exactly where
 they were on the first boards (tag `TAG_V1`). **Order it 1.2 mm thick**: the
 fab asks, the Gerbers do not say. The chips sit **under a screen**, so fit the screens in the female sockets from the parts
 list: do not solder them flat on the board. Some of the four M3 holes are under

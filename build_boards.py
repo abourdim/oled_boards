@@ -73,23 +73,37 @@ EYE_L, EYE_R, NOSE_X = (1.2, 1.2), (31.9, 1.2), 16.55
 FL, FR = NOSE_X - MARGIN, NOSE_X + MOD_W + MARGIN       # the nose column
 
 
-def face(bottom, shoulder):
-    """T outline: two screens wide at the top, one screen wide below."""
-    return [(0, 0), (FACE_W, 0), (FACE_W, shoulder), (FR, shoulder),
-            (FR, bottom), (FL, bottom), (FL, shoulder), (0, shoulder)]
+def face(bottom):
+    """Visor: two screens wide, sweeping down at 45 degrees to the nose column."""
+    y, d = 30.2, NOSE_X - MARGIN
+    return [(0, 0), (FACE_W, 0), (FACE_W, y), (FR, y + d), (FR, bottom - 3),
+            (FR - 3, bottom), (FL + 3, bottom), (FL, bottom - 3), (FL, y + d),
+            (0, y)]
 
 
-def head(notch):
-    """Robot head: notch between the brows, chin around the mouth."""
-    return [(0, 0), (29.7, 0), (29.7, notch), (60.6, notch), (60.6, 0),
-            (90.3, 0), (90.3, 91.8), (60.0, 91.8), (60.0, 129.6),
-            (30.3, 129.6), (30.3, 91.8), (0, 91.8)]
+def tab(w, edge, bottom, x1, x2):
+    """Board that ends at edge, with a tapered tab below it for the plugs."""
+    c = (bottom - edge) / 2
+    return [(0, 0), (w, 0), (w, edge), (x2 + c, edge), (x2 - c, bottom),
+            (x1 + c, bottom), (x1 - c, edge), (0, edge)]
+
+
+def cut(w, h, c):
+    """Rectangle with its two bottom corners cut at 45 degrees."""
+    return [(0, 0), (w, 0), (w, h - c), (w - c, h), (c, h), (0, h - c)]
+
+
+HEAD = [(0, 0), (29.7, 0), (29.7, 45.0), (35.2, 50.5), (55.1, 50.5),
+        (60.6, 45.0), (60.6, 0), (90.3, 0), (90.3, 91.8), (66.0, 91.8),
+        (60.0, 97.8), (60.0, 126.6), (57.0, 129.6), (33.3, 129.6),
+        (30.3, 126.6), (30.3, 97.8), (24.3, 91.8), (0, 91.8)]
 
 
 # mods: (label, x, y, channel, flipped, chip)  flipped = header at the bottom
 # blocks: (x, y, address, with_pullups)   chip centre of each PCA9546A
 # H includes the 7 mm band at the bottom for the plugs, centred at W / 2
 # m3: mounting holes; those under a screen are reached with the screen unplugged
+# key_labels: where the key names go; words_up: "powered by" reads upwards
 # logo: (x, y, width) on the front; words: where "powered by" goes if not below
 # back: (x, first text line y, logo width) title + address table + logo
 # back_logo: (x, top y, width) when the logo is not under the table
@@ -106,7 +120,7 @@ LAYOUTS = {
         blocks=[(*under(*EYE_R), 0x70, True)],
         m3=[m3(*EYE_L), m3(*EYE_R, True),
             m3(NOSE_X, 33.0, False, True), m3(NOSE_X, 33.0, True, True)],
-        outline=face(69.0, 36.7), logo=(8.1, 32.7, 11.0), words=(52.4, 32.7),
+        outline=face(69.0), logo=(10.2, 32.0, 9.6), words=(50.6, 31.6),
         back=(EYE_R[0] + MOD_W / 2, 10.8, 13.0)),
     "face4": dict(
         folder="face4_eyes_nose_mouth", W=FACE_W, H=99.8, shift=(5.8, 2.8),
@@ -118,7 +132,7 @@ LAYOUTS = {
         blocks=[(*under(*EYE_R), 0x70, True)],
         m3=[m3(*EYE_L), m3(*EYE_R, True),
             m3(NOSE_X, 63.8, False, True), m3(NOSE_X, 63.8, True, True)],
-        outline=face(99.8, 36.7), logo=(8.1, 32.7, 11.0), words=(52.4, 32.7),
+        outline=face(99.8), logo=(10.2, 32.0, 9.6), words=(50.6, 31.6),
         back=(EYE_R[0] + MOD_W / 2, 10.8, 13.0)),
     "grid4": dict(
         folder="grid4_big_display", W=58.5, H=66.5, shift=(6.3, 2.8),
@@ -130,7 +144,8 @@ LAYOUTS = {
         blocks=[(*under(30.0, 1.2), 0x70, True)],
         m3=[m3(1.2, 1.2), m3(30.0, 1.2, True),
             m3(1.2, 30.5, False, True), m3(30.0, 30.5, True, True)],
-        logo=(9.0, 62.8, 11.4), words=(49.5, 62.8),
+        outline=cut(58.5, 66.5, 6.0),
+        logo=(11.9, 62.8, 11.0), words=(46.7, 62.4),
         back=(30.0 + MOD_W / 2, 10.8, 13.0)),
     "banner": dict(
         folder="banner_1x4", W=116.1, H=37.2, shift=(21.8, 2.8),
@@ -139,7 +154,8 @@ LAYOUTS = {
         blocks=[(*under(58.8, 1.2), 0x70, True)],
         m3=[m3(1.2, 1.2), m3(87.6, 1.2, True),
             m3(1.2, 1.2, False, True), m3(87.6, 1.2, True, True)],
-        logo=(12.0, 33.4, 11.4), words=(103.5, 33.4),
+        outline=tab(116.1, 30.2, 37.2, 34.0, 82.1),
+        logo=(41.4, 32.6, 9.4), words=(75.1, 33.0),
         back=(58.8 + MOD_W / 2, 7.2, 16.0)),
     "clock": dict(
         folder="clock_4digit", W=123.1, H=38.2, shift=(21.8, 2.8),
@@ -148,14 +164,15 @@ LAYOUTS = {
         [("MINUTES 1", 65.8, 1.2, 2, False, 0),
          ("MINUTES 2", 94.6, 1.2, 3, False, 0)],
         colon=(61.55, 10.2, 19.2),
-        keys=[("SET", 84.0, 33.5, 6), ("+", 96.0, 33.5, 6),
-              ("-", 108.0, 33.5, 6)],
+        keys=[("SET", 78.4, 33.6, 6), ("+", 90.0, 33.6, 6),
+              ("-", 100.8, 33.6, 6)],
         expander=(30.0 + 22.05, 16.1, 0), c5=(30.0 + 20.0, 24.3),
         blocks=[(30.0 + 8.45, 19.4, 0x70, True)],
         m3=[m3(1.2, 1.2), m3(94.6, 1.2, True),
-            (4.2, 33.5), (118.9, 33.5)],
-        logo=(14.2, 32.9, 10.4), words=(26.6, 32.9), keys_note=(23.5, 36.6),
-        back=(30.0 + MOD_W / 2, 7.2, 16.0)),
+            m3(1.2, 1.2, False, True), m3(94.6, 1.2, True, True)],
+        outline=tab(123.1, 30.2, 38.2, 35.7, 108.9),
+        logo=(44.1, 32.2, 10.0), words=(44.4, 36.4),
+        back=(30.0 + MOD_W / 2, 7.2, 14.0)),
     "dash": dict(
         folder="dashboard_4gauge", W=60.5, H=78.4, shift=(6.3, 2.8),
         title="OLED DASHBOARD  4 gauges",
@@ -168,20 +185,21 @@ LAYOUTS = {
         m3=[m3(1.2, 1.2), m3(32.0, 1.2, True),
             m3(1.2, 37.7, False, True), m3(32.0, 37.7, True, True)],
         cuts=[(4.0, 34.7, 25.0, 37.0), (36.0, 34.7, 56.5, 37.0)],
-        logo=(9.0, 74.5, 11.4), words=(51.0, 74.5),
+        outline=cut(60.5, 78.4, 6.0),
+        logo=(12.6, 74.6, 11.0), words=(48.0, 74.2),
         back=(32.0 + MOD_W / 2, 10.8, 13.0)),
     "macro": dict(
-        folder="macropad_4key", W=120.6, H=49.2, shift=(6.3, 2.8),
+        folder="macropad_4key", W=120.6, H=43.7, shift=(6.3, 2.8),
         title="OLED MACRO PAD  4 keys",
         mods=row(1.2, 1.2, ["KEY 1", "KEY 2", "KEY 3", "KEY 4"], gap=3.0),
-        keys=[(f"K{i + 1}", round(14.85 + i * 30.3, 3), 35.6, 12)
-              for i in range(4)],
+        keys=[("K1", 14.85, 36.95, 12), ("K2", 39.8, 36.95, 12),
+              ("K3", 80.8, 36.95, 12), ("K4", 105.75, 36.95, 12)],
+        key_labels=[(24.5, 31.2), (30.2, 31.2), (90.4, 31.2), (96.1, 31.2)],
         expander=(61.8 + 22.05, 16.1, 0), c5=(61.8 + 20.0, 24.3),
         blocks=[(61.8 + 8.45, 19.4, 0x70, True)],
-        m3=[m3(1.2, 1.2), m3(92.1, 1.2, True), (30.0, 37.6), (90.6, 37.6)],
-        cuts=[(55.2, 33.2, 65.4, 39.4)],
-        logo=(12.0, 45.6, 11.4), words=(108.0, 45.6), keys_note=(60.3, 40.9),
-        back=(61.8 + MOD_W / 2, 7.2, 16.0)),
+        m3=[m3(1.2, 1.2), m3(92.1, 1.2, True), (27.33, 37.9), (93.27, 37.9)],
+        logo=(60.3, 32.1, 10.0), words=(3.6, 35.8), words_up=True,
+        back=(61.8 + MOD_W / 2, 7.2, 14.0)),
     "robot8": dict(
         folder="robot_head_8", W=90.3, H=129.6, shift=(6.3, 2.8),
         title="OLED ROBOT HEAD  8 screens",
@@ -197,8 +215,8 @@ LAYOUTS = {
                 (*under(31.5, 62.8), 0x72, False)],
         m3=[m3(1.2, 1.2), m3(61.8, 1.2, True),
             m3(1.2, 62.8, False, True), m3(61.8, 62.8, True, True)],
-        outline=head(45.5), logo=(45.15, 51.7, 19.0),
-        back=(45.15, 68.8, 0), back_logo=(45.15, 46.7, 18.0)),
+        outline=HEAD, logo=(45.15, 55.0, 14.0),
+        back=(45.15, 68.8, 0), back_logo=(45.15, 51.4, 13.0)),
 }
 
 
@@ -242,6 +260,14 @@ if mode == "finish":
                      (0.3, H - 0.3)]:
             ol.Append(mm(OX + x), mm(OY + y))
         board.Add(z)
+    with open(BASE + ".vias") as f:         # tie the gold frames to GND
+        for xy in f:
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(*[mm(float(q)) for q in xy.split()]))
+            v.SetWidth(mm(0.5))
+            v.SetDrill(mm(0.3))
+            v.SetNet(gnd)
+            board.Add(v)
     # router keep-outs: job done. Last, as Remove() upsets later SWIG calls.
     for old in [z for z in board.Zones() if z.GetIsRuleArea()]:
         board.Remove(old)
@@ -374,26 +400,51 @@ def arc(s, m, e, layer=pcbnew.Edge_Cuts, width=0.1):
     board.Add(a)
 
 
-def rounded(poly, r_convex, r_concave):
-    """Clockwise right-angled polygon -> Edge.Cuts lines and corner arcs."""
-    n, corners = len(poly), []
+def corners(poly, r_convex, r_concave):
+    """Fillet of every corner of a clockwise polygon, any angle:
+    (start, middle, end, centre, radius, is_convex)."""
+    n, out = len(poly), []
     for i, (x, y) in enumerate(poly):
         ax, ay = poly[i - 1]
         bx, by = poly[(i + 1) % n]
-        la, lb = abs(x - ax) + abs(y - ay), abs(bx - x) + abs(by - y)
-        ux_, uy_ = (x - ax) / la, (y - ay) / la
-        vx_, vy_ = (bx - x) / lb, (by - y) / lb
-        r = r_convex if ux_ * vy_ - uy_ * vx_ > 0 else r_concave
-        r = min(r, la / 2, lb / 2)
-        k = r * (1 - 0.70710678)
-        corners.append(((x - ux_ * r, y - uy_ * r),
-                        (x - ux_ * k + vx_ * k, y - uy_ * k + vy_ * k),
-                        (x + vx_ * r, y + vy_ * r)))
-    for i, (s, m, e) in enumerate(corners):
+        la, lb = math.hypot(x - ax, y - ay), math.hypot(bx - x, by - y)
+        ux, uy = (x - ax) / la, (y - ay) / la
+        vx, vy = (bx - x) / lb, (by - y) / lb
+        convex = ux * vy - uy * vx > 0
+        half = math.acos(max(-1, min(1, ux * vx + uy * vy))) / 2
+        t = min((r_convex if convex else r_concave) * math.tan(half),
+                la / 2, lb / 2)
+        r = t / math.tan(half)
+        k = math.hypot(vx - ux, vy - uy)
+        nx, ny = (vx - ux) / k, (vy - uy) / k       # towards the centre
+        cx, cy = x + nx * r / math.cos(half), y + ny * r / math.cos(half)
+        out.append(((x - ux * t, y - uy * t), (cx - nx * r, cy - ny * r),
+                    (x + vx * t, y + vy * t), (cx, cy), r, convex))
+    return out
+
+
+def rounded(poly, r_convex, r_concave):
+    """Clockwise polygon -> Edge.Cuts lines and corner arcs."""
+    cs = corners(poly, r_convex, r_concave)
+    for i, (s, m, e, *_) in enumerate(cs):
         arc(s, m, e)
-        nxt = corners[(i + 1) % n][0]
-        if abs(nxt[0] - e[0]) + abs(nxt[1] - e[1]) > 0.001:
+        nxt = cs[(i + 1) % len(cs)][0]
+        if math.hypot(nxt[0] - e[0], nxt[1] - e[1]) > 0.001:
             line(*e, *nxt, pcbnew.Edge_Cuts, 0.1)
+
+
+def offset(poly, d):
+    """Clockwise polygon moved d mm outwards, corners kept sharp."""
+    out = []
+    for i, (x, y) in enumerate(poly):
+        ax, ay = poly[i - 1]
+        bx, by = poly[(i + 1) % len(poly)]
+        la, lb = math.hypot(x - ax, y - ay), math.hypot(bx - x, by - y)
+        n1 = ((y - ay) / la, -(x - ax) / la)
+        n2 = ((by - y) / lb, -(bx - x) / lb)
+        k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1])
+        out.append((x + (n1[0] + n2[0]) * k, y + (n1[1] + n2[1]) * k))
+    return out
 
 
 def keepout(pts):
@@ -418,51 +469,44 @@ def keepout(pts):
 
 def edge_keepouts(poly, d=0.55):
     """Keep the router d mm inside the board edge, rounded corners included."""
-    n = len(poly)
     for i, (x, y) in enumerate(poly):
-        bx, by = poly[(i + 1) % n]
-        ax, ay = poly[i - 1]
-        lb, la = abs(bx - x) + abs(by - y), abs(x - ax) + abs(y - ay)
-        vx, vy = (bx - x) / lb, (by - y) / lb
-        ux, uy = (x - ax) / la, (y - ay) / la
+        bx, by = poly[(i + 1) % len(poly)]
+        k = math.hypot(bx - x, by - y)
+        vx, vy = (bx - x) / k, (by - y) / k
         keepout([(x, y), (bx, by), (bx - vy * d, by + vx * d),
                  (x - vy * d, y + vx * d)])
-        if ux * vy - uy * vx > 0:               # outer corner: follow the arc
-            r = min(R_OUT, la / 2, lb / 2)
-            cx, cy = x - ux * r + vx * r, y - uy * r + vy * r
-            keepout([(x, y)] + [
-                (cx + (r - d) * (-vx * math.cos(t) + ux * math.sin(t)),
-                 cy + (r - d) * (-vy * math.cos(t) + uy * math.sin(t)))
-                for t in [math.pi / 2 * q / 8 for q in range(9)]])
-        else:                                   # inside corner
-            r = min(R_IN, la / 2, lb / 2)
-            keepout([(x - ux * r, y - uy * r), (x + vx * r, y + vy * r),
-                     (x + vx * r - vy * d, y + vy * r + vx * d),
-                     (x - ux * r - uy * d, y - uy * r + ux * d)])
+    for (x, y), (s, m, e, (cx, cy), r, convex) in zip(
+            poly, corners(poly, R_OUT, R_IN)):
+        a0 = math.atan2(s[1] - cy, s[0] - cx)
+        da = math.atan2(e[1] - cy, e[0] - cx) - a0
+        da = (da + math.pi) % (2 * math.pi) - math.pi
+        q = r - d if convex else r + d
+        pts = [(cx + q * math.cos(a0 + da * t / 8),
+                cy + q * math.sin(a0 + da * t / 8)) for t in range(9)]
+        keepout([(x, y)] + pts if convex else [s] + pts + [e])
 
 
-def window(x1, y1, x2, y2, notch=None):
-    """Milled window + a temporary keep-out so the router stays clear of it.
-    notch: corner ("TL" "TR" "BR" "BL") -> (w, h) left standing, for a screw."""
-    n = notch or {}
-    w = []
-    a, b = n.get("TL", (0, 0))
-    w += [(x1, y1 + b), (x1 + a, y1 + b), (x1 + a, y1)] if a else [(x1, y1)]
-    a, b = n.get("TR", (0, 0))
-    w += [(x2 - a, y1), (x2 - a, y1 + b), (x2, y1 + b)] if a else [(x2, y1)]
-    a, b = n.get("BR", (0, 0))
-    w += [(x2, y2 - b), (x2 - a, y2 - b), (x2 - a, y2)] if a else [(x2, y2)]
-    a, b = n.get("BL", (0, 0))
-    w += [(x1 + a, y2), (x1 + a, y2 - b), (x1, y2 - b)] if a else [(x1, y2)]
-    rounded(w, R_WIN, 2.0)
-    pts = []
-    for i, (x, y) in enumerate(w):      # 0.5 mm outwards on both edges
-        (ax, ay), (bx, by) = w[i - 1], w[(i + 1) % len(w)]
-        for dx, dy in ((x - ax, y - ay), (bx - x, by - y)):
-            d = abs(dx) + abs(dy)
-            x, y = x + 0.5 * dy / d, y - 0.5 * dx / d
-        pts.append((x, y))
-    keepout(pts)
+VIAS = []           # GND stitching vias, added after routing (see finish)
+
+
+def window(x1, y1, x2, y2, c=None, frame=True):
+    """Milled window with 45 degree corners, framed in bare gold.
+    c: cut of the corners TL, TR, BR, BL."""
+    a, b, e, g = c or (3.0, 3.0, 3.0, 3.0)
+    w = [(x1, y1 + a), (x1 + a, y1), (x2 - b, y1), (x2, y1 + b),
+         (x2, y2 - e), (x2 - e, y2), (x1 + g, y2), (x1, y2 - g)]
+    rounded(w, 0.8, 0.8)
+    keepout(offset(w, 1.3 if frame else 0.5))
+    if not frame:
+        return
+    o = offset(w, 0.8)          # 0.4 mm line of bare GND copper, 0.6 mm away
+    for i, p in enumerate(o):
+        q = o[(i + 1) % len(o)]
+        for layer in (pcbnew.F_Mask, pcbnew.B_Mask):
+            line(*p, *q, layer, 0.4)
+        if (abs(p[0] - q[0]) < 0.01 or abs(p[1] - q[1]) < 0.01) and \
+                math.hypot(q[0] - p[0], q[1] - p[1]) > 2.5:
+            VIAS.append(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2))
 
 
 poly = list(L.get("outline") or [(0, 0), (W, 0), (W, H), (0, H)])
@@ -474,7 +518,7 @@ for i, (x, y) in enumerate(L["m3"], 1):
     place("MountingHole", "MountingHole_3.2mm_M3", f"H{i}", "M3", x, y,
           hide_ref=True)
 for c in L.get("cuts", []):
-    window(*c)
+    window(*c, c=(0.9,) * 4, frame=False)
 
 
 def hosts(mx, my):
@@ -516,11 +560,14 @@ for idx, (label, mx, my, ch, flipped, chip) in enumerate(L["mods"], 1):
             place("MountingHole", "MountingHole_2.2mm_M2", f"H{idx}{k}",
                   "M2", x, y, hide_ref=True)
             k += 1
-    c, x2, y2 = 1.4, mx + MOD_W, my + MOD_H     # corners cut: board is rounded
-    o = [(mx + c, my), (x2 - c, my), (x2, my + c), (x2, y2 - c),
-         (x2 - c, y2), (mx + c, y2), (mx, y2 - c), (mx, my + c)]
-    for k in range(8):
-        line(*o[k], *o[(k + 1) % 8], pcbnew.F_SilkS, 0.12)
+    for hx, dx_ in ((mx, 1), (mx + MOD_W, -1)):      # head-up display brackets
+        for hy, dy_ in ((my, 1), (my + MOD_H, -1)):
+            p = [(hx + dx_ * 6, hy), (hx + dx_ * 1.4, hy), (hx, hy + dy_ * 1.4),
+                 (hx, hy + dy_ * 6)]
+            for k in range(3):
+                line(*p[k], *p[k + 1], pcbnew.F_SilkS, 0.15)
+        line(hx, my + MOD_H / 2 - 1, hx, my + MOD_H / 2 + 1, pcbnew.F_SilkS,
+             0.15)
 
     def fy(d):              # d mm from the header edge of the module
         return my + (MOD_H - d if flipped else d)
@@ -532,21 +579,21 @@ for idx, (label, mx, my, ch, flipped, chip) in enumerate(L["mods"], 1):
     text(label, cx, fy(rows_[0]), size, bold=True)
     text(f"{addr_txt(chip)} <- 0x{1 << ch:02X}", cx, fy(rows_[1]), 0.9,
          bold=True)
-    text("0.96in @0x3C  UPSIDE DOWN" if flipped else "128x64 0.96in @0x3C",
-         cx, fy(MOD_H - 1.4), 0.8)
+    if flipped:
+        text("UPSIDE DOWN", cx, fy(MOD_H - 1.4), 0.8)
     if not chip_here:       # window behind the screen, clear of the M3 holes
         x1, x2 = mx + 3.6, mx + MOD_W - 3.6
-        y1, y2 = sorted((fy(8.1), fy(25.2)))
-        keep = {}
+        y1, y2 = sorted((fy(8.9), fy(24.6 if flipped else 25.2)))
+        c = {"TL": 3.0, "TR": 3.0, "BR": 3.0, "BL": 3.0}
         for hx, hy in L["m3"]:
             if mx < hx < mx + MOD_W and my < hy < my + MOD_H:
                 top, lft = hy < (y1 + y2) / 2, hx < cx
-                w_ = hx + 3.3 - x1 if lft else x2 - hx + 3.3
-                h_ = hy + 3.3 - y1 if top else y2 - hy + 3.3
-                if h_ > 0.5:
-                    keep[("T" if top else "B") + ("L" if lft else "R")] = \
-                        (w_, max(h_, 2.0))
-        window(x1, y1, x2, y2, keep)
+                # 45 degree cut, 3.3 mm from the centre of the hole
+                u = (hx - x1 if lft else x2 - hx) + \
+                    (hy - y1 if top else y2 - hy) + 4.67
+                c[("T" if top else "B") + ("L" if lft else "R")] = \
+                    max(3.0, min(u, (x2 - x1) / 2 - 0.4))
+        window(x1, y1, x2, y2, [c[k] for k in ("TL", "TR", "BR", "BL")])
     text("SDA SCL VCC GND" if flipped else "GND VCC SCL SDA",
          cx, sy + (-2.6 if flipped else 2.6), 0.8)
     if L.get("boxes"):                  # write-on label box under the screen
@@ -621,7 +668,7 @@ for ref, xc, order, tag in [
         text(s_, xc + (i - 1.5) * 2.54, py - 2.3, 0.8)
     text(tag, xc, py - 3.6, 0.8, bold=True)
 text("plug ONE into a 4-pin socket, screens out"
-     if BOTTOM_W > 50 else "plug ONE in, screens out",
+     if BOTTOM_W > 45 and not L.get("keys") else "plug ONE in, screens out",
      W / 2, H - 1.5, 0.8, layer=pcbnew.B_SilkS)
 
 # ---- Keys on a PCF8574 (0x20) ------------------------------------------------
@@ -641,9 +688,8 @@ if L.get("keys"):
                   kx, ky, pad_nets={"1": f"KEY{i + 1}", "2": "GND"},
                   hide_ref=True, lcsc="C141873", centre=True,
                   note="tactile switch 6.2x6.2 THT")
-        text(lab, kx + (9.6 if size == 12 else 5.7),
-             ky - (4.3 if size == 12 else 0), 1.2 if size == 12 else 1.0,
-             bold=True)
+        lx_, ly_ = L["key_labels"][i] if "key_labels" in L else (kx + 5.7, ky)
+        text(lab, lx_, ly_, 1.2 if size == 12 else 1.0, bold=True)
     place("Package_SO", "SOIC-16_3.9x9.9mm_P1.27mm", "U5", "PCF8574M",
           ex, ey, rot=erot, pad_nets=e_nets, lcsc="C5310792",
           note="8-bit I2C I/O expander @0x20 (keys P0..P3 to GND)")
@@ -726,13 +772,23 @@ LOGO = os.path.join(HERE, "assets", "logo_wdiy.svg")
 lx, ly, lw = L["logo"]
 lh = svg_logo(LOGO, lx, ly, lw)
 wx, wy = L.get("words", (lx, ly + lh / 2 + 1.7))
-text("powered by", wx, wy - 0.7, 0.8, bold=True)
-text("workshop-diy.org", wx, wy + 0.7, 0.8, bold=True)
+if L.get("words_up"):
+    text("powered by", wx - 0.7, wy, 0.8, bold=True, angle=90)
+    text("workshop-diy.org", wx + 0.7, wy, 0.8, bold=True, angle=90)
+else:
+    text("powered by", wx, wy - 0.7, 0.8, bold=True)
+    text("workshop-diy.org", wx, wy + 0.7, 0.8, bold=True)
 
 # ---- Back: title, address table, big logo --------------------------------------
 B = pcbnew.B_SilkS
 bx, by, bw = L["back"]
 text(L["title"], bx, by, 0.8, layer=B, bold=True)
+by += 0.9
+hw = len(L["title"]) * 0.35 + 0.9                # circuit style underline
+line(bx - hw, by, bx + hw, by, B, 0.15)
+for side_ in (-1, 1):
+    line(bx + side_ * hw, by, bx + side_ * (hw + 1), by - 1, B, 0.15)
+by -= 0.5
 for i, b in enumerate(L["blocks"]):
     by += 1.5
     text(f"write 1 byte to 0x{b[2]:02X}:", bx, by, 0.8, layer=B)
@@ -744,6 +800,9 @@ for i, b in enumerate(L["blocks"]):
 if len(L["blocks"]) > 1:
     by += 1.5
     text("write 0x00 to the other one", bx, by, 0.8, layer=B)
+if L.get("keys"):
+    by += 1.5
+    text("keys: PCF8574 @0x20, 0 = pressed", bx, by, 0.8, layer=B)
 if L.get("back_logo"):
     bx, by, bw = L["back_logo"]
     by -= 1.2
@@ -751,11 +810,29 @@ bh = svg_logo(LOGO, bx, by + 1.2 + bw * 0.5365 / 2, bw, layer=B, mirror=True)
 by += 1.2 + bh
 text("powered by", bx, by + 1.3, 0.9, layer=B, bold=True)
 text("workshop-diy.org", bx, by + 2.7, 0.9, layer=B, bold=True)
-if L.get("keys"):
-    text("keys: PCF8574 @0x20, read P0..P3, 0 = pressed",
-         *L["keys_note"], 0.8, layer=B)
-
+with open(BASE + ".vias", "w") as f:
+    for x, y in VIAS:
+        f.write(f"{OX + x} {OY + y}\n")
 board.Save(OUT)
+# black solder mask, white print, gold finish (python has no call for it)
+MASK = '(layer "{0}.Mask" (type "{1} Solder Mask") (color "Black") ' \
+       '(thickness 0.01))'
+with open(OUT, encoding="utf-8") as f:
+    t = f.read()
+t = t.replace("(setup\n", "(setup\n\t\t(stackup " + " ".join([
+    '(layer "F.SilkS" (type "Top Silk Screen") (color "White"))',
+    '(layer "F.Paste" (type "Top Solder Paste"))', MASK.format("F", "Top"),
+    '(layer "F.Cu" (type "copper") (thickness 0.035))',
+    '(layer "dielectric 1" (type "core") (color "FR4 natural") '
+    f'(thickness {THICK - 0.09:.2f}) (material "FR4") (epsilon_r 4.5) '
+    '(loss_tangent 0.02))',
+    '(layer "B.Cu" (type "copper") (thickness 0.035))',
+    MASK.format("B", "Bottom"),
+    '(layer "B.Paste" (type "Bottom Solder Paste"))',
+    '(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))',
+    '(copper_finish "ENIG") (dielectric_constraints no))']) + "\n", 1)
+with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    f.write(t)
 board = pcbnew.LoadBoard(OUT)
 print("dsn", pcbnew.ExportSpecctraDSN(board, BASE + ".dsn"))
 with open(os.path.join(DIR, "bom.csv"), "w", newline="") as f:
