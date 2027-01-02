@@ -9,7 +9,7 @@ Q() { python3 build_boards.py "$@" 2>&1 | grep -v -E "Debug|leak|destructor"; }
 Q $N build
 read D B < <(python3 build_boards.py $N paths 2>/dev/null | tail -1)
 D=${D#$PWD/}; B=${B#$PWD/}
-nice -n 19 taskset -c $CORE java -Xmx1g -jar $FR -de $B.dsn -do $B.ses -mp 20 --gui.enabled=false > $D/fr.log 2>&1
+nice -n 19 taskset -c $CORE java -Xmx1g -jar $FR -de $B.dsn -do $B.ses -mp ${PASSES:-60} --gui.enabled=false > $D/fr.log 2>&1
 grep -o "incomplete connections: [0-9]*, clearance violations: [0-9]*" $D/fr.log | tail -1
 Q $N finish
 Q $N solid

@@ -133,21 +133,21 @@ const FACE_EXPR = ["Neutral", "Happy", "Sad", "Angry", "Surprised", "Sleepy", "L
 
 // mods: [label, x, y, flipped, switch, channel, part, side]
 const BOARDS = {   // geometry in mm, from LAYOUTS in build_boards.py
-  "face-3": { name: "Face 3", W: 60.4, H: 69, scene: "face", block: [42.8, 19.4], logo: [10.2, 32, 9.6], plugs: [[23.85, 65.46], [36.55, 65.46]],
-    m3: [[5.9, 8.4], [54.5, 8.4], [21.25, 53.6], [39.15, 53.6]], words: [50.6, 31.6], outline: [[0, 0], [60.4, 0], [60.4, 30.2], [45.05, 45.55], [45.05, 66], [42.05, 69], [18.35, 69], [15.35, 66], [15.35, 45.55], [0, 30.2]],
+  "face-3": { name: "Face 3", W: 60.4, H: 67.4, scene: "face", block: [42.75, 11.3], logo: [10.5, 31.9, 9.2], plugs: [[23.85, 63.36], [36.55, 63.36]],
+    m3: [[5.9, 8.4], [54.5, 8.4]], words: [50.6, 31.6], outline: [[0.5, 0.5], [59.9, 0.5], [59.9, 29.99], [44.55, 45.34], [44.55, 64.19], [41.84, 66.9], [18.56, 66.9], [15.85, 64.19], [15.85, 45.34], [0.5, 29.99]],
     about: "Two eyes and a nose on 3 screens.",
     mods: [["Left eye", 1.2, 1.2, 0, 0x70, 1, "eye", "L"],
       ["Right eye", 31.9, 1.2, 0, 0x70, 0, "eye", "R"],
       ["Nose", 16.55, 33, 0, 0x70, 2, "nose", "C"]] },
-  "face-4": { name: "Face 4", W: 60.4, H: 99.8, scene: "face", block: [42.8, 19.4], logo: [10.2, 32, 9.6], plugs: [[23.85, 96.26], [36.55, 96.26]],
-    m3: [[5.9, 8.4], [54.5, 8.4], [21.25, 84.4], [39.15, 84.4]], words: [50.6, 31.6], outline: [[0, 0], [60.4, 0], [60.4, 30.2], [45.05, 45.55], [45.05, 96.8], [42.05, 99.8], [18.35, 99.8], [15.35, 96.8], [15.35, 45.55], [0, 30.2]],
+  "face-4": { name: "Face 4", W: 60.4, H: 98.2, scene: "face", block: [42.75, 11.3], logo: [10.5, 31.9, 9.2], plugs: [[23.85, 94.16], [36.55, 94.16]],
+    m3: [[5.9, 8.4], [54.5, 8.4]], words: [50.6, 31.6], outline: [[0.5, 0.5], [59.9, 0.5], [59.9, 29.99], [44.55, 45.34], [44.55, 94.99], [41.84, 97.7], [18.56, 97.7], [15.85, 94.99], [15.85, 45.34], [0.5, 29.99]],
     about: "Two eyes, a nose and a mouth on 4 screens.",
     mods: [["Left eye", 1.2, 1.2, 0, 0x70, 1, "eye", "L"],
       ["Right eye", 31.9, 1.2, 0, 0x70, 0, "eye", "R"],
       ["Nose", 16.55, 33, 0, 0x70, 2, "nose", "C"],
       ["Mouth", 16.55, 63.8, 0, 0x70, 3, "mouth", "C"]] },
-  "robot-head": { name: "Robot head", W: 90.3, H: 129.6, scene: "face", block: [12.1, 50.2], block2: [42.4, 81], logo: [45.15, 55, 14], plugs: [[38.8, 126.06], [51.5, 126.06]],
-    m3: [[5.9, 8.4], [84.4, 8.4], [5.9, 83.4], [84.4, 83.4]], outline: [[0, 0], [29.7, 0], [29.7, 45], [35.2, 50.5], [55.1, 50.5], [60.6, 45], [60.6, 0], [90.3, 0], [90.3, 91.8], [66, 91.8], [60, 97.8], [60, 126.6], [57, 129.6], [33.3, 129.6], [30.3, 126.6], [30.3, 97.8], [24.3, 91.8], [0, 91.8]],
+  "robot-head": { name: "Robot head", W: 90.3, H: 128, scene: "face", block: [12.05, 42.1], block2: [42.35, 72.9], logo: [45.15, 55, 14], plugs: [[38.8, 123.96], [51.5, 123.96]],
+    m3: [[5.9, 8.4], [84.4, 8.4]], outline: [[0.5, 0.5], [29.2, 0.5], [29.2, 45.21], [34.99, 51], [55.31, 51], [61.1, 45.21], [61.1, 0.5], [89.8, 0.5], [89.8, 91.3], [65.79, 91.3], [59.5, 97.59], [59.5, 124.79], [56.79, 127.5], [33.51, 127.5], [30.8, 124.79], [30.8, 97.59], [24.51, 91.3], [0.5, 91.3]],
     about: "Brows, eyes, cheeks, nose and mouth on 8 screens, through two switches at 0x70 and 0x72.",
     mods: [["Left brow", 1.2, 1.2, 0, 0x70, 0, "brow", "L"],
       ["Right brow", 61.8, 1.2, 0, 0x70, 1, "brow", "R"],
@@ -157,40 +157,40 @@ const BOARDS = {   // geometry in mm, from LAYOUTS in build_boards.py
       ["Nose", 31.5, 62.8, 0, 0x72, 1, "nose", "C"],
       ["Right cheek", 61.8, 62.8, 0, 0x72, 2, "cheek", "R"],
       ["Mouth", 31.5, 93.6, 0, 0x72, 3, "mouth", "C"]] },
-  "big-display": { name: "2x2 display", W: 58.5, H: 66.5, scene: "grid", block: [40.9, 19.4], logo: [11.9, 62.8, 11], plugs: [[22.9, 62.96], [35.6, 62.96]],
-    m3: [[5.9, 8.4], [52.6, 8.4], [5.9, 51.1], [52.6, 51.1]], words: [46.7, 62.4], outline: [[0, 0], [58.5, 0], [58.5, 60.5], [52.5, 66.5], [6, 66.5], [0, 60.5]],
+  "big-display": { name: "2x2 display", W: 58.5, H: 65, scene: "grid", block: [40.85, 11.3], logo: [10.9, 61.3, 9], plugs: [[22.9, 60.96], [35.6, 60.96]],
+    m3: [[5.9, 8.4], [52.6, 8.4]], words: [47.6, 61.3], outline: [[0.5, 0.5], [58, 0.5], [58, 59.79], [53.29, 64.5], [5.21, 64.5], [0.5, 59.79]],
     about: "Four screens as one 256x128 display. The bottom row is mounted upside down so the glass meets in the middle; software turns it the right way up.",
     mods: [["Top left", 1.2, 1.2, 0, 0x70, 0],
       ["Top right", 30, 1.2, 0, 0x70, 1],
       ["Bottom left", 1.2, 30.5, 1, 0x70, 2],
       ["Bottom right", 30, 30.5, 1, 0x70, 3]] },
-  "banner": { name: "Banner", W: 116.1, H: 37.2, scene: "banner", block: [69.7, 19.4], logo: [41.4, 32.6, 9.4], plugs: [[51.7, 33.66], [64.4, 33.66]],
-    m3: [[5.9, 8.4], [110.2, 8.4], [5.9, 21.8], [110.2, 21.8]], words: [75.1, 33], outline: [[0, 0], [116.1, 0], [116.1, 30.2], [85.6, 30.2], [78.6, 37.2], [37.5, 37.2], [30.5, 30.2], [0, 30.2]],
+  "banner": { name: "Banner", W: 116.1, H: 35.6, scene: "banner", block: [69.65, 11.3], logo: [40.6, 31.9, 9], plugs: [[51.7, 31.56], [64.4, 31.56]],
+    m3: [[5.9, 8.4], [110.2, 8.4]], words: [76.4, 31.6], outline: [[0.5, 0.5], [115.6, 0.5], [115.6, 29.7], [85.59, 29.7], [80.19, 35.1], [35.91, 35.1], [30.51, 29.7], [0.5, 29.7]],
     about: "Four screens in a row: one 512x64 strip.",
     mods: [["Part 1", 1.2, 1.2, 0, 0x70, 0],
       ["Part 2", 30, 1.2, 0, 0x70, 1],
       ["Part 3", 58.8, 1.2, 0, 0x70, 2],
       ["Part 4", 87.6, 1.2, 0, 0x70, 3]] },
-  "clock": { name: "Clock", W: 123.1, H: 38.2, scene: "clock", block: [38.45, 19.4], logo: [44.1, 32.2, 10], plugs: [[55.2, 34.66], [67.9, 34.66]],
-    m3: [[5.9, 8.4], [117.2, 8.4], [5.9, 21.8], [117.2, 21.8]], words: [44.4, 36.4], outline: [[0, 0], [123.1, 0], [123.1, 30.2], [112.9, 30.2], [104.9, 38.2], [39.7, 38.2], [31.7, 30.2], [0, 30.2]],
+  "clock": { name: "Clock", W: 123.1, H: 38.2, scene: "clock", block: [40.85, 11.3], logo: [44.1, 31.9, 9.6], plugs: [[55.2, 34.16], [67.9, 34.16]],
+    m3: [[5.9, 8.4], [117.2, 8.4]], words: [44.4, 36.1], outline: [[0.5, 0.5], [122.6, 0.5], [122.6, 29.7], [112.69, 29.7], [104.69, 37.7], [38.81, 37.7], [30.81, 29.7], [0.5, 29.7]],
     about: "One big digit per screen. Click SET, + and - on the board: SET changes mode, + and - start, stop or set.",
     colon: [61.55, 10.2, 19.2],
-    keys: [["SET", 78.4, 33.6, 6], ["+", 90, 33.6, 6], ["-", 100.8, 33.6, 6]], expander: [52.05, 16.1, 0],
+    keys: [["SET", 78.4, 33.6, 6], ["+", 90, 33.6, 6], ["-", 100.8, 33.6, 6]], expander: [52.5, 12.9, 0],
     mods: [["Hours 1", 1.2, 1.2, 0, 0x70, 0],
       ["Hours 2", 30, 1.2, 0, 0x70, 1],
       ["Minutes 1", 65.8, 1.2, 0, 0x70, 2],
       ["Minutes 2", 94.6, 1.2, 0, 0x70, 3]] },
-  "dashboard": { name: "Dashboard", W: 60.5, H: 78.4, scene: "dash", block: [42.9, 19.4], logo: [12.6, 74.6, 11], plugs: [[23.9, 74.86], [36.6, 74.86]],
-    m3: [[5.9, 8.4], [54.6, 8.4], [5.9, 58.3], [54.6, 58.3]], words: [48, 74.2], outline: [[0, 0], [60.5, 0], [60.5, 72.4], [54.5, 78.4], [6, 78.4], [0, 72.4]], cuts: [[4, 34.7, 25, 37], [36, 34.7, 56.5, 37]], boxes: ["temperature", "humidity", "speed", "battery"],
+  "dashboard": { name: "Dashboard", W: 60.5, H: 76.4, scene: "dash", block: [42.85, 11.3], logo: [11.3, 72.6, 9], plugs: [[23.9, 72.36], [36.6, 72.36]],
+    m3: [[5.9, 8.4], [54.6, 8.4]], words: [48.9, 72.6], outline: [[0.5, 0.5], [60, 0.5], [60, 71.19], [55.29, 75.9], [5.21, 75.9], [0.5, 71.19]], cuts: [[3.4, 34, 26.4, 36.7], [34.1, 34, 57.1, 36.7]], boxes: ["temperature", "humidity", "speed", "battery"],
     about: "Four gauges, each with a box printed under it to write what it shows.",
     mods: [["Gauge 1", 1.2, 1.2, 0, 0x70, 0],
       ["Gauge 2", 32, 1.2, 0, 0x70, 1],
       ["Gauge 3", 1.2, 37.7, 0, 0x70, 2],
       ["Gauge 4", 32, 37.7, 0, 0x70, 3]] },
-  "macro-pad": { name: "Macro pad", W: 120.6, H: 43.7, scene: "macro", block: [70.25, 19.4], logo: [60.3, 32.1, 10], plugs: [[53.95, 40.16], [66.65, 40.16]],
-    m3: [[5.9, 8.4], [114.7, 8.4], [27.33, 37.9], [93.27, 37.9]], words: [3.6, 35.8], wordsUp: true, keyLabels: [[24.5, 31.2], [30.2, 31.2], [90.4, 31.2], [96.1, 31.2]],
+  "macro-pad": { name: "Macro pad", W: 120.6, H: 44, scene: "macro", block: [72.65, 11.3], logo: [60.3, 32.1, 10], plugs: [[53.95, 39.96], [66.65, 39.96]],
+    m3: [[5.9, 8.4], [114.7, 8.4], [27.33, 37.9], [93.27, 37.9]], words: [3.6, 35.8], outline: [[0.5, 0.5], [120.1, 0.5], [120.1, 43.5], [0.5, 43.5]], wordsUp: true, keyLabels: [[24.5, 31.2], [30.2, 31.2], [90.4, 31.2], [96.1, 31.2]],
     about: "Four screens, each above a 12 mm key. Click a key on the board: its screen changes.",
-    keys: [["K1", 14.85, 36.95, 12], ["K2", 39.8, 36.95, 12], ["K3", 80.8, 36.95, 12], ["K4", 105.75, 36.95, 12]], expander: [83.85, 16.1, 0],
+    keys: [["K1", 14.85, 36.95, 12], ["K2", 39.8, 36.95, 12], ["K3", 80.8, 36.95, 12], ["K4", 105.75, 36.95, 12]], expander: [84.3, 12.9, 0],
     mods: [["Key 1", 1.2, 1.2, 0, 0x70, 0],
       ["Key 2", 31.5, 1.2, 0, 0x70, 1],
       ["Key 3", 61.8, 1.2, 0, 0x70, 2],
@@ -204,8 +204,8 @@ const pins = (x, y) => [0, 1, 2, 3].map(i => `<rect x="${x + (i - 1.5) * 2.54 - 
 const chip = (x, y, w, h, n, label) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx=".3" fill="#16181a"/>` +
   Array.from({ length: n }, (_, i) => { const yy = y - h / 2 + .3 + i * (h - .6) / (n - 1) - .17; return `<rect x="${x - w / 2 - 1}" y="${yy}" width="1" height=".35" fill="#cfd3d6"/><rect x="${x + w / 2}" y="${yy}" width="1" height=".35" fill="#cfd3d6"/>`; }).join("") +
   (label ? T(x, y - h / 2 - 1.3, 1.5, label) : "");
-// clockwise polygon, any angle -> path with rounded corners (5 mm out, 3 mm in)
-function outlinePath(p, rOut = 5, rIn = 3) {
+// clockwise polygon, any angle -> path with rounded corners (4 mm out, 3 mm in)
+function outlinePath(p, rOut = 4, rIn = 3) {
   return p.map(([x, y], i) => {
     const [ax, ay] = p[(i + p.length - 1) % p.length], [bx, by] = p[(i + 1) % p.length];
     const la = Math.hypot(x - ax, y - ay), lb = Math.hypot(bx - x, by - y);
@@ -226,7 +226,7 @@ function boardSVG(B) {
     if (!bl) continue;
     const [x, y] = bl;
     s += chip(x, y, 4.4, 5, 8, `PCA9546A ${i ? "0x72" : "0x70"}`);
-    if (!i) B.plugs.forEach(([px, py], k) => { s += `<rect x="${px - 5.1}" y="${B.H - 1.6}" width="10.2" height="1.6" fill="#1b1d1e"/>` + pins(px, py) + T(px, py - 2.1, 1.3, k ? "SENS" : "OLED"); });
+    if (!i) B.plugs.forEach(([px, py], k) => { s += `<rect x="${px - 5.1}" y="${B.H - 2.1}" width="10.2" height="1.6" fill="#1b1d1e"/>` + pins(px, py) + (B.keys ? T(px, py - 2.1, 1.3, k ? "SENS" : "OLED") : (x => `<g transform="rotate(-90 ${x} ${py})">` + T(x, py + .45, 1.2, k ? "SENS" : "OLED") + "</g>")(px + (k ? 5.95 : -5.95))); });
   }
   const [lx, ly, lw] = B.logo;
   s += T(lx, ly, lw * .125, "WORKSHOP DIY", 'font-weight="700" font-family="Space Grotesk,Inter,sans-serif"') + (([wx, wy]) => `<g transform="rotate(${B.wordsUp ? -90 : 0} ${wx} ${wy})">` + T(wx, wy, 1.3, "powered by") + T(wx, wy + 1.6, 1.3, "workshop-diy.org") + "</g>")(B.words || [lx, ly + lw * .2]);
@@ -252,8 +252,8 @@ function boardSVG(B) {
       pins(x + MW / 2, flip ? y + MH - 1.6 : y + 1.6) +
       `<rect x="${x + .3}" y="${gy}" width="${MW - .6}" height="19.3" rx=".5" fill="#0b0d10"/>` +
       `<text x="${x + MW / 2}" y="${flip ? gy + 2.2 : gy + 17}" font-size="1.5" fill="#8b95a3" text-anchor="middle" font-family="Inter,sans-serif">${label} · 0x${sw.toString(16)} ch${ch}${flip ? " · upside down" : ""}</text>`;
-    if (B.boxes) s += `<rect x="${x + 1}" y="${y + MH + .8}" width="${MW - 2}" height="4.5" fill="none" stroke="#f3f6f2" stroke-width=".25"/>` +
-      `<text x="${x + MW / 2}" y="${y + MH + 4.1}" font-size="2.4" fill="#f3f6f2" text-anchor="middle" font-style="italic" font-family="Inter,sans-serif">${B.boxes[i]}</text>`;
+    if (B.boxes) s += `<rect x="${x + 1}" y="${y + MH + .5}" width="${MW - 2}" height="3.8" fill="none" stroke="#f3f6f2" stroke-width=".25"/>` +
+      `<text x="${x + MW / 2}" y="${y + MH + 3.3}" font-size="2.4" fill="#f3f6f2" text-anchor="middle" font-style="italic" font-family="Inter,sans-serif">${B.boxes[i]}</text>`;
   });
   return s + "</svg>";
 }

@@ -38,13 +38,13 @@ workshop stock.
 </p>
 
 The screens sit exactly where they were on the first boards (tag `TAG_V1`);
-only the board around them is smaller and lighter: 1.2 mm margins, 45 degree
-lines with rounded corners, faceted windows milled behind the screens, the chips hidden under a screen, and 1.2 mm thick
+only the board around them is smaller and lighter: 0.7 mm margins, 45 degree
+lines with rounded corners, faceted windows milled behind the screens, the chips hidden under a screen, and 1 mm thick
 (choose that when you order: Gerbers do not carry the thickness). Order black
 solder mask, white print and gold (ENIG) finish for the gold-framed windows; any
 other colour works just as well. Fit the
 screens in the female sockets (not soldered flat) and screw the board
-down before plugging them in: some M3 holes are under a screen.
+down before plugging them in: the top M3 holes are under a screen.
 
 ## See them animated
 
