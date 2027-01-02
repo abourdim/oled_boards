@@ -7,3 +7,5 @@ fp-info-cache
 *.dsn
 *.ses
 __pycache__/
+**/production/
+fabrication-toolkit-options.json
