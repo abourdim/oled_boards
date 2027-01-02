@@ -22,7 +22,7 @@ workshop stock.
 | Macro pad | 4 screens | a 12 mm key under each (PCF8574) | [macropad_4key](macropad_4key) |
 | Robot head | brows, eyes, cheeks, nose, mouth (8) | two switches, 0x70 + 0x72 | [robot_head_8](robot_head_8) |
 | Robot with hands | eyes, mouth, two hands (5) | two switches, 0x70 + 0x72 | [robot_hands_5](robot_hands_5) |
-| Duo | 2 side by side | one plug: turns any 4-pin OLED socket into two screens | [duo_2_screens](duo_2_screens) |
+| Duo | 2 side by side | one plug: turns any 4-pin OLED socket into two screens; VL53L0X distance sensor on top | [duo_2_screens](duo_2_screens) |
 
 ![Eight boards, front and back, same scale](assets/boards.png)
 
@@ -52,7 +52,7 @@ The newest screen boards, the robot with hands and the duo:
 | Macro pad | 119.6 x 43 | 7.3 g | better 1.2 mm: you press on it |
 | Robot head | 89.3 x 127 | 9.3 g | better 1.2 mm: long arms |
 | Robot with hands | 105.8 x 65.4 | 6.6 g | better 1.2 mm: wide arms |
-| Duo | 59.4 x 49.2 | 2.8 g | **1.6 mm**: the plug is on a 20 mm tongue |
+| Duo | 59.4 x 53.8 | 3.0 g | **1.6 mm**: the plug is on a 20 mm tongue |
 
 Weights are calculated for FR4 at 1.0 mm, without parts or screens.
 
@@ -141,7 +141,7 @@ with chapters, the serial monitor, the ESPHome controls and the build size.
 | Macro pad | Whack-a-Bot: reaction game with a saved high score, reaction board | [features.html](https://abourdim.github.io/oled_boards/macropad_4key/firmware/features.html) |
 | Robot head | Drama Robot: 8 screens of emotions with subtitles | [features.html](https://abourdim.github.io/oled_boards/robot_head_8/firmware/features.html) |
 | Robot with hands | Rock Paper Robot: waves, counts on its fingers, rock-paper-scissors, high five | [features.html](https://abourdim.github.io/oled_boards/robot_hands_5/firmware/features.html) |
-| Duo | Two Eyes: ten moods, and a word per eye | [features.html](https://abourdim.github.io/oled_boards/duo_2_screens/firmware/features.html) |
+| Duo | Two Eyes: ten moods, a word per eye, and it reacts when you come close (VL53L0X) | [features.html](https://abourdim.github.io/oled_boards/duo_2_screens/firmware/features.html) |
 
 The board folders are generated from `firmware_src/` (shared library, demos,
 ESPHome configs, `launch.sh`): edit there, then run

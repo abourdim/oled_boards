@@ -225,6 +225,264 @@
   (pin bidirectional line (at 10.16 -7.62 180) (length 2.54) (name "SC3" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27)))))
   (pin bidirectional line (at 10.16 -10.16 180) (length 2.54) (name "SD3" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))))
  (embedded_fonts no))
+(symbol "Connector_Generic:Conn_01x06"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x06"
+			(at 0 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x06_1_1"
+			(rectangle
+				(start -1.27 6.35)
+				(end 1.27 -8.89)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "Device:R"
 		(pin_numbers
 			(hide yes)
@@ -882,7 +1140,23 @@
 (global_label "SC0" (shape bidirectional) (at 185.42 64.77 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "40fea21a-d0e0-5f74-a011-61cd779ee831"))
 (global_label "SD0" (shape bidirectional) (at 185.42 67.31 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "202c22e3-5161-5fa6-83cd-01389fe61df8"))
 (text "RIGHT  0x70 <- 0x01" (exclude_from_sim no) (at 172.72 55.88 0) (effects (font (size 1.3 1.3)) (justify left bottom)) (uuid "28459abf-2f76-546a-b60d-817b67719755"))
-(text "Pull-ups (R1, R2 optional) and decoupling" (exclude_from_sim no) (at 25.4 140.97 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "c179e2c2-f32b-5689-a226-22561d3c3430"))
+(text "Distance sensor, always on the bus" (exclude_from_sim no) (at 25.4 87.63 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "c179e2c2-f32b-5689-a226-22561d3c3430"))
+(text "VL53L0X module  0x29" (exclude_from_sim no) (at 30.48 95.25 0) (effects (font (size 1.3 1.3)) (justify left bottom)) (uuid "3032ed9e-b763-5eba-aca7-c4a8bc50241c"))
+(symbol (lib_id "Connector_Generic:Conn_01x06") (at 48.26 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1f377d15-c122-54a9-8cf3-5d5f61ac0ca2")
+  (property "Reference" "J3" (at 51.46 103.14 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "VL53L0X" (at 51.46 105.74 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical" (at 48.26 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 48.26 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "female header 1x6, 2.54 mm: VIN GND SCL SDA GPIO1 XSHUT" (at 48.26 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "LCSC" "C40877" (at 48.26 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "oled_duo" (path "/d107582c-f300-579c-8926-07405b788f5a" (reference "J3") (unit 1)))))
+(global_label "VCC" (shape bidirectional) (at 43.18 99.06 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "197bfca4-9964-5b6f-81ee-3c1a95c2d2a8"))
+(global_label "GND" (shape bidirectional) (at 43.18 101.6 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "48b0100c-d905-5e61-b2e8-21fdbf79ec8b"))
+(global_label "SCL" (shape bidirectional) (at 43.18 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3688723a-3555-5eab-9330-afcd2d637c80"))
+(global_label "SDA" (shape bidirectional) (at 43.18 106.68 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ccd84b46-dcb7-534d-b7f6-9c7417201ed6"))
+(no_connect (at 43.18 109.22) (uuid "767e653a-41ad-56b1-a663-c718ada81466"))
+(no_connect (at 43.18 111.76) (uuid "2e12d906-0e91-508a-a7c0-185253f5da8c"))
+(text "Pull-ups (R1, R2 optional) and decoupling" (exclude_from_sim no) (at 25.4 140.97 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "97ff1be7-1c83-51e5-9e2c-1ee791f96b29"))
 (symbol (lib_id "Device:R") (at 30.48 154.94 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ee60c93e-58d5-52ea-915d-84ebd8c14c45")
   (property "Reference" "R1" (at 32.78 153.74 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "4k7" (at 32.78 156.54 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -891,8 +1165,8 @@
   (property "Description" "optional: fit only if the host has no I2C pull-ups" (at 30.48 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "LCSC" "C17673" (at 30.48 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (instances (project "oled_duo" (path "/d107582c-f300-579c-8926-07405b788f5a" (reference "R1") (unit 1)))))
-(global_label "VCC" (shape bidirectional) (at 30.48 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f86e3ab0-3185-594e-a6e2-eefcde412e40"))
-(global_label "SCL" (shape bidirectional) (at 30.48 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "197bfca4-9964-5b6f-81ee-3c1a95c2d2a8"))
+(global_label "VCC" (shape bidirectional) (at 30.48 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b6f52eb6-7362-5416-b51c-ed08a253ead9"))
+(global_label "SCL" (shape bidirectional) (at 30.48 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2da601eb-b626-55de-af2a-2a860d217296"))
 (symbol (lib_id "Device:R") (at 46.99 154.94 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce6a77de-f304-5a65-9a4d-3534779d36f2")
   (property "Reference" "R2" (at 49.29 153.74 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "4k7" (at 49.29 156.54 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -901,8 +1175,8 @@
   (property "Description" "optional: fit only if the host has no I2C pull-ups" (at 46.99 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "LCSC" "C17673" (at 46.99 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (instances (project "oled_duo" (path "/d107582c-f300-579c-8926-07405b788f5a" (reference "R2") (unit 1)))))
-(global_label "VCC" (shape bidirectional) (at 46.99 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3688723a-3555-5eab-9330-afcd2d637c80"))
-(global_label "SDA" (shape bidirectional) (at 46.99 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ccd84b46-dcb7-534d-b7f6-9c7417201ed6"))
+(global_label "VCC" (shape bidirectional) (at 46.99 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7520a840-04a9-5d8e-823a-5264f1b2a570"))
+(global_label "SDA" (shape bidirectional) (at 46.99 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fe39e532-5364-5312-988c-6843a172359c"))
 (symbol (lib_id "Device:R") (at 63.5 154.94 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2b4d6133-c9b3-5bba-90e0-f87655a33451")
   (property "Reference" "R10" (at 65.8 153.74 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "10k" (at 65.8 156.54 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -911,8 +1185,8 @@
   (property "Description" "RESET pull-up" (at 63.5 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "LCSC" "C2930231" (at 63.5 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (instances (project "oled_duo" (path "/d107582c-f300-579c-8926-07405b788f5a" (reference "R10") (unit 1)))))
-(global_label "RST0" (shape bidirectional) (at 63.5 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "29d59294-ab52-50f5-8607-194e8a2c3e82"))
-(global_label "VCC" (shape bidirectional) (at 63.5 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1590377d-f8f9-5e71-bd61-52e51ccfa218"))
+(global_label "RST0" (shape bidirectional) (at 63.5 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b489c501-b5c0-5dee-a079-27b934b64da9"))
+(global_label "VCC" (shape bidirectional) (at 63.5 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8b6d4fad-5479-5ae4-889a-642c0c3a536f"))
 (symbol (lib_id "Device:C") (at 81.28 154.94 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce4d6a0f-4993-5902-a19b-8be79002fbd4")
   (property "Reference" "C10" (at 83.58 153.74 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "100nF" (at 83.58 156.54 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -921,8 +1195,8 @@
   (property "Description" "" (at 81.28 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "LCSC" "C314285" (at 81.28 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (instances (project "oled_duo" (path "/d107582c-f300-579c-8926-07405b788f5a" (reference "C10") (unit 1)))))
-(global_label "VCC" (shape bidirectional) (at 81.28 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b6f52eb6-7362-5416-b51c-ed08a253ead9"))
-(global_label "GND" (shape bidirectional) (at 81.28 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2da601eb-b626-55de-af2a-2a860d217296"))
+(global_label "VCC" (shape bidirectional) (at 81.28 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e1f4cdbf-4265-5415-bc8a-f607f22142d6"))
+(global_label "GND" (shape bidirectional) (at 81.28 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e14537c9-8378-5c3b-ba30-675e07f4e760"))
 (symbol (lib_id "Device:C") (at 97.79 154.94 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f7d23593-64dc-5cee-a244-66587616858c")
   (property "Reference" "C11" (at 100.09 153.74 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "10uF" (at 100.09 156.54 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -931,8 +1205,8 @@
   (property "Description" "" (at 97.79 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "LCSC" "C386085" (at 97.79 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (instances (project "oled_duo" (path "/d107582c-f300-579c-8926-07405b788f5a" (reference "C11") (unit 1)))))
-(global_label "VCC" (shape bidirectional) (at 97.79 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7520a840-04a9-5d8e-823a-5264f1b2a570"))
-(global_label "GND" (shape bidirectional) (at 97.79 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fe39e532-5364-5312-988c-6843a172359c"))
+(global_label "VCC" (shape bidirectional) (at 97.79 151.13 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2cf67b0b-3fac-5807-9d00-9cd60fca936a"))
+(global_label "GND" (shape bidirectional) (at 97.79 158.75 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c0015a67-791c-5eef-a47e-611cfaa986f6"))
 (symbol (lib_id "power:VCC") (at 214.63 137.16 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "fd59b822-1f0a-514b-b52f-1e915b486e43")
   (property "Reference" "#PWR01" (at 214.63 140.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Value" "VCC" (at 214.63 132.96 0) (effects (font (size 1.27 1.27))))

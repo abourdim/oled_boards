@@ -55,7 +55,8 @@ BOARDS = {
                "Subtitles on the mouth."),
     "duo": ("duo_2_screens", "👀 Duo - Two Eyes", "robot-head",
             "Two screens from one OLED socket: a pair of eyes that looks around, goes through ten "
-            "moods and now and then says something, one word per eye."),
+            "moods and now and then says something, one word per eye. With a VL53L0X on top it is "
+            "surprised when you come near and angry when you come too close."),
     "hands": ("robot_hands_5", "✋ Robot with hands - Rock Paper Robot", "robot-head",
               "Waves hello, counts to ten on its fingers, plays rock-paper-scissors against itself "
               "(left hand against right hand, first to 2), gives you a high five, then falls asleep. "
@@ -164,7 +165,7 @@ ESPHOME_WHAT = {
     "dash": "real gauges: chip temperature, Wi-Fi signal, free memory (+ boredom)",
     "macro": "a Home Assistant control pad: each key sends an event, labels you choose",
     "robot8": "pick the mood from a phone, auto drama, a Sneeze button",
-    "duo": "pick the mood from a phone, auto drama, a Sneeze button",
+    "duo": "pick the mood from a phone, auto drama, a Sneeze button, the distance",
     "hands": "pick the mood and what each hand shows, wave, or play against your phone",
 }
 
@@ -181,7 +182,8 @@ def main():
         out = os.path.join(ROOT, folder, "firmware")
         os.makedirs(out, exist_ok=True)
         j = lambda *p: os.path.join(out, *p)
-        open(j("platformio.ini"), "w").write(PIO_INI.format(id=bid, label=label))
+        open(j("platformio.ini"), "w").write(PIO_INI.format(id=bid, label=label)
+                                          + ("    pololu/VL53L0X@^1.3.1\n" if bid == "duo" else ""))
         copy(os.path.join(HERE, "demos", bid + ".cpp"), j("src", "main.cpp"))
         for f in os.listdir(os.path.join(HERE, "lib", "OledBoards", "src")):
             copy(os.path.join(HERE, "lib", "OledBoards", "src", f), j("lib", "OledBoards", "src", f))

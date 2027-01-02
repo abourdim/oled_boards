@@ -1,6 +1,7 @@
 Ref,Value,Footprint,LCSC,Note
 J1,OLED1,PinSocket_1x04_P2.54mm_Vertical,C2718488,"female header 1x4, 2.54 mm"
 J2,OLED2,PinSocket_1x04_P2.54mm_Vertical,C2718488,"female header 1x4, 2.54 mm"
+J3,VL53L0X,PinSocket_1x06_P2.54mm_Vertical,C40877,"female header 1x6, 2.54 mm: VIN GND SCL SDA GPIO1 XSHUT"
 U1,PCA9546APW,TSSOP-16_4.4x5mm_P0.65mm,C149507,"NXP PCA9546APW,118 4-ch I2C switch @0x70"
 R10,10k,R_0805_2012Metric,C2930231,RESET pull-up
 C10,100nF,C_0805_2012Metric,C314285,

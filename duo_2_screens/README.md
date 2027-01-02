@@ -8,7 +8,7 @@
 
 ![top](top.png)
 
-Turns any 4-pin OLED socket into two screens side by side: plug it in where the single OLED was. The plug is on a 20 mm neck, so the screens stand clear of the parts around the socket. Same channels as the older dual_oled_riser, so its code still works.
+Turns any 4-pin OLED socket into two screens side by side: plug it in where the single OLED was. The plug is on a 20 mm neck, so the screens stand clear of the parts around the socket. A VL53L0X distance sensor fits on top, in the middle. Same channels as the older dual_oled_riser, so its code still works.
 
 
 
@@ -24,7 +24,7 @@ the switch, then draw on 0x3C as usual.
 
 ## Size and mounting
 
-**59.4 x 49.2 mm**, 1 mm thick, with a window milled behind every
+**59.4 x 53.8 mm**, 1 mm thick, with a window milled behind every
 screen to save weight.
 
 Set these when you order, as the Gerbers do not carry them:
@@ -67,9 +67,26 @@ The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
 there, so this board can hang off one of its channels.
 R1 and R2 (4k7 pull-ups) are optional: fit them only if the host has none.
 
+## Distance sensor (optional)
+
+J3, in the middle of the top edge, takes a **VL53L0X** module (GY-VL53L0XV2,
+25 x 10.7 mm, 6 pins). It is on the same four wires, at **0x29**, and does not go
+through the switch: read it at any time.
+
+| J3, left to right, seen from the screens |
+|---|
+| VIN GND SCL SDA GPIO1 XSHUT (the last two are not connected) |
+
+- Solder a **straight** male header on the **back** of the module, with the sensor
+  on the other side, so that it looks forward like the screens. Its pins are at
+  the bottom and VIN is on the left.
+- Check the names on your module against the board before powering: some modules
+  have another order.
+- Peel the protective film off the sensor if there is one.
+
 ## Firmware: 👀 Duo - Two Eyes
 
-Two screens from one OLED socket: a pair of eyes that looks around, goes through ten moods and now and then says something, one word per eye.
+Two screens from one OLED socket: a pair of eyes that looks around, goes through ten moods and now and then says something, one word per eye. With a VL53L0X on top it is surprised when you come near and angry when you come too close.
 
 `firmware/` is a standalone project for an ESP32-C3 (I2C on SDA GPIO8, SCL
 GPIO9), in two versions: PlatformIO (the full demo) and ESPHome (phone and
@@ -90,6 +107,7 @@ replays the real firmware frame by frame, with chapters and the serial monitor.
 | Ref | Part | LCSC | Note |
 |---|---|---|---|
 | J1, J2 | OLED socket | C2718488 | female header 1x4, 2.54 mm |
+| J3 | VL53L0X | C40877 | female header 1x6, 2.54 mm: VIN GND SCL SDA GPIO1 XSHUT |
 | U1 | PCA9546APW | C149507 | NXP PCA9546APW,118 4-ch I2C switch @0x70 |
 | R10 | 10k | C2930231 | RESET pull-up |
 | C10 | 100nF | C314285 |  |

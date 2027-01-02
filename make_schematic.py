@@ -26,6 +26,7 @@ G = 1.27
 # footprint name -> library nickname
 FPLIB = {
     "PinSocket_1x04_P2.54mm_Vertical": "Connector_PinSocket_2.54mm",
+    "PinSocket_1x06_P2.54mm_Vertical": "Connector_PinSocket_2.54mm",
     "PinHeader_1x04_P2.54mm_Vertical": "Connector_PinHeader_2.54mm",
     "PinHeader_1x04_P2.54mm_Horizontal": "oled_boards",   # no silk past the edge
     "TSSOP-16_4.4x5mm_P0.65mm": "Package_SO",
@@ -270,6 +271,12 @@ if mode == "sch":
              (3.2, -1.0), (3.2, 1.6))
         text(f"{m[0]}  0x{L['blocks'][m[5]][2]:02X} <- 0x{1 << m[3]:02X}",
              x - 17, y - 5.5, 1.3)
+    if L.get("tof"):
+        text("Distance sensor, always on the bus", 25, 87, 1.8, True)
+        text("VL53L0X module  0x29", 31, 95, 1.3)
+        part(f"J{len(L['mods']) + 1}", "Connector_Generic", "Conn_01x06", 48,
+             104, {str(i + 1): (-5.08, -5.08 + 2.54 * i, 180)
+                   for i in range(6)}, (3.2, -1.0), (3.2, 1.6))
     if L.get("keys"):
         text("Keys: pressed = 0", 25, 87, 1.8, True)
         for i, k in enumerate(L["keys"]):

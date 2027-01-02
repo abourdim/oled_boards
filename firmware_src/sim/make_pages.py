@@ -62,7 +62,7 @@ SCRIPTS = {"macro": ["macro", "macro_board"]}
 BUILD = {"face3": (15460, 335703), "face4": (15468, 336799), "robot8": (15468, 339175),
          "grid4": (33972, 336601), "banner": (15724, 332135), "clock": (20688, 407249),
          "dash": (15708, 336357), "macro": (15452, 340011),
-         "hands": (15596, 340643), "duo": (15460, 333221)}
+         "hands": (15596, 340643), "duo": (15508, 337457)}
 
 NOTES = {"clock": "With Wi-Fi time (include/secrets.h): RAM 40,020 bytes (12.2 %), flash 1,051,039 bytes (80.2 %).",
          "grid4": "The extra RAM is the 256x128 picture the four screens share."}
@@ -76,6 +76,7 @@ ESPHOME = {
     "robot8": [("select", "Mood", "10 moods on 8 screens"), ("switch", "Auto drama", "a random mood every 5 s"),
                ("button", "Sneeze", "surprised, dizzy, happy")],
     "duo": [("select", "Mood", "10 moods"), ("switch", "Auto drama", "a random mood every 5 s"),
+            ("sensor", "Distance", "m, if a VL53L0X is fitted"),
             ("button", "Sneeze", "surprised, dizzy, happy")],
     "hands": [("select", "Mood", "10 moods"), ("select", "Left hand / Right hand", "rock, paper, scissors, 1 to 5, thumbs up"),
               ("button", "Wave", "both hands wave for 3 s"),

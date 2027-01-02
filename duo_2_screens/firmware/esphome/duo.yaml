@@ -7,6 +7,15 @@ packages:
   base: !include common/base.yaml
   face: !include common/face_controls.yaml
 
+# The VL53L0X in the socket on top. Not fitted? ESPHome only marks it as failed.
+sensor:
+  - platform: vl53l0x
+    name: Distance
+    i2c_id: bus_main
+    address: 0x29
+    update_interval: 500ms
+    long_range: false
+
 display:
   - platform: ssd1306_i2c
     model: SSD1306 128x64

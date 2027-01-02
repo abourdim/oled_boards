@@ -41,7 +41,8 @@ ABOUT = {
               "eight screens, driven by two switch chips at 0x70 and 0x72.",
     "duo": "Turns any 4-pin OLED socket into two screens side by side: plug it "
            "in where the single OLED was. The plug is on a 20 mm neck, so the "
-           "screens stand clear of the parts around the socket. Same channels as the older "
+           "screens stand clear of the parts around the socket. A VL53L0X distance "
+           "sensor fits on top, in the middle. Same channels as the older "
            "dual_oled_riser, so its code still works.",
     "hands": "A robot with two eyes, a mouth and a screen in each hand: it can "
              "wave, count or play rock-paper-scissors. The face is on one "
@@ -222,6 +223,24 @@ shows what the board says. More in [firmware/README.md](firmware/README.md).
 replays the real firmware frame by frame, with chapters and the serial monitor.
 
 """
+    tof = """## Distance sensor (optional)
+
+J3, in the middle of the top edge, takes a **VL53L0X** module (GY-VL53L0XV2,
+25 x 10.7 mm, 6 pins). It is on the same four wires, at **0x29**, and does not go
+through the switch: read it at any time.
+
+| J3, left to right, seen from the screens |
+|---|
+| VIN GND SCL SDA GPIO1 XSHUT (the last two are not connected) |
+
+- Solder a **straight** male header on the **back** of the module, with the sensor
+  on the other side, so that it looks forward like the screens. Its pins are at
+  the bottom and VIN is on the left.
+- Check the names on your module against the board before powering: some modules
+  have another order.
+- Peel the protective film off the sensor if there is one.
+
+"""
     md = f"""<p align="center">
   <img src="../assets/logo_wdiy.svg" alt="workshop-diy" height="80">
 </p>
@@ -249,7 +268,7 @@ Only one switch may be open at a time: write 0x00 to the other one.
 ''' if len(chips) > 1 else ''}
 ## Size and mounting
 
-**{L['W'] - 2 * ns['TRIM']:g} x {L['H'] - 2 * ns['TRIM']:g} mm**, {ns['THICK']:g} mm thick, with a window milled behind every
+**{L['W'] - 2 * ns['TRIM']:g} x {L['H'] + L.get('top', 0) - 2 * ns['TRIM']:g} mm**, {ns['THICK']:g} mm thick, with a window milled behind every
 screen to save weight.
 
 Set these when you order, as the Gerbers do not carry them:
@@ -280,7 +299,7 @@ The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
 there, so this board can hang off one of its channels.
 R1 and R2 (4k7 pull-ups) are optional: fit them only if the host has none.
 
-{firm}## Parts (all from the workshop stock)
+{tof if L.get("tof") else ""}{firm}## Parts (all from the workshop stock)
 
 | Ref | Part | LCSC | Note |
 |---|---|---|---|

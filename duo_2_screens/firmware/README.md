@@ -6,7 +6,7 @@
 
 **powered by [workshop-diy.org](https://workshop-diy.org)**
 
-Two screens from one OLED socket: a pair of eyes that looks around, goes through ten moods and now and then says something, one word per eye.
+Two screens from one OLED socket: a pair of eyes that looks around, goes through ten moods and now and then says something, one word per eye. With a VL53L0X on top it is surprised when you come near and angry when you come too close.
 
 **See every feature:** [`features.html`](https://abourdim.github.io/oled_boards/duo_2_screens/firmware/features.html)
 replays the real firmware frame by frame, with chapters, the serial monitor,
@@ -43,7 +43,7 @@ On a hot laptop builds use one core (`JOBS=1`); on a desktop try `JOBS=4 ./launc
 
 | | PlatformIO (`src/main.cpp`) | ESPHome (`esphome/duo.yaml`) |
 |---|---|---|
-| What | the full fun demo above | pick the mood from a phone, auto drama, a Sneeze button |
+| What | the full fun demo above | pick the mood from a phone, auto drama, a Sneeze button, the distance |
 | Wi-Fi | not needed | needed (or its own hotspot to set it up) |
 | Control | it runs by itself | web page `http://oled-duo.local`, Home Assistant |
 

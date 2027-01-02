@@ -14,7 +14,8 @@ Boards (LAYOUTS below):
     dash     4 gauges, 2x2 spaced, a write-on label box under each
     macro    4 screens, a 12 mm key under each (PCF8574 at 0x20)
     robot8   brows, eyes, cheeks, nose, mouth: 8 screens, switches 0x70 + 0x72
-    duo      two screens side by side, one plug: turns one OLED socket into two
+    duo      two screens side by side, one plug: turns one OLED socket into two,
+             with a socket for a VL53L0X on top
     hands    robot with hands: eyes, mouth, two hands, switches 0x70 + 0x72
 
 Every board stands upright like the VL53L0X riser, on right-angle male headers
@@ -95,11 +96,16 @@ def tab(w, edge, bottom, x1, x2):
 NECK = 20.0                             # the duo's plug: this far below the screens
 
 
-def neck(w, edge, bottom, half):
+def neck(w, edge, bottom, half, bump=None):
     """Board that ends at edge, on a neck 2 x half wide with the plug at its
-    foot, to stand clear of the parts around the socket."""
+    foot, to stand clear of the parts around the socket.
+    bump: (height, half width) of a bump on the top edge, for a sensor."""
     m = w / 2
-    return [(0, 0), (w, 0), (w, edge), (m + half + 5, edge), (m + half, edge + 5),
+    top = []
+    if bump:
+        h, b = bump
+        top = [(m - b - h, 0), (m - b, -h), (m + b, -h), (m + b + h, 0)]
+    return [(0, 0), *top, (w, 0), (w, edge), (m + half + 5, edge), (m + half, edge + 5),
             (m + half, bottom - 2), (m + half - 2, bottom), (m - half + 2, bottom),
             (m - half, bottom - 2), (m - half, edge + 5), (m - half - 5, edge),
             (0, edge)]
@@ -133,6 +139,8 @@ HANDS = [(23.2, 0), (83.6, 0), (83.6, 25.8), (88.6, 30.8), (106.8, 30.8),
 # tags_above: OLED / SENS above the plugs, where there is no room beside them
 # outline: polygon to round off (default: the W x H rectangle)
 # shift: where this layout's corner was on the first board
+# tof: (x, y) of the middle of the socket of a VL53L0X module, pins down, VIN left
+# top: how far the board rises above y = 0
 # cuts: extra weight-saving windows (x1, y1, x2, y2)
 LAYOUTS = {
     "face3": dict(
@@ -241,7 +249,8 @@ LAYOUTS = {
         mods=[("LEFT", *EYE_L, 1, False, 0), ("RIGHT", *EYE_R, 0, False, 0)],
         blocks=[(*under(*EYE_R), 0x70, True)],
         m3=[m3(*EYE_L), m3(*EYE_R, True)],
-        outline=neck(FACE_W, 30.2, 30.2 + NECK, 8.0),
+        outline=neck(FACE_W, 30.2, 30.2 + NECK, 8.0, (4.6, 8.0)),
+        tof=(FACE_W / 2, -1.9), top=4.6,
         logo=(FACE_W / 2, 34.0, 10.5), words=(FACE_W / 2, 40.4), back=EYE_R),
     "hands": dict(
         folder="robot_hands_5", W=106.8, H=66.4, shift=(6.3, 2.8),
@@ -297,7 +306,8 @@ if mode == "finish":
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         ol = z.Outline()
         ol.NewOutline()
-        for x, y in [(0.3, 0.3), (W - 0.3, 0.3), (W - 0.3, H - 0.3),
+        y0 = 0.3 - L.get("top", 0)
+        for x, y in [(0.3, y0), (W - 0.3, y0), (W - 0.3, H - 0.3),
                      (0.3, H - 0.3)]:
             ol.Append(mm(OX + x), mm(OY + y))
         board.Add(z)
@@ -650,6 +660,22 @@ for idx, (label, mx, my, ch, flipped, chip) in enumerate(L["mods"], 1):
         rect(mx + 1.0, my + MOD_H + 0.5, mx + MOD_W - 1.0, my + MOD_H + 4.3,
              pcbnew.F_SilkS, 0.15)
 
+# ---- VL53L0X distance sensor: on the host bus, not behind the switch ---------
+# GY-VL53L0XV2 module, 25 x 10.7 mm, in the same plane as the screens: its pins
+# are on its lower edge, so that it rises above the board and looks forward.
+if L.get("tof"):
+    tx, ty = L["tof"]
+    fp = place("Connector_PinSocket_2.54mm", "PinSocket_1x06_P2.54mm_Vertical",
+               f"J{len(L['mods']) + 1}", "VL53L0X", tx, ty, rot=90,
+               pad_nets={"1": "VCC", "2": "GND", "3": "SCL", "4": "SDA"},
+               lcsc="C40877", hide_ref=True, centre=True,
+               note="female header 1x6, 2.54 mm: VIN GND SCL SDA GPIO1 XSHUT")
+    assert pad_xy(fp, "1")[0] < pad_xy(fp, "6")[0], "VIN must be on the left"
+    for i, s_ in enumerate(["VIN", "GND", "SCL", "SDA"]):
+        for layer in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            text(s_, tx + (i - 2.5) * 2.54, ty + 2.2, 0.8, layer=layer)
+    text("VL53L0X  0x29", tx, 15.1, 0.9, bold=True, angle=90)
+
 # ---- PCA9546A blocks ---------------------------------------------------------
 used = {(m[5], m[3]) for m in L["mods"]}
 for chip, (ux, uy, addr, pullups) in enumerate(L["blocks"]):
@@ -846,6 +872,8 @@ for i, b in enumerate(L["blocks"]):
     table += ["  ".join(entries[k:k + 2]) for k in range(0, len(entries), 2)]
 if len(L["blocks"]) > 1:
     table.append("write 0x00 to the other one")
+if L.get("tof"):
+    table.append("VL53L0X @0x29, always on")
 if L.get("keys"):
     table.append("keys: PCF8574 @0x20, 0 = pressed")
 if len(table) > 5:
