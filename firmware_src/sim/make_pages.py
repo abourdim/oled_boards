@@ -39,7 +39,7 @@ def log_chapter(bid, text, prev):
     if bid == "face3":
         m = re.match(r"^\[\s*[\d.]+ s\] (.*)", text)
         return m.group(1) if m and not text.endswith("fly...") else None
-    if bid == "robot8":
+    if bid in ("robot8", "hands"):
         m = re.match(r"^\[(\w+)\] (.*)", text)
         return f"{m.group(1).capitalize()}: {m.group(2)}" if m else None
     if bid == "face4":
@@ -58,7 +58,8 @@ SCRIPTS = {"macro": ["macro", "macro_board"]}
 # Measured with PlatformIO (ESP32-C3): RAM bytes, flash bytes.
 BUILD = {"face3": (15460, 335703), "face4": (15468, 336799), "robot8": (15468, 339175),
          "grid4": (33972, 336601), "banner": (15724, 332135), "clock": (20688, 407249),
-         "dash": (15708, 336357), "macro": (15452, 340011)}
+         "dash": (15708, 336357), "macro": (15452, 340011),
+         "hands": (15596, 340643)}
 
 NOTES = {"clock": "With Wi-Fi time (include/secrets.h): RAM 40,020 bytes (12.2 %), flash 1,051,039 bytes (80.2 %).",
          "grid4": "The extra RAM is the 256x128 picture the four screens share."}
@@ -71,6 +72,10 @@ ESPHOME = {
               ("text", "Say", "type a sentence: it scrolls over the mouth while it talks")],
     "robot8": [("select", "Mood", "10 moods on 8 screens"), ("switch", "Auto drama", "a random mood every 5 s"),
                ("button", "Sneeze", "surprised, dizzy, happy")],
+    "hands": [("select", "Mood", "10 moods"), ("select", "Left hand / Right hand", "rock, paper, scissors, 1 to 5, thumbs up"),
+              ("button", "Wave", "both hands wave for 3 s"),
+              ("button", "Play rock / paper / scissors", "you against the robot's right hand"),
+              ("switch", "Auto drama", "a random mood every 5 s"), ("button", "Sneeze", "surprised, dizzy, happy")],
     "grid4": [("select", "Scene", "Starfield, Bounce, Life"), ("text", "Bounce text", "up to 7 letters")],
     "banner": [("select", "Scene", "Ticker, Disco"),
                ("text", "Message", "scrolls over the 4 screens; Home Assistant can send one")],
@@ -89,6 +94,8 @@ AX, AY, AW, AH, MW, MH = 2.78, 7.0, 21.74, 10.87, 27.3, 27.8
 
 def gfx_dir():
     hits = glob.glob(os.path.join(ROOT, "*", "firmware", ".pio", "libdeps", "*", "Adafruit GFX Library"))
+    hits = [os.path.dirname(f) for h in hits
+            for f in glob.glob(os.path.join(h, "**", "Adafruit_GFX.cpp"), recursive=True)]
     if not hits:
         sys.exit("Build one board once with PlatformIO first (./launch.sh build): the GFX library is needed.")
     return hits[0]
@@ -98,7 +105,8 @@ def simulate(bid, tmp):
     exe = os.path.join(tmp, bid)
     g = gfx_dir()
     subprocess.run(["g++", "-std=gnu++17", "-O2", "-w", "-I" + os.path.join(HERE, "stubs"), "-I" + g,
-                    "-I" + os.path.join(SRC, "lib", "OledBoards", "src"), "-o", exe,
+                    "-I" + os.path.join(SRC, "lib", "OledBoards", "src"),
+                    "-I" + os.path.join(SRC, "lib", "Hands", "src"), "-o", exe,
                     os.path.join(HERE, "sim_main.cpp"), os.path.join(SRC, "demos", bid + ".cpp"),
                     *glob.glob(os.path.join(SRC, "lib", "OledBoards", "src", "*.cpp")),
                     os.path.join(g, "Adafruit_GFX.cpp")], check=True)

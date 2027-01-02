@@ -1,0 +1,153 @@
+# ROBOT WITH HANDS - "Rock Paper Robot" (ESPHome): eyes, mouth, two hands.
+# Two switches: 0x70 (eyes, mouth) and 0x72 (hands). Pick what each hand shows,
+# wave, or play: press Play rock / paper / scissors on your phone. Your choice
+# appears on the left hand, the robot answers with the right one.
+substitutions:
+  name: oled-hands
+  friendly_name: OLED Robot Hands
+
+packages:
+  base: !include common/base.yaml
+  face: !include common/face_controls.yaml
+
+esphome:
+  includes:
+    - Hand.h               # the cartoon hands (same file as the PlatformIO demo)
+    - hands_fun.h          # the two hands of this board
+
+globals:
+  - {id: wave_until, type: uint32_t, initial_value: "0"}
+  - {id: caption, type: std::string}
+
+tca9548a:
+  - address: 0x72
+    id: switch_72
+    i2c_id: bus_main
+    channels:
+      - {bus_id: ch4, channel: 0}
+      - {bus_id: ch5, channel: 1}
+
+interval:
+  - interval: 30ms         # moves the hands
+    then:
+      - lambda: |-
+          static uint32_t last = millis();
+          uint32_t now = millis();
+          float dt = (now - last) / 1000.0f;
+          last = now;
+          bool wave = now < id(wave_until);
+          leftHand().targetTilt = wave ? sinf(now / 110.0f) * 0.35f : 0;
+          rightHand().targetTilt = wave ? sinf(now / 110.0f + 1.5f) * 0.35f : 0;
+          leftHand().update(dt);
+          rightHand().update(dt);
+
+select:
+  - platform: template
+    id: left_hand
+    name: Left hand
+    optimistic: true
+    options: [rock, paper, scissors, "1", "2", "3", "4", "5", thumbs up]
+    initial_option: paper
+    on_value:
+      - lambda: leftHand().pose = (Pose) i;
+  - platform: template
+    id: right_hand
+    name: Right hand
+    optimistic: true
+    options: [rock, paper, scissors, "1", "2", "3", "4", "5", thumbs up]
+    initial_option: paper
+    on_value:
+      - lambda: rightHand().pose = (Pose) i;
+
+button:
+  - platform: template
+    name: Wave
+    on_press:
+      - lambda: |-
+          id(wave_until) = millis() + 3000;
+          leftHand().pose = rightHand().pose = PAPER;
+          face().setMood(oledfun::HAPPY);
+  - platform: template
+    name: Play rock
+    on_press:
+      - script.execute: {id: play, mine: ROCK}
+  - platform: template
+    name: Play paper
+    on_press:
+      - script.execute: {id: play, mine: PAPER}
+  - platform: template
+    name: Play scissors
+    on_press:
+      - script.execute: {id: play, mine: SCISSORS}
+
+script:
+  - id: play
+    mode: restart
+    parameters: {mine: int}
+    then:
+      - lambda: |-
+          leftHand().pose = rightHand().pose = ROCK;
+          leftHand().flash = rightHand().flash = false;
+          face().setMood(oledfun::SUSPICIOUS);
+          id(caption) = "READY...";
+      - delay: 1200ms
+      - lambda: |-
+          int his = esphome::random_uint32() % 3, w = rpsWinner(mine, his);
+          leftHand().pose = (Pose) mine;
+          rightHand().pose = (Pose) his;
+          leftHand().flash = w == 1;
+          rightHand().flash = w == 2;
+          face().setMood(w == 0 ? oledfun::SILLY : w == 1 ? oledfun::SAD : oledfun::HAPPY);
+          id(caption) = w == 0 ? "TIE!" : w == 1 ? "YOU WIN" : "I WIN!";
+      - delay: 4s
+      - lambda: |-
+          leftHand().flash = rightHand().flash = false;
+          id(caption) = "";
+          face().setMood(oledfun::NEUTRAL);
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: left_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), false, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: right_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), true, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch2
+    address: 0x3C
+    id: mouth
+    update_interval: 60ms
+    lambda: |-
+      G g(it);
+      drawMouth(g, face());
+      if (!id(caption).empty()) {
+        g.fillRect(0, 0, 128, 17, 0);
+        textCenter(g, id(caption).c_str(), 64, 0, 2);
+      }
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch4
+    address: 0x3C
+    id: left_hand_screen
+    update_interval: 60ms
+    lambda: |-
+      G g(it); leftHand().draw(g);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch5
+    address: 0x3C
+    id: right_hand_screen
+    update_interval: 60ms
+    lambda: |-
+      G g(it); rightHand().draw(g);

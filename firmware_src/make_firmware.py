@@ -53,8 +53,12 @@ BOARDS = {
                "Eight screens of pure drama: a message about homework, tears, anger, checking the "
                "calendar, joy (it is for next year!), a disco victory dance, dizziness and sleep. "
                "Subtitles on the mouth."),
+    "hands": ("robot_hands_5", "✋ Robot with hands - Rock Paper Robot", "robot-head",
+              "Waves hello, counts to ten on its fingers, plays rock-paper-scissors against itself "
+              "(left hand against right hand, first to 2), gives you a high five, then falls asleep. "
+              "Show your own hand when it says SHOOT! and you can play too."),
 }
-FACES = {"face3", "face4", "robot8"}
+FACES = {"face3", "face4", "robot8", "hands"}
 
 PIO_INI = """; {label} - demo firmware for ESP32-C3 (richa boards, ESP32-C3 SuperMini...)
 ;
@@ -157,6 +161,7 @@ ESPHOME_WHAT = {
     "dash": "real gauges: chip temperature, Wi-Fi signal, free memory (+ boredom)",
     "macro": "a Home Assistant control pad: each key sends an event, labels you choose",
     "robot8": "pick the mood from a phone, auto drama, a Sneeze button",
+    "hands": "pick the mood and what each hand shows, wave, or play against your phone",
 }
 
 
@@ -176,6 +181,10 @@ def main():
         copy(os.path.join(HERE, "demos", bid + ".cpp"), j("src", "main.cpp"))
         for f in os.listdir(os.path.join(HERE, "lib", "OledBoards", "src")):
             copy(os.path.join(HERE, "lib", "OledBoards", "src", f), j("lib", "OledBoards", "src", f))
+        if bid == "hands":
+            for dst in (("lib", "Hands", "src"), ("esphome",)):
+                copy(os.path.join(HERE, "lib", "Hands", "src", "Hand.h"), j(*dst, "Hand.h"))
+            copy(os.path.join(HERE, "esphome", "hands_fun.h"), j("esphome", "hands_fun.h"))
         if bid == "clock":
             copy(os.path.join(HERE, "include", "secrets.h.example"), j("include", "secrets.h.example"))
         e = os.path.join(HERE, "esphome")

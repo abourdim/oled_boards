@@ -1,0 +1,5 @@
+.pio/
+include/secrets.h
+esphome/secrets.yaml
+esphome/.esphome/
+.launch.conf

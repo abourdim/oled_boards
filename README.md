@@ -6,7 +6,7 @@
 
 **powered by [workshop-diy.org](https://workshop-diy.org)**
 
-Eight PCBs that carry several 0.96" 128x64 SSD1306 I2C OLED modules. All
+Nine PCBs that carry several 0.96" 128x64 SSD1306 I2C OLED modules. All
 modules keep their address 0x3C and share **one** I2C bus (4 wires): an NXP
 PCA9546A I2C switch connects one screen at a time. Every part comes from the
 workshop stock.
@@ -21,8 +21,13 @@ workshop stock.
 | Dashboard | 4 gauges | write-on label boxes | [dashboard_4gauge](dashboard_4gauge) |
 | Macro pad | 4 screens | a 12 mm key under each (PCF8574) | [macropad_4key](macropad_4key) |
 | Robot head | brows, eyes, cheeks, nose, mouth (8) | two switches, 0x70 + 0x72 | [robot_head_8](robot_head_8) |
+| Robot with hands | eyes, mouth, two hands (5) | two switches, 0x70 + 0x72 | [robot_hands_5](robot_hands_5) |
 
-![All eight boards, front and back, same scale](assets/boards.png)
+![Eight boards, front and back, same scale](assets/boards.png)
+
+The newest one, the robot with hands:
+
+![Robot with hands](robot_hands_5/top.png)
 
 ## Size, weight and order settings
 
@@ -36,6 +41,7 @@ workshop stock.
 | Dashboard | 59.5 x 75.4 | 5.7 g | 1.0 mm |
 | Macro pad | 119.6 x 43 | 7.3 g | better 1.2 mm: you press on it |
 | Robot head | 89.3 x 127 | 9.3 g | better 1.2 mm: long arms |
+| Robot with hands | 105.8 x 65.4 | 6.6 g | better 1.2 mm: wide arms |
 
 Weights are calculated for FR4 at 1.0 mm, without parts or screens.
 
@@ -59,13 +65,14 @@ them:
    is light and bends. Never solder a screen flat on the board, the chips sit
    underneath.
 
-The screens sit exactly where they were on the first boards (tag `TAG_V1`);
+On the first eight boards the screens sit exactly where they were in `TAG_V1`;
 only the board around them got smaller and lighter.
 
 ## See them animated
 
 **[Open the live simulator](https://abourdim.github.io/oled_boards/animation/)**
-([`animation/index.html`](animation/index.html)) shows all eight boards running.
+([`animation/index.html`](animation/index.html)) shows eight of the boards
+running (the robot with hands has its own replay, see Firmware below).
 Pick a board and a demo: robot expressions, starfield and Pong on the 2x2
 display, scrolling text on the banner, a working clock with clickable buttons,
 live gauges, a macro pad with clickable keys. Every screen redraws only as fast
@@ -122,6 +129,7 @@ with chapters, the serial monitor, the ESPHome controls and the build size.
 | Dashboard | Robot Vital Signs: chip temperature, memory, pizza level, boredom meter | [features.html](https://abourdim.github.io/oled_boards/dashboard_4gauge/firmware/features.html) |
 | Macro pad | Whack-a-Bot: reaction game with a saved high score, reaction board | [features.html](https://abourdim.github.io/oled_boards/macropad_4key/firmware/features.html) |
 | Robot head | Drama Robot: 8 screens of emotions with subtitles | [features.html](https://abourdim.github.io/oled_boards/robot_head_8/firmware/features.html) |
+| Robot with hands | Rock Paper Robot: waves, counts on its fingers, rock-paper-scissors, high five | [features.html](https://abourdim.github.io/oled_boards/robot_hands_5/firmware/features.html) |
 
 The board folders are generated from `firmware_src/` (shared library, demos,
 ESPHome configs, `launch.sh`): edit there, then run

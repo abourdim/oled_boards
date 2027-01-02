@@ -15,7 +15,7 @@ FW = fw["BOARDS"]
 ANIM = {"face3": "face-3", "face4": "face-4", "grid4": "big-display", "banner": "banner",
         "clock": "clock", "dash": "dashboard", "macro": "macro-pad", "robot8": "robot-head"}
 
-NEW = {"hands"}                # no demo firmware or simulator page yet
+NEW = {"hands"}                # made after TAG_V1, not in the simulator yet
 
 ABOUT = {
     "face3": "Two eyes and a nose: a robot face from three screens.",
@@ -172,11 +172,7 @@ for name, L in LAYOUTS.items():
     sim = "" if name in NEW else (
         "**See it animated:** [live simulator](https://abourdim.github.io/"
         f"oled_boards/animation/#{ANIM[name]}).")
-    firm = """## Firmware
-
-No demo for this board yet. The code below lights every screen.
-
-""" if name in NEW else f"""## Firmware: {FW[name][1]}
+    firm = f"""## Firmware: {FW[name][1]}
 
 {FW[name][3]}
 
@@ -293,7 +289,7 @@ let JLCPCB assemble it.
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders
-{"" if name in NEW else "- `firmware/`: demo firmware (PlatformIO + ESPHome) with `launch.sh`"}
+- `firmware/`: demo firmware (PlatformIO + ESPHome) with `launch.sh`
 
 Regenerate from the folder above: `./make_board.sh {name}`
 
