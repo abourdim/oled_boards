@@ -15,6 +15,8 @@ FW = fw["BOARDS"]
 ANIM = {"face3": "face-3", "face4": "face-4", "grid4": "big-display", "banner": "banner",
         "clock": "clock", "dash": "dashboard", "macro": "macro-pad", "robot8": "robot-head"}
 
+NEW = {"hands"}                # no demo firmware or simulator page yet
+
 ABOUT = {
     "face3": "Two eyes and a nose: a robot face from three screens.",
     "face4": "Two eyes, a nose and a mouth: a full robot face from four screens.",
@@ -37,6 +39,9 @@ ABOUT = {
              "a PCF8574.",
     "robot8": "A whole robot head: eyebrows, eyes, cheeks, nose and mouth on "
               "eight screens, driven by two switch chips at 0x70 and 0x72.",
+    "hands": "A robot with two eyes, a mouth and a screen in each hand: it can "
+             "wave, count or play rock-paper-scissors. The face is on one "
+             "switch chip (0x70), the hands are on the other (0x72).",
 }
 
 
@@ -164,6 +169,32 @@ for name, L in LAYOUTS.items():
     n = len(L["mods"])
     title = L["title"].split("  ")[0].title().replace("Oled", "OLED")
     sub = L["title"].split("  ")[1] if "  " in L["title"] else ""
+    sim = "" if name in NEW else (
+        "**See it animated:** [live simulator](https://abourdim.github.io/"
+        f"oled_boards/animation/#{ANIM[name]}).")
+    firm = """## Firmware
+
+No demo for this board yet. The code below lights every screen.
+
+""" if name in NEW else f"""## Firmware: {FW[name][1]}
+
+{FW[name][3]}
+
+`firmware/` is a standalone project for an ESP32-C3 (I2C on SDA GPIO8, SCL
+GPIO9), in two versions: PlatformIO (the full demo) and ESPHome (phone and
+Home Assistant control). Start the menu and follow it:
+
+```bash
+cd firmware && ./launch.sh
+```
+
+It checks and installs the tools, builds, lists the serial ports, flashes and
+shows what the board says. More in [firmware/README.md](firmware/README.md).
+
+**See every feature:** [`firmware/features.html`](https://abourdim.github.io/oled_boards/{FW[name][0]}/firmware/features.html)
+replays the real firmware frame by frame, with chapters and the serial monitor.
+
+"""
     md = f"""<p align="center">
   <img src="../assets/logo_wdiy.svg" alt="workshop-diy" height="80">
 </p>
@@ -176,7 +207,7 @@ for name, L in LAYOUTS.items():
 
 {ABOUT[name]}
 
-**See it animated:** [live simulator](https://abourdim.github.io/oled_boards/animation/#{ANIM[name]}).
+{sim}
 
 {n} x 0.96" 128x64 SSD1306 I2C modules, all at 0x3C, on **one** I2C bus
 (4 wires). An NXP PCA9546A I2C switch{'es' if len(chips) > 1 else ''} at
@@ -196,7 +227,7 @@ screen to save weight.
 
 Set these when you order, as the Gerbers do not carry them:
 
-- **Thickness:** {"1.2 mm is the better choice for this board: it is stiffer. 1.0 mm works too" if name in ("macro", "robot8") else "1.0 mm, or 1.2 mm for a stiffer board"}.
+- **Thickness:** {"1.2 mm is the better choice for this board: it is stiffer. 1.0 mm works too" if name in ("macro", "robot8", "hands") else "1.0 mm, or 1.2 mm for a stiffer board"}.
 - **Look in the picture:** black solder mask, white silkscreen, ENIG (gold)
   finish. The window frames are bare copper; HASL makes them silver.
 
@@ -209,7 +240,7 @@ To mount it:
 - Hold a finger behind each socket when you plug a screen in, as the board is
   light and bends.
 
-The screens sit exactly where they were on the first boards (tag `TAG_V1`).
+{"" if name in NEW else "The screens sit exactly where they were on the first boards (tag `TAG_V1`)."}
 
 ## Plug it in
 
@@ -227,32 +258,14 @@ on the host, and the plastic body rests on the socket top.
   order against the host's silkscreen before powering.
 - The pins are numbered from the right (pin 1 = SDA): a right-angle header
   on the front can only point down that way. The nets follow the order above.
-- A {"tall" if L["H"] > 60 else "wide"} board is a lever on 4 pins: screw or tie it to the
+- A {"wide" if L["W"] > L["H"] else "tall"} board is a lever on 4 pins: screw or tie it to the
   chassis through the M3 holes.
 
 The switches are never at 0x71: the micro:bit robot's own PCA9546A sits
 there, so this board can hang off one of its channels.
 R1 and R2 (4k7 pull-ups) are optional: fit them only if the host has none.
 
-## Firmware: {FW[name][1]}
-
-{FW[name][3]}
-
-`firmware/` is a standalone project for an ESP32-C3 (I2C on SDA GPIO8, SCL
-GPIO9), in two versions: PlatformIO (the full demo) and ESPHome (phone and
-Home Assistant control). Start the menu and follow it:
-
-```bash
-cd firmware && ./launch.sh
-```
-
-It checks and installs the tools, builds, lists the serial ports, flashes and
-shows what the board says. More in [firmware/README.md](firmware/README.md).
-
-**See every feature:** [`firmware/features.html`](https://abourdim.github.io/oled_boards/{FW[name][0]}/firmware/features.html)
-replays the real firmware frame by frame, with chapters and the serial monitor.
-
-## Parts (all from the workshop stock)
+{firm}## Parts (all from the workshop stock)
 
 | Ref | Part | LCSC | Note |
 |---|---|---|---|
@@ -280,7 +293,7 @@ let JLCPCB assemble it.
 - `gerbers.zip`: upload to a board maker
 - `bom.csv`: parts with LCSC numbers
 - `top.png`, `bottom.png`: renders
-- `firmware/`: demo firmware (PlatformIO + ESPHome) with `launch.sh`
+{"" if name in NEW else "- `firmware/`: demo firmware (PlatformIO + ESPHome) with `launch.sh`"}
 
 Regenerate from the folder above: `./make_board.sh {name}`
 

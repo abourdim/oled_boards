@@ -14,6 +14,7 @@ Boards (LAYOUTS below):
     dash     4 gauges, 2x2 spaced, a write-on label box under each
     macro    4 screens, a 12 mm key under each (PCF8574 at 0x20)
     robot8   brows, eyes, cheeks, nose, mouth: 8 screens, switches 0x70 + 0x72
+    hands    robot with hands: eyes, mouth, two hands, switches 0x70 + 0x72
 
 Every board stands upright like the VL53L0X riser, on right-angle male headers
 (C91552) at the middle of the bottom edge, on the front with the screens. Their
@@ -99,6 +100,11 @@ HEAD = [(0, 0), (29.7, 0), (29.7, 45.0), (35.2, 50.5), (55.1, 50.5),
         (60.6, 45.0), (60.6, 0), (90.3, 0), (90.3, 91.8), (66.0, 91.8),
         (60.0, 97.8), (60.0, 125.0), (57.0, 128.0), (33.3, 128.0),
         (30.3, 125.0), (30.3, 97.8), (24.3, 91.8), (0, 91.8)]
+
+
+HANDS = [(23.2, 0), (83.6, 0), (83.6, 25.8), (88.6, 30.8), (106.8, 30.8),
+         (106.8, 61.0), (81.15, 61.0), (75.75, 66.4), (31.05, 66.4),
+         (25.65, 61.0), (0, 61.0), (0, 30.8), (18.2, 30.8), (23.2, 25.8)]
 
 
 # mods: (label, x, y, channel, flipped, chip)  flipped = header at the bottom
@@ -215,6 +221,21 @@ LAYOUTS = {
         m3=[m3(1.2, 1.2), m3(61.8, 1.2, True)],
         outline=HEAD, logo=(45.15, 55.0, 14.0),
         back=(31.5, 62.8)),
+    "hands": dict(
+        folder="robot_hands_5", W=106.8, H=66.4, shift=(6.3, 2.8),
+        title="OLED ROBOT WITH HANDS  5 screens",
+        mods=[("LEFT EYE", 24.4, 1.2, 1, False, 0),
+              ("RIGHT EYE", 55.1, 1.2, 0, False, 0),
+              ("MOUTH", 39.75, 32.0, 2, False, 0),
+              ("LEFT HAND", 1.2, 32.0, 0, False, 1),
+              ("RIGHT HAND", 78.3, 32.0, 1, False, 1)],
+        blocks=[(*under(55.1, 1.2), 0x70, True),
+                (*under(39.75, 32.0), 0x72, False)],
+        m3=[m3(24.4, 1.2), m3(55.1, 1.2, True), m3(1.2, 32.0),
+            m3(78.3, 32.0, True)],
+        cuts=[(30.7, 42.0, 37.5, 57.4), (69.3, 42.0, 76.1, 57.4)],
+        outline=HANDS, logo=(35.5, 62.7, 9.0), words=(72.1, 62.4),
+        back=(39.75, 32.0)),
 }
 
 
