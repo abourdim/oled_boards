@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef2ee,#0f1411);--ink:light-dark(#121a15,#e6eee8);--soft:light-dark(#56665c,#9aaba0);--panel:light-dark(#ffffff,#172019);--line:light-dark(#d4ddd6,#28342c);--acc:#1f9fe0;--accink:#fff;--pcb:#2c4f33}
+:root{color-scheme:light dark;--bg:light-dark(#eef2ee,#0f1411);--ink:light-dark(#121a15,#e6eee8);--soft:light-dark(#56665c,#9aaba0);--panel:light-dark(#ffffff,#172019);--line:light-dark(#d4ddd6,#28342c);--acc:#1f9fe0;--accink:#fff;--pcb:#1d1f1d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
@@ -240,8 +240,20 @@ function draw() {
   paintScreens(f);
   if (view === "close") return drawClose();
   g.clearRect(-2, -2, L.W + 4, L.H + 4);
-  g.fillStyle = "#2c4f33"; rr(0, 0, L.W, L.H, 3); g.fill();
-  g.strokeStyle = "#467a50"; g.lineWidth = 0.5; g.stroke();
+  const pcb = new Path2D(), loop = (p, r) => {       // rounded outline, then its slots
+    const n = p.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    pcb.moveTo(...mid(p[n - 1], p[0]));
+    p.forEach((q, i) => {
+      const b = p[(i + 1) % n], a = p[(i + n - 1) % n];
+      const u = Math.atan2(q[1] - a[1], q[0] - a[0]), v = Math.atan2(b[1] - q[1], b[0] - q[0]);
+      const half = Math.min(Math.hypot(q[0] - a[0], q[1] - a[1]), Math.hypot(b[0] - q[0], b[1] - q[1])) / 2;
+      pcb.arcTo(...q, ...mid(q, b), Math.min(r, half / Math.abs(Math.tan((v - u) / 2))));
+    });
+    pcb.closePath();
+  };
+  loop(L.outline, 4);
+  for (const [a, b, c, d] of L.cuts) loop([[a, b], [c, b], [c, d], [a, d]], 1);
+  g.fillStyle = "#1d1f1d"; g.fill(pcb, "evenodd"); g.strokeStyle = "#d9b44a"; g.lineWidth = .25; g.stroke(pcb);
   const smooth = L.aw * S * dpr < 128;
   L.mods.forEach((m, s) => {
     g.fillStyle = "#1c3d8f"; rr(m.x, m.y, L.mw, L.mh, 1); g.fill();
@@ -257,7 +269,8 @@ function draw() {
     g.fillStyle = "#c9cfd4"; rr(k.x - h, k.y - h, k.size, k.size, 1); g.fill();
     g.fillStyle = down ? "#1f9fe0" : "#3a3f45"; g.beginPath(); g.arc(k.x, k.y, h * 0.62 * (down ? 0.85 : 1), 0, 7); g.fill();
     g.fillStyle = "#e9f3ea"; g.font = "600 2.4px Inter, sans-serif"; g.textAlign = "center";
-    g.fillText(k.label, k.x, k.y - h - 1);
+    if (k.size === 12) g.fillText(k.label, k.x, k.y + .9);
+    else g.fillText(k.label, k.x + 5.7, k.y + .8);
   });
 }
 const closeBox = $("#close");

@@ -15,6 +15,7 @@ import base64
 import glob
 import gzip
 import json
+import math
 import os
 import re
 import struct
@@ -150,6 +151,19 @@ def pack(frames, n):
     return base64.b64encode(gzip.compress(bytes(out), 9)).decode()
 
 
+def outline(L, d):
+    """Board outline moved d mm inwards (TRIM in build_boards.py)."""
+    p = L.get("outline") or [(0, 0), (L["W"], 0), (L["W"], L["H"]), (0, L["H"])]
+    out = []
+    for i, (x, y) in enumerate(p):
+        (ax, ay), (bx, by) = p[i - 1], p[(i + 1) % len(p)]
+        la, lb = math.hypot(x - ax, y - ay), math.hypot(bx - x, by - y)
+        n1, n2 = ((y - ay) / la, (ax - x) / la), ((by - y) / lb, (x - bx) / lb)
+        k = -d / (1 + n1[0] * n2[0] + n1[1] * n2[1])
+        out.append([round(x + (n1[0] + n2[0]) * k, 2), round(y + (n1[1] + n2[1]) * k, 2)])
+    return out
+
+
 def layout(bid):
     L = LAYOUTS[bid]
     mods = []
@@ -159,6 +173,7 @@ def layout(bid):
                      "addr": "0x%02X" % L["blocks"][chip][2], "ch": ch})
     keys = [{"label": k[0], "x": k[1], "y": k[2], "size": k[3]} for k in L.get("keys", [])]
     return {"W": L["W"], "H": L["H"], "mods": mods, "keys": keys, "colon": L.get("colon"),
+            "outline": outline(L, ns["TRIM"]), "cuts": L.get("cuts", []),
             "mw": MW, "mh": MH, "aw": AW, "ah": AH}
 
 

@@ -103,7 +103,7 @@ HEAD = [(0, 0), (29.7, 0), (29.7, 45.0), (35.2, 50.5), (55.1, 50.5),
 
 # mods: (label, x, y, channel, flipped, chip)  flipped = header at the bottom
 # blocks: (x, y, address, with_pullups)   chip centre of each PCA9546A
-# H includes the 7 mm band at the bottom for the plugs, centred at W / 2
+# H includes the band at the bottom for the plugs, centred at W / 2
 # m3: mounting holes; those under a screen are reached with the screen unplugged
 # key_labels: where the key names go; words_up: "powered by" reads upwards
 # logo: (x, y, width) on the front; words: where "powered by" goes if not below

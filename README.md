@@ -22,29 +22,45 @@ workshop stock.
 | Macro pad | 4 screens | a 12 mm key under each (PCF8574) | [macropad_4key](macropad_4key) |
 | Robot head | brows, eyes, cheeks, nose, mouth (8) | two switches, 0x70 + 0x72 | [robot_head_8](robot_head_8) |
 
-<p>
-  <img src="face3_eyes_nose/top.png" width="24%">
-  <img src="face4_eyes_nose_mouth/top.png" width="24%">
-  <img src="grid4_big_display/top.png" width="24%">
-  <img src="robot_head_8/top.png" width="24%">
-</p>
-<p>
-  <img src="banner_1x4/top.png" width="49%">
-  <img src="clock_4digit/top.png" width="49%">
-</p>
-<p>
-  <img src="dashboard_4gauge/top.png" width="49%">
-  <img src="macropad_4key/top.png" width="49%">
-</p>
+![All eight boards, front and back, same scale](assets/boards.png)
+
+## Size, weight and order settings
+
+| Board | Size (mm) | Bare board | Thickness |
+|---|---|---|---|
+| Face 3 | 59.4 x 66.4 | 3.9 g | 1.0 mm |
+| Face 4 | 59.4 x 97.2 | 4.9 g | 1.0 mm |
+| Big display | 57.5 x 64 | 4.5 g | 1.0 mm |
+| Banner | 115.1 x 34.6 | 4.4 g | 1.0 mm |
+| Clock | 122.1 x 37.2 | 5.5 g | 1.0 mm |
+| Dashboard | 59.5 x 75.4 | 5.7 g | 1.0 mm |
+| Macro pad | 119.6 x 43 | 7.3 g | better 1.2 mm: you press on it |
+| Robot head | 89.3 x 127 | 9.3 g | better 1.2 mm: long arms |
+
+Weights are calculated for FR4 at 1.0 mm, without parts or screens.
+
+Upload a board's `gerbers.zip` and set these by hand, as Gerbers do not carry
+them:
+
+| Setting | Value | Why |
+|---|---|---|
+| Layers | 2 | |
+| Thickness | 1.0 mm (or 1.2 mm, see above) | weight |
+| Solder mask | black | the look in the picture; any colour works |
+| Silkscreen | white | |
+| Surface finish | ENIG (gold) | the window frames are bare copper; HASL makes them silver |
+
+## Put one together
+
+1. Solder the chips and small parts first, then the female sockets and the
+   **one** plug that matches your host.
+2. Screw the board down: the top M3 holes end up under a screen.
+3. Plug the screens into the sockets, with a finger behind each one: the board
+   is light and bends. Never solder a screen flat on the board, the chips sit
+   underneath.
 
 The screens sit exactly where they were on the first boards (tag `TAG_V1`);
-only the board around them is smaller and lighter: 0.7 mm margins, 45 degree
-lines with rounded corners, faceted windows milled behind the screens, the chips hidden under a screen, and 1 mm thick
-(choose that when you order: Gerbers do not carry the thickness). Order black
-solder mask, white print and gold (ENIG) finish for the gold-framed windows; any
-other colour works just as well. Fit the
-screens in the female sockets (not soldered flat) and screw the board
-down before plugging them in: the top M3 holes are under a screen.
+only the board around them got smaller and lighter.
 
 ## See them animated
 
@@ -125,6 +141,15 @@ board. Routing runs on one CPU core at low priority.
 `make_schematic.py` writes a schematic for every board and links the PCB to it,
 with the same references and nets. The PCA9546A and PCF8574 symbols are in
 `symbols/`, the plug footprint in `footprints/`.
+
+## Versions
+
+| Version | How to get it |
+|---|---|
+| Current: featherweight, black and gold | `main` |
+| First boards: larger, 1.6 mm, wired and plug-in | `git switch --detach TAG_V1` |
+
+`git log` has every step in between.
 
 ---
 *powered by [workshop-diy.org](https://workshop-diy.org)*

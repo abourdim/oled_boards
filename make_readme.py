@@ -32,8 +32,9 @@ ABOUT = {
     "dash": "Four gauges, each on its own screen, with a box printed under "
             "each one to write what it shows (temperature, speed...).",
     "macro": "Four screens, each above a 12 mm key, so every key shows its "
-             "own label or icon. The keys are read over the same bus by a "
-             "PCF8574.",
+             "own label or icon (keys 2 and 3 sit 5 mm outwards to make "
+             "room for the plug). The keys are read over the same bus by "
+             "a PCF8574.",
     "robot8": "A whole robot head: eyebrows, eyes, cheeks, nose and mouth on "
               "eight screens, driven by two switch chips at 0x70 and 0x72.",
 }
@@ -190,16 +191,25 @@ Only one switch may be open at a time: write 0x00 to the other one.
 ''' if len(chips) > 1 else ''}
 ## Size and mounting
 
-{L['W'] - 2 * ns['TRIM']:g} x {L['H'] - 2 * ns['TRIM']:g} mm, 45 degree lines and rounded corners, with
-faceted windows milled behind the screens to save weight. For the look in the
-picture order **black solder mask, white print and gold (ENIG) finish**: every
-window has a frame of bare copper that comes out gold. The screens sit exactly where
-they were on the first boards (tag `TAG_V1`). **Order it {ns['THICK']:g} mm thick**: the
-fab asks, the Gerbers do not say. The chips sit **under a screen**, so fit the screens in the female sockets from the parts
-list: do not solder them flat on the board. The M3 holes at the top are
-under a screen too: screw the board down first, then plug the screens in.
-At {ns['THICK']:g} mm the board is light but bends: support it with a finger behind each
-socket when you plug a screen in, or order 1.2 mm for a stiffer one.
+**{L['W'] - 2 * ns['TRIM']:g} x {L['H'] - 2 * ns['TRIM']:g} mm**, {ns['THICK']:g} mm thick, with a window milled behind every
+screen to save weight.
+
+Set these when you order, as the Gerbers do not carry them:
+
+- **Thickness:** {"1.2 mm is the better choice for this board: it is stiffer. 1.0 mm works too" if name in ("macro", "robot8") else "1.0 mm, or 1.2 mm for a stiffer board"}.
+- **Look in the picture:** black solder mask, white silkscreen, ENIG (gold)
+  finish. The window frames are bare copper; HASL makes them silver.
+
+To mount it:
+
+- Fit the screens in the female sockets from the parts list. Never solder them
+  flat on the board: the chips sit **under a screen**.
+- Screw the board down first, then plug the screens in: the top M3 holes are
+  under a screen.
+- Hold a finger behind each socket when you plug a screen in, as the board is
+  light and bends.
+
+The screens sit exactly where they were on the first boards (tag `TAG_V1`).
 
 ## Plug it in
 
@@ -259,6 +269,7 @@ let JLCPCB assemble it.
 - Pin order of your modules: GND VCC SCL SDA (some batches swap GND/VCC).
 - Print the board 1:1 and lay a module on it: header and M2 holes must line
   up (they use typical 0.96" module sizes: 27.3 x 27.8 mm, holes 1.9 mm in).
+- Compare the pins of the chips in the schematic with their datasheets.
 - Have someone check the board before powering it.
 
 ## Files
