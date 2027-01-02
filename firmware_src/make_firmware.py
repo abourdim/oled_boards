@@ -53,12 +53,15 @@ BOARDS = {
                "Eight screens of pure drama: a message about homework, tears, anger, checking the "
                "calendar, joy (it is for next year!), a disco victory dance, dizziness and sleep. "
                "Subtitles on the mouth."),
+    "duo": ("duo_2_screens", "👀 Duo - Two Eyes", "robot-head",
+            "Two screens from one OLED socket: a pair of eyes that looks around, goes through ten "
+            "moods and now and then says something, one word per eye."),
     "hands": ("robot_hands_5", "✋ Robot with hands - Rock Paper Robot", "robot-head",
               "Waves hello, counts to ten on its fingers, plays rock-paper-scissors against itself "
               "(left hand against right hand, first to 2), gives you a high five, then falls asleep. "
               "Show your own hand when it says SHOOT! and you can play too."),
 }
-FACES = {"face3", "face4", "robot8", "hands"}
+FACES = {"face3", "face4", "robot8", "hands", "duo"}
 
 PIO_INI = """; {label} - demo firmware for ESP32-C3 (richa boards, ESP32-C3 SuperMini...)
 ;
@@ -161,6 +164,7 @@ ESPHOME_WHAT = {
     "dash": "real gauges: chip temperature, Wi-Fi signal, free memory (+ boredom)",
     "macro": "a Home Assistant control pad: each key sends an event, labels you choose",
     "robot8": "pick the mood from a phone, auto drama, a Sneeze button",
+    "duo": "pick the mood from a phone, auto drama, a Sneeze button",
     "hands": "pick the mood and what each hand shows, wave, or play against your phone",
 }
 

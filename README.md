@@ -6,7 +6,7 @@
 
 **powered by [workshop-diy.org](https://workshop-diy.org)**
 
-Nine PCBs that carry several 0.96" 128x64 SSD1306 I2C OLED modules. All
+Ten PCBs that carry several 0.96" 128x64 SSD1306 I2C OLED modules. All
 modules keep their address 0x3C and share **one** I2C bus (4 wires): an NXP
 PCA9546A I2C switch connects one screen at a time. Every part comes from the
 workshop stock.
@@ -22,20 +22,22 @@ workshop stock.
 | Macro pad | 4 screens | a 12 mm key under each (PCF8574) | [macropad_4key](macropad_4key) |
 | Robot head | brows, eyes, cheeks, nose, mouth (8) | two switches, 0x70 + 0x72 | [robot_head_8](robot_head_8) |
 | Robot with hands | eyes, mouth, two hands (5) | two switches, 0x70 + 0x72 | [robot_hands_5](robot_hands_5) |
+| Duo | 2 side by side | one plug: turns any 4-pin OLED socket into two screens | [duo_2_screens](duo_2_screens) |
 
 ![Eight boards, front and back, same scale](assets/boards.png)
 
 ## The base board: ESP32-C3 + LiPo
 
 [base_c3_lipo](base_c3_lipo) is a stand for any of these boards: ESP32-C3
-SuperMini, LiPo with charger and protection (IP5306-I2C), JST and screw
-terminals, two keys.
+SuperMini, LiPo on top or 18650 underneath, with charger and protection
+(IP5306-I2C), JST and screw terminals, two keys.
 
 ![Base board](base_c3_lipo/top.png)
 
-The newest screen board, the robot with hands:
+The newest screen boards, the robot with hands and the duo:
 
 ![Robot with hands](robot_hands_5/top.png)
+![Duo](duo_2_screens/top.png)
 
 ## Size, weight and order settings
 
@@ -50,6 +52,7 @@ The newest screen board, the robot with hands:
 | Macro pad | 119.6 x 43 | 7.3 g | better 1.2 mm: you press on it |
 | Robot head | 89.3 x 127 | 9.3 g | better 1.2 mm: long arms |
 | Robot with hands | 105.8 x 65.4 | 6.6 g | better 1.2 mm: wide arms |
+| Duo | 59.4 x 34.6 | 2.7 g | 1.0 mm |
 
 Weights are calculated for FR4 at 1.0 mm, without parts or screens.
 
@@ -80,7 +83,7 @@ only the board around them got smaller and lighter.
 
 **[Open the live simulator](https://abourdim.github.io/oled_boards/animation/)**
 ([`animation/index.html`](animation/index.html)) shows eight of the boards
-running (the robot with hands has its own replay, see Firmware below).
+running (the robot with hands and the duo have their own replay, see Firmware below).
 Pick a board and a demo: robot expressions, starfield and Pong on the 2x2
 display, scrolling text on the banner, a working clock with clickable buttons,
 live gauges, a macro pad with clickable keys. Every screen redraws only as fast
@@ -138,6 +141,7 @@ with chapters, the serial monitor, the ESPHome controls and the build size.
 | Macro pad | Whack-a-Bot: reaction game with a saved high score, reaction board | [features.html](https://abourdim.github.io/oled_boards/macropad_4key/firmware/features.html) |
 | Robot head | Drama Robot: 8 screens of emotions with subtitles | [features.html](https://abourdim.github.io/oled_boards/robot_head_8/firmware/features.html) |
 | Robot with hands | Rock Paper Robot: waves, counts on its fingers, rock-paper-scissors, high five | [features.html](https://abourdim.github.io/oled_boards/robot_hands_5/firmware/features.html) |
+| Duo | Two Eyes: ten moods, and a word per eye | [features.html](https://abourdim.github.io/oled_boards/duo_2_screens/firmware/features.html) |
 
 The board folders are generated from `firmware_src/` (shared library, demos,
 ESPHome configs, `launch.sh`): edit there, then run

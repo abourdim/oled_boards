@@ -9,15 +9,16 @@
 ![top](top.png)
 
 A stand, a brain and a battery for every OLED board: an ESP32-C3 SuperMini, a
-LiPo under the board with its charger, and two sockets the OLED boards stand in.
-**90 x 66 mm**, 1.6 mm thick. Not built yet: read "Check before ordering".
+LiPo on top with its charger (or an 18650 underneath), and two sockets the OLED
+boards stand in. Parts of the same function sit together in a printed, named
+outline. **100 x 77 mm**, 1.6 mm thick. Not built yet: read "Check before ordering".
 
 ## What is on it
 
 | | |
 |---|---|
 | Brain | ESP32-C3 SuperMini on two 1x8 female headers |
-| Battery | 1-cell LiPo, **2000 mAh or more**, on a JST PH plug (J2) **or** the Phoenix screw terminal (J3) |
+| Battery, **one** of | a 1-cell LiPo, **2000 mAh or more**, on the JST PH plug (J2) or the Phoenix screw terminal (J3); or an 18650 in the holder under the board (BT1) |
 | Charger | IP5306-I2C, up to 2 A from its own USB-C port; the board works while it charges |
 | 5 V | IP5306 boost, through the ON / OFF slide switch (about 4.7 V after the diode) |
 | 3.3 V | AP2112K, 600 mA, for the screens |
@@ -39,13 +40,18 @@ front, over the A and B keys.
 - **Check + and - before you plug it in.** JST PH batteries are sold with both
   polarities. Here + is on the right, as printed. The board survives a reversed
   battery, but it will not work.
-- **Use one** of J2 and J3, never both: two batteries would be joined.
+- **One battery only:** J2, J3 and the 18650 holder are joined. Two batteries
+  at once would push current into each other, which can start a fire.
 - **2000 mAh or more.** The chip charges at up to 2 A by itself. The firmware
   lowers that to 1 A once it runs, but not while the switch is OFF. A small
   battery charged at 2 A can overheat.
-- It goes under the board, in the printed frame (34 x 52 mm at most), on foam
-  tape with a strap through the two slots. Use standoffs at least 3 mm taller
-  than the battery. No pin comes through in that area.
+- The LiPo goes on top, in the printed frame (34 x 52 mm at most, 10 mm thick),
+  on foam tape with a strap through the two slots. An OLED board's lowest screen
+  should clear a 10 mm battery: try it with yours before you fix it down.
+- **18650 instead:** solder one holder under the board, MYOUNG BH-18650-A1AJ006
+  (C5290175, flat tabs in the long slots) **or** BH-18650-A1BJ033 (C49215505,
+  round pins). The two footprints overlap, so either fits. Use standoffs of 20 mm
+  or more, and the + and - printed next to the holder.
 - Do not leave it charging alone the first times.
 
 ## Turning it on
@@ -114,6 +120,7 @@ cd firmware && pio run -t upload && pio device monitor
 | C3, C4, C5, C6, C11 | 22uF | C29277 |  |
 | J2 | LiPo | C173752 | JST PH 2.0 mm, + is pin 1: check your battery's plug |
 | J3 | LiPo | C5188442 | screw terminal, same as J2: use one of them |
+| BT1 | 18650 | C5290175 | under the board: BH-18650-A1AJ006 or BH-18650-A1BJ033 (C49215505), instead of the LiPo |
 | Q1, Q3 | AO3401A | C347476 | blocks a battery plugged in backwards; load switch |
 | Q2 | FS8205A | C16052 |  |
 | U3 | DW01A | C351410 | over-charge, over-discharge and short-circuit protection |

@@ -14,6 +14,7 @@ Boards (LAYOUTS below):
     dash     4 gauges, 2x2 spaced, a write-on label box under each
     macro    4 screens, a 12 mm key under each (PCF8574 at 0x20)
     robot8   brows, eyes, cheeks, nose, mouth: 8 screens, switches 0x70 + 0x72
+    duo      two screens side by side, one plug: turns one OLED socket into two
     hands    robot with hands: eyes, mouth, two hands, switches 0x70 + 0x72
 
 Every board stands upright like the VL53L0X riser, on right-angle male headers
@@ -221,6 +222,14 @@ LAYOUTS = {
         m3=[m3(1.2, 1.2), m3(61.8, 1.2, True)],
         outline=HEAD, logo=(45.15, 55.0, 14.0),
         back=(31.5, 62.8)),
+    "duo": dict(
+        folder="duo_2_screens", W=FACE_W, H=35.6, shift=(6.3, 2.8),
+        title="OLED DUO  1 socket, 2 screens", one_plug=True,
+        mods=[("LEFT", *EYE_L, 1, False, 0), ("RIGHT", *EYE_R, 0, False, 0)],
+        blocks=[(*under(*EYE_R), 0x70, True)],
+        m3=[m3(*EYE_L), m3(*EYE_R, True)],
+        outline=cut(FACE_W, 35.6, 5.0),
+        logo=(15.2, 31.9, 9.0), words=(45.0, 31.7), back=EYE_R),
     "hands": dict(
         folder="robot_hands_5", W=106.8, H=66.4, shift=(6.3, 2.8),
         title="OLED ROBOT WITH HANDS  5 screens",
@@ -667,9 +676,11 @@ for chip, (ux, uy, addr, pullups) in enumerate(L["blocks"]):
 # front (screen side) resting on the host socket, pins pointing down past the
 # edge. Order read left to right seen from the front.
 py = H - 3.54
-for ref, xc, order, tag in [
-        ("P1", W / 2 - 6.35, ["GND", "VCC", "SCL", "SDA"], "OLED"),
-        ("P2", W / 2 + 6.35, ["VCC", "GND", "SCL", "SDA"], "SENS")]:
+PLUGS = [("P1", W / 2 - 6.35, ["GND", "VCC", "SCL", "SDA"], "OLED"),
+         ("P2", W / 2 + 6.35, ["VCC", "GND", "SCL", "SDA"], "SENS")]
+if L.get("one_plug"):
+    PLUGS = [("P1", W / 2, ["GND", "VCC", "SCL", "SDA"], "OLED")]
+for ref, xc, order, tag in PLUGS:
     j = place("Connector_PinHeader_2.54mm",
               "PinHeader_1x04_P2.54mm_Horizontal", ref, f"PLUG {tag}",
               xc, py, rot=270, hide_ref=True,      # pin 1 lands right
@@ -694,9 +705,9 @@ for ref, xc, order, tag in [
     if L.get("tags_above"):
         text(tag, xc, py - 3.6, 0.8, bold=True)
     else:
-        text(tag, W / 2 + (-12.3 if xc < W / 2 else 12.3), py, 0.8,
+        text(tag, xc + (-5.95 if tag == "OLED" else 5.95), py, 0.8,
              bold=True, angle=90)
-text("plug ONE in, screens out", W / 2, H - 1.5, 0.8, layer=pcbnew.B_SilkS)
+text("screens out" if L.get("one_plug") else "plug ONE in, screens out", W / 2, H - 1.5, 0.8, layer=pcbnew.B_SilkS)
 
 # ---- Keys on a PCF8574 (0x20) ------------------------------------------------
 if L.get("keys"):

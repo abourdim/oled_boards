@@ -252,8 +252,11 @@ if mode == "sch":
              (0, -20.3))
 
     big = len(L["mods"]) > 4
-    text("I2C input: use P1 or P2, same bus", 25, 27, 1.8, True)
+    text("I2C input" if L.get("one_plug") else
+         "I2C input: use P1 or P2, same bus", 25, 27, 1.8, True)
     for ref, y in (("P1", 40), ("P2", 62)):
+        if ref not in parts:
+            continue
         part(ref, "Connector_Generic", "Conn_01x04", 48, y, CONN,
              (3.2, -1.0), (3.2, 1.6))
     text("I2C switches: write 1 << channel", 88, 27, 1.8, True)

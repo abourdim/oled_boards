@@ -37,13 +37,14 @@ DIR = os.path.join(HERE, FOLDER)
 BASE = os.path.join(DIR, "oled_" + NAME)
 PCB, SCH = BASE + ".kicad_pcb", BASE + ".kicad_sch"
 TITLE = "OLED BASE  ESP32-C3 + LiPo"
-W, H, CX = 90.0, 66.0, 45.0
+W, H, CX = 100.0, 77.0, 50.0
+BX = 4.0                        # the power blocks at the back sit this far right
 OX, OY = 100.0, 100.0
 THICK = 1.6
-SOCKET_Y = 27.0                 # row of the two sockets the OLED boards stand in
-BATTERY = (18.5, 30.5, 71.5, 64.5)      # under the board: no through-hole here
-OUTLINE = [(5, 0), (W - 5, 0), (W, 5), (W, H - 7), (W - 7, H), (7, H),
-           (0, H - 7), (0, 5)]
+SOCKET_Y = 28.6                 # row of the two sockets the OLED boards stand in
+BATTERY = (23.5, 32.8, 76.5, 66.8)      # on top of the board, strapped down
+OUTLINE = [(5, 0), (W - 5, 0), (W, 5), (W, H - 6), (W - 6, H), (6, H),
+           (0, H - 6), (0, 5)]
 
 # ---- symbols drawn as boxes: (number, name, type), left then right ----------
 BOXES = {
@@ -104,12 +105,13 @@ C_LCSC = {"100nF": "C314285", "1uF": "C344178", "10uF": "C386085",
           "22uF": "C29277"}
 
 PARTS = {}
+SHIFT = 0.0
 
 
 def part(ref, value, fp, x, y, rot, nets, sym, at, lcsc="", note=""):
     """nets: pad -> net (None = not connected). at: place in the schematic."""
     assert ref not in PARTS, ref
-    PARTS[ref] = dict(value=value, fp=fp, x=x, y=y, rot=rot, nets=nets,
+    PARTS[ref] = dict(value=value, fp=fp, x=x + SHIFT, y=y, rot=rot, nets=nets,
                       sym=sym, at=at, lcsc=lcsc, note=note)
 
 
@@ -132,6 +134,7 @@ def conn(ref, value, fp, x, y, rot, nets, at, lcsc, note=""):
          ("Connector_Generic", f"Conn_01x{len(nets):02d}"), at, lcsc, note)
 
 
+SHIFT = BX
 # ---- charging input ----------------------------------------------------------
 part("J1", "USB-C CHARGE", ("oled_boards", "USB_C_TYPE-C-31-M-17_Edge"), 13.0, 3.445, 180,
      {"A9": "VBUS", "B9": "VBUS", "A12": "GND", "B12": "GND", "S1": "GND",
@@ -153,7 +156,7 @@ part("L1", "1uH", ("Inductor_SMD", "L_Taiyo-Yuden_NR-60xx"), 23.4, 15.9, 0,
      {"1": "LX", "2": "VBAT"}, ("Device", "L"), (215, 50), "C135299",
      "SMNR6045-1R0M, 9.85 A saturation")
 res("R4", "10k", 18.2, 21.6, 0, "KEY_R", "KEY", (230, 50))
-part("SW2", "KEY", ("oled_boards", "SW_EVQP7C_Edge"), 58.6, 2.0, 180,
+part("SW2", "KEY", ("oled_boards", "SW_EVQP7C_Edge"), 58.4, 2.0, 180,
      {"1": "KEY", "2": "GND"}, ("Switch", "SW_Push"), (255, 50), "C388883",
      "short press wakes the boost, double or long press stops it")
 res("R5", "2k4", 8.8, 22.4, 0, "3V3", "IP_SCL", (285, 50))
@@ -166,6 +169,10 @@ conn("J2", "LiPo", PH2, 32.6, 6.8, 180, ["BAT_RAW", "BAT_N"], (40, 120),
      "C173752", "JST PH 2.0 mm, + is pin 1: check your battery's plug")
 conn("J3", "LiPo", (MPT, "Phoenix_MPT-0.5-2_Edge"), 40.3, 3.6, 180, ["BAT_RAW", "BAT_N"],
      (40, 140), "C5188442", "screw terminal, same as J2: use one of them")
+part("BT1", "18650", ("oled_boards", "BatteryHolder_18650_2in1"), CX - BX, 54.0,
+     "back", {"1": "BAT_RAW", "2": "BAT_N"}, ("Device", "Battery_Cell"), (60, 130),
+     "C5290175", "under the board: BH-18650-A1AJ006 or BH-18650-A1BJ033 "
+     "(C49215505), instead of the LiPo")
 box("Q1", "AO3401A", ("Package_TO_SOT_SMD", "SOT-23"), 30.4, 12.9, 90,
     {"1": "BAT_N", "2": "VBAT", "3": "BAT_RAW"}, (80, 125), "C347476",
     "blocks a battery plugged in backwards")
@@ -188,33 +195,34 @@ res("R10", "100k", 36.4, 21.6, 90, "VBAT", "BAT_SENSE", (325, 125),
 res("R11", "100k", 38.6, 21.6, 270, "BAT_SENSE", "GND", (340, 125))
 cap("C10", "100nF", 40.8, 21.6, 90, "BAT_SENSE", (355, 125))
 # ---- ON / OFF and the rails ----------------------------------------------------
-part("SW1", "ON/OFF", ("oled_boards", "SK12D07VG4_Edge"), 48.9, 2.2, 180,
+part("SW1", "ON/OFF", ("oled_boards", "SK12D07VG4_Edge"), 50.0, 2.2, 180,
      {"COM": "GND", "1": "SW_ON", "2": None}, ("oled_boards", "SK12D07VG4"),
      (45, 190), "C393937", "slide switch")
-box("Q3", "AO3401A", ("Package_TO_SOT_SMD", "SOT-23"), 46.6, 10.8, 180,
+box("Q3", "AO3401A", ("Package_TO_SOT_SMD", "SOT-23"), 47.6, 10.8, 180,
     {"1": "SW_ON", "2": "VBOOST", "3": "VSW"}, (90, 190), "C347476",
     "load switch")
-res("R12", "100k", 50.4, 9.6, 90, "SW_ON", "VBOOST", (120, 190))
-part("D1", "SK34", ("Diode_SMD", "D_SMA"), 47.2, 15.0, 180,
+res("R12", "100k", 51.2, 9.6, 90, "SW_ON", "VBOOST", (120, 190))
+part("D1", "SK34", ("Diode_SMD", "D_SMA"), 48.4, 15.0, 180,
      {"1": "5V", "2": "VSW"}, ("Device", "D_Schottky"), (140, 190), "C174040",
      "keeps the SuperMini's USB out of the boost")
-cap("C11", "22uF", 46.0, 19.0, 0, "5V", (160, 190))
-box("U4", "AP2112K-3.3", ("Package_TO_SOT_SMD", "SOT-23-5"), 54.0, 14.0, 0,
+cap("C11", "22uF", 47.0, 19.0, 0, "5V", (160, 190))
+box("U4", "AP2112K-3.3", ("Package_TO_SOT_SMD", "SOT-23-5"), 55.0, 14.0, 0,
     {"1": "5V", "2": "GND", "3": "5V", "4": None, "5": "3V3"}, (195, 190),
     "C51118", "3.3 V, 600 mA")
-cap("C12", "10uF", 51.4, 19.0, 0, "5V", (230, 190))
-cap("C13", "10uF", 56.4, 19.0, 180, "3V3", (245, 190))
-cap("C14", "100nF", 58.0, 9.6, 90, "3V3", (260, 190))
+cap("C12", "10uF", 51.6, 19.0, 0, "5V", (230, 190))
+cap("C13", "10uF", 56.6, 19.0, 180, "3V3", (245, 190))
+cap("C14", "100nF", 58.4, 9.9, 90, "3V3", (260, 190))
+SHIFT = 0.0
 # ---- SuperMini -----------------------------------------------------------------
 part("U1", "ESP32-C3_SuperMini", ("oled_boards", "ESP32-C3_SuperMini"),
-     77.2, 13.4, 270,
+     W - 12.8, 13.4, 270,
      {"5V": "5V", "G": "GND", "3.3": "3V3", "0": "BAT_SENSE", "1": "KEY_A",
       "2": None, "3": "KEY_B", "4": "IO4", "5": None, "6": "IP_SDA",
       "7": "IP_SCL", "8": "SDA", "9": "SCL", "10": "IO10", "20": "RX",
       "21": "TX"}, ("oled_boards", "ESP32-C3_SuperMini"), (330, 195), "",
      "on two 1x8 female headers (C429957)")
-res("R13", "4k7", 61.2, 9.6, 90, "SDA", "3V3", (285, 190))
-res("R14", "4k7", 61.2, 19.6, 270, "SCL", "3V3", (300, 190))
+res("R13", "4k7", CX + 20, 28.6, 90, "SDA", "3V3", (285, 190))
+res("R14", "4k7", CX + 22.4, 28.6, 90, "SCL", "3V3", (300, 190))
 # ---- screens: both plugs of an OLED board can be fitted for a firmer stand ----
 conn("J4", "OLED", SOCK, CX - 6.35, SOCKET_Y, 90,
      ["GND", "VCC_", "SCL", "SDA"], (40, 250), "C2718488",
@@ -226,32 +234,32 @@ for r in ("J4", "J5"):
     PARTS[r]["nets"] = {k: "3V3" if v == "VCC_" else v
                         for k, v in PARTS[r]["nets"].items()}
 # ---- outputs and ports -----------------------------------------------------------
-conn("J6", "POWER OUT", (MPT, "Phoenix_MPT-0.5-3_Edge"), 3.6, 36.0, 270,
+conn("J6", "POWER OUT", (MPT, "Phoenix_MPT-0.5-3_Edge"), 3.6, 37.0, 270,
      ["5V", "GND", "3V3"], (85, 250), "C557686", "screw terminal")
-conn("J7", "PORT 3V3", PH3, W - 6.8, 40.0, 90, ["GND", "3V3", "IO4"],
+conn("J7", "PORT 3V3", PH3, W - 6.8, 42.0, 90, ["GND", "3V3", "IO4"],
      (130, 250), "C157929", "JST PH: sensor, GPIO4")
-conn("J8", "PORT 5V", PH3, W - 6.8, 51.5, 90, ["GND", "5V", "IO10"],
+conn("J8", "PORT 5V", PH3, W - 6.8, 53.5, 90, ["GND", "5V", "IO10"],
      (130, 272), "C157929", "JST PH: servo or LED strip, GPIO10")
 conn("J9", "UART", ("Connector_PinHeader_2.54mm",
-                    "PinHeader_1x04_P2.54mm_Vertical"), 4.0, 48.0, 0,
+                    "PinHeader_1x04_P2.54mm_Vertical"), 4.0, 51.0, 0,
      ["GND", "3V3", "RX", "TX"], (175, 250), "C2337", "GPIO20 / GPIO21")
-for ref, lab, x, n, sx in (("SW3", "A", 27.0, "KEY_A", 220),
-                           ("SW4", "B", 63.0, "KEY_B", 250)):
-    part(ref, lab, TACT, x, 46.0, 0, {"1": n, "2": "GND"},
+for ref, lab, x, n, sx in (("SW3", "A", 20.0, "KEY_A", 220),
+                           ("SW4", "B", 80.0, "KEY_B", 250)):
+    part(ref, lab, TACT, x, 72.0, 0, {"1": n, "2": "GND"},
          ("Switch", "SW_Push"), (sx, 250), "C412375", "pressed = 0")
-res("R15", "1k", 27.0, 57.5, 0, "VBUS", "LED1", (275, 245))
-part("D2", "USB", ("LED_SMD", "LED_0805_2012Metric"), 31.0, 57.5, 180,
+res("R15", "1k", 32.2, 73.6, 0, "VBUS", "LED1", (275, 245))
+part("D2", "USB", ("LED_SMD", "LED_0805_2012Metric"), 36.0, 73.6, 180,
      {"1": "GND", "2": "LED1"}, ("Device", "LED"), (297, 245), "C7496834",
      "red: charging cable in")
-res("R16", "1k", 63.0, 57.5, 180, "3V3", "LED2", (325, 245))
-part("D3", "ON", ("LED_SMD", "LED_0805_2012Metric"), 59.0, 57.5, 0,
+res("R16", "1k", 67.8, 73.6, 180, "3V3", "LED2", (325, 245))
+part("D3", "ON", ("LED_SMD", "LED_0805_2012Metric"), 64.0, 73.6, 0,
      {"1": "GND", "2": "LED2"}, ("Device", "LED"), (347, 245), "C7496832",
      "green: the 3.3 V rail is on")
 
 POWER = ["VBUS", "VBAT", "VBOOST", "VSW", "5V", "LX", "BAT_RAW", "BAT_N",
          "PROT_D"]
-HOLES = [(4.8, 28.4), (W - 4.8, 28.4), (8.0, H - 5.0), (W - 8.0, H - 5.0)]
-SLOTS = [(14.2, 40.0, 16.8, 55.0), (73.2, 40.0, 75.8, 55.0)]
+HOLES = [(4.8, 28.6), (W - 4.8, 28.6), (7.0, H - 6.0), (W - 7.0, H - 6.0)]
+SLOTS = [(19.3, 42.0, 21.7, 57.0), (78.3, 42.0, 80.7, 57.0)]
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 
 # ---- helpers shared with the other boards ------------------------------------------
@@ -381,6 +389,7 @@ COPPER = [
     ("BAT_N", "F", box_pts(40.3, 9.0, 43.4, 12.3)),
     ("GND", "F", box_pts(33.65, 10.3, 36.2, 12.4)),
 ]
+COPPER = [(n, l_, [(x + BX, y) for x, y in pts]) for n, l_, pts in COPPER]
 # laid before routing, so that the router goes round them
 FIRST = [("BAT_N", "B", 1.5, [(30.6, 6.8), (30.6, 9.0), (42.7, 9.0), (42.7, 11.5)]),
          ("BAT_N", "B", 1.5, [(37.76, 3.6), (37.76, 9.0)]),
@@ -388,6 +397,16 @@ FIRST = [("BAT_N", "B", 1.5, [(30.6, 6.8), (30.6, 9.0), (42.7, 9.0), (42.7, 11.5
          ("BAT_N", "F", 0.9, [(42.7, 11.6), (41.1, 11.6)])]
 FIRST_VIAS = [("BAT_N", 42.7, 9.5), ("BAT_N", 42.7, 10.5), ("BAT_N", 42.7, 11.5),
               ("GND", 34.1, 10.7), ("GND", 34.1, 11.5), ("GND", 34.1, 12.3)]
+FIRST = [(n, l_, w_, [(x + BX, y) for x, y in pts]) for n, l_, w_, pts in FIRST]
+FIRST_VIAS = [(n, x + BX, y) for n, x, y in FIRST_VIAS]
+# to the 18650 holder: + on the left, - on the right, seen from the front
+FIRST += [("BAT_N", "B", 1.5, [(46.7, 11.5), (46.7, 22.0), (CX, 25.3), (CX, 34.0),
+                               (56.0, 40.0), (84.0, 40.0), (86.0, 42.0),
+                               (86.0, 49.5)]),
+          ("BAT_RAW", "B", 1.5, [(36.5, 11.4), (36.5, 24.0), (20.5, 40.0),
+                                 (16.0, 40.0), (14.0, 42.0), (14.0, 49.5)])]
+FIRST += [("BAT_RAW", "F", 1.4, [(36.6, 6.8), (36.6, 11.4)])]
+FIRST_VIAS += [("BAT_RAW", 36.7, 10.4), ("BAT_RAW", 36.7, 11.3)]
 
 if mode == "finish":
     board = pcbnew.LoadBoard(PCB)
@@ -511,7 +530,16 @@ if mode == "build":
         fp.Value().SetVisible(False)
         board.Add(fp)
         fp.SetPosition(pt(p["x"], p["y"]))
-        if p["rot"]:
+        if p["rot"] == "back":
+            fp.SetOrientationDegrees(180)       # so that flipping leaves + left
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            at_ = sorted((round(pcbnew.ToMM(q_.GetPosition().x) - OX, 2),
+                          round(pcbnew.ToMM(q_.GetPosition().y) - OY, 2),
+                          q_.GetNumber()) for q_ in fp.Pads())
+            print("holder pads", at_)
+            assert at_ == [(14.0, 49.5, "1"), (15.0, 54.0, "1"),
+                           (85.0, 54.0, "2"), (86.0, 49.5, "2")], at_
+        elif p["rot"]:
             fp.SetOrientationDegrees(p["rot"])
         for pad in fp.Pads():
             n = p["nets"].get(pad.GetNumber())
@@ -529,7 +557,7 @@ if mode == "build":
         r = fp.Reference()
         r.SetTextSize(pcbnew.VECTOR2I(mm(.8), mm(.8)))
         r.SetTextThickness(mm(.12))
-        if ref[0] in "JUS" and ref not in ("U2", "U3", "U4") or ref in "D2 D3":
+        if ref == "BT1" or ref[0] in "JUS" and ref not in ("U2", "U3", "U4") or ref in "D2 D3":
             r.SetVisible(False)
         fp.SetField("LCSC", p["lcsc"])
         fp.GetFieldByName("LCSC").SetVisible(False)
@@ -548,9 +576,15 @@ if mode == "build":
         busy.append(rect_of(fp.GetBoundingBox(False), -.1)
                     if not fp.GetReference().startswith("H") and
                     fp.GetReference() != "U1" else [0, 0, 0, 0])
-    for fp in board.GetFootprints():
+    for fp in sorted(board.GetFootprints(),
+                     key=lambda f: f.GetReference() not in REFS):
         r = fp.Reference()
         if not r.IsVisible():
+            continue
+        if fp.GetReference() in REFS:
+            r.SetTextAngleDegrees(0)
+            r.SetPosition(pt(*REFS[fp.GetReference()]))
+            busy.append(rect_of(r.GetBoundingBox(), -.05))
             continue
         c = rect_of(fp.GetBoundingBox(False))
         cx, cy = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2
@@ -583,7 +617,7 @@ if mode == "build":
     ls.AddLayer(pcbnew.B_Cu)
     z.SetLayerSet(ls)
     z.Outline().NewOutline()
-    for x, y in box_pts(63.6, 8.0, 68.2, 18.8):
+    for x, y in box_pts(W - 26.4, 8.0, W - 21.8, 18.8):
         z.Outline().Append(mm(OX + x), mm(OY + y))
     board.Add(z)
     add_first(board)

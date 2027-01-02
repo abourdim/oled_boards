@@ -15,7 +15,7 @@ FW = fw["BOARDS"]
 ANIM = {"face3": "face-3", "face4": "face-4", "grid4": "big-display", "banner": "banner",
         "clock": "clock", "dash": "dashboard", "macro": "macro-pad", "robot8": "robot-head"}
 
-NEW = {"hands"}                # made after TAG_V1, not in the simulator yet
+NEW = {"hands", "duo"}                # made after TAG_V1, not in the simulator yet
 
 ABOUT = {
     "face3": "Two eyes and a nose: a robot face from three screens.",
@@ -39,6 +39,9 @@ ABOUT = {
              "a PCF8574.",
     "robot8": "A whole robot head: eyebrows, eyes, cheeks, nose and mouth on "
               "eight screens, driven by two switch chips at 0x70 and 0x72.",
+    "duo": "Turns any 4-pin OLED socket into two screens side by side: plug it "
+           "in where the single OLED was. Same channels as the older "
+           "dual_oled_riser, so its code still works.",
     "hands": "A robot with two eyes, a mouth and a screen in each hand: it can "
              "wave, count or play rock-paper-scissors. The face is on one "
              "switch chip (0x70), the hands are on the other (0x72).",
@@ -172,6 +175,33 @@ for name, L in LAYOUTS.items():
     sim = "" if name in NEW else (
         "**See it animated:** [live simulator](https://abourdim.github.io/"
         f"oled_boards/animation/#{ANIM[name]}).")
+    two = f"""No wires: the board stands upright like the VL53L0X riser. Two **right-angle
+male headers** (1x4, C91552) sit at the middle of the bottom edge, on the front
+with the screens. Their pins point down into a **straight 4-pin female socket**
+on the host, and the plastic body rests on the socket top.
+
+| Plug | Left to right, seen from the screens | Plugs into |
+|---|---|---|
+| P1 OLED | GND VCC SCL SDA | a straight OLED socket: richa ESP32-C3 boards, micro:bit robot |
+| P2 SENS | VCC GND SCL SDA | the VL53L0X riser socket: richa "VL53L0X raised", micro:bit robot J23 (VIN end; its last 2 pins stay empty) |
+
+- Fit **one** plug only, the one that matches your socket, and check the
+  order against the host's silkscreen before powering.
+"""
+    one = """No wires: the board stands upright in the socket of a single OLED. One
+**right-angle male header** (1x4, C91552) sits at the middle of the bottom edge,
+on the front with the screens, its pins pointing down.
+
+| Plug | Left to right, seen from the screens |
+|---|---|
+| P1 OLED | GND VCC SCL SDA |
+
+- Check the order against the host's silkscreen before powering. Some hosts have
+  VCC GND first: do not plug it in there.
+- **Your old one-screen program shows nothing at first:** the switch starts with
+  both screens off. Write 0x01 (right) or 0x02 (left) to 0x70 before drawing.
+"""
+    plug = one if L.get("one_plug") else two
     firm = f"""## Firmware: {FW[name][1]}
 
 {FW[name][3]}
@@ -240,19 +270,7 @@ To mount it:
 
 ## Plug it in
 
-No wires: the board stands upright like the VL53L0X riser. Two **right-angle
-male headers** (1x4, C91552) sit at the middle of the bottom edge, on the front
-with the screens. Their pins point down into a **straight 4-pin female socket**
-on the host, and the plastic body rests on the socket top.
-
-| Plug | Left to right, seen from the screens | Plugs into |
-|---|---|---|
-| P1 OLED | GND VCC SCL SDA | a straight OLED socket: richa ESP32-C3 boards, micro:bit robot |
-| P2 SENS | VCC GND SCL SDA | the VL53L0X riser socket: richa "VL53L0X raised", micro:bit robot J23 (VIN end; its last 2 pins stay empty) |
-
-- Fit **one** plug only, the one that matches your socket, and check the
-  order against the host's silkscreen before powering.
-- The pins are numbered from the right (pin 1 = SDA): a right-angle header
+{plug}- The pins are numbered from the right (pin 1 = SDA): a right-angle header
   on the front can only point down that way. The nets follow the order above.
 - A {"wide" if L["W"] > L["H"] else "tall"} board is a lever on 4 pins: screw or tie it to the
   chassis through the M3 holes.

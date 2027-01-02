@@ -39,6 +39,9 @@ def log_chapter(bid, text, prev):
     if bid == "face3":
         m = re.match(r"^\[\s*[\d.]+ s\] (.*)", text)
         return m.group(1) if m and not text.endswith("fly...") else None
+    if bid == "duo":
+        m = re.match(r"^\[(\w+)\]$", text)
+        return m.group(1).capitalize() if m else None
     if bid in ("robot8", "hands"):
         m = re.match(r"^\[(\w+)\] (.*)", text)
         return f"{m.group(1).capitalize()}: {m.group(2)}" if m else None
@@ -59,7 +62,7 @@ SCRIPTS = {"macro": ["macro", "macro_board"]}
 BUILD = {"face3": (15460, 335703), "face4": (15468, 336799), "robot8": (15468, 339175),
          "grid4": (33972, 336601), "banner": (15724, 332135), "clock": (20688, 407249),
          "dash": (15708, 336357), "macro": (15452, 340011),
-         "hands": (15596, 340643)}
+         "hands": (15596, 340643), "duo": (15460, 333221)}
 
 NOTES = {"clock": "With Wi-Fi time (include/secrets.h): RAM 40,020 bytes (12.2 %), flash 1,051,039 bytes (80.2 %).",
          "grid4": "The extra RAM is the 256x128 picture the four screens share."}
@@ -72,6 +75,8 @@ ESPHOME = {
               ("text", "Say", "type a sentence: it scrolls over the mouth while it talks")],
     "robot8": [("select", "Mood", "10 moods on 8 screens"), ("switch", "Auto drama", "a random mood every 5 s"),
                ("button", "Sneeze", "surprised, dizzy, happy")],
+    "duo": [("select", "Mood", "10 moods"), ("switch", "Auto drama", "a random mood every 5 s"),
+            ("button", "Sneeze", "surprised, dizzy, happy")],
     "hands": [("select", "Mood", "10 moods"), ("select", "Left hand / Right hand", "rock, paper, scissors, 1 to 5, thumbs up"),
               ("button", "Wave", "both hands wave for 3 s"),
               ("button", "Play rock / paper / scissors", "you against the robot's right hand"),

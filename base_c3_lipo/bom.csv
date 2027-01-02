@@ -16,6 +16,7 @@ C4,22uF,C_0805_2012Metric,C29277,
 C5,22uF,C_0805_2012Metric,C29277,
 J2,LiPo,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,C173752,"JST PH 2.0 mm, + is pin 1: check your battery's plug"
 J3,LiPo,Phoenix_MPT-0.5-2_Edge,C5188442,"screw terminal, same as J2: use one of them"
+BT1,18650,BatteryHolder_18650_2in1,C5290175,"under the board: BH-18650-A1AJ006 or BH-18650-A1BJ033 (C49215505), instead of the LiPo"
 Q1,AO3401A,SOT-23,C347476,blocks a battery plugged in backwards
 C6,22uF,C_0805_2012Metric,C29277,
 C7,10uF,C_0805_2012Metric,C386085,

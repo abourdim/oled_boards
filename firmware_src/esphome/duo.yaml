@@ -1,0 +1,26 @@
+# DUO - "Two Eyes" (ESPHome): a pair of eyes with moods.
+substitutions:
+  name: oled-duo
+  friendly_name: OLED Duo
+
+packages:
+  base: !include common/base.yaml
+  face: !include common/face_controls.yaml
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch1
+    address: 0x3C
+    id: left_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), false, true);
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    i2c_id: ch0
+    address: 0x3C
+    id: right_eye
+    update_interval: 60ms
+    lambda: |-
+      G g(it); drawEye(g, face(), true, true);
