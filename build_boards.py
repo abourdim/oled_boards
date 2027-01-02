@@ -92,6 +92,19 @@ def tab(w, edge, bottom, x1, x2):
             (x1 + c, bottom), (x1 - c, edge), (0, edge)]
 
 
+NECK = 20.0                             # the duo's plug: this far below the screens
+
+
+def neck(w, edge, bottom, half):
+    """Board that ends at edge, on a neck 2 x half wide with the plug at its
+    foot, to stand clear of the parts around the socket."""
+    m = w / 2
+    return [(0, 0), (w, 0), (w, edge), (m + half + 5, edge), (m + half, edge + 5),
+            (m + half, bottom - 2), (m + half - 2, bottom), (m - half + 2, bottom),
+            (m - half, bottom - 2), (m - half, edge + 5), (m - half - 5, edge),
+            (0, edge)]
+
+
 def cut(w, h, c):
     """Rectangle with its two bottom corners cut at 45 degrees."""
     return [(0, 0), (w, 0), (w, h - c), (w - c, h), (c, h), (0, h - c)]
@@ -223,13 +236,13 @@ LAYOUTS = {
         outline=HEAD, logo=(45.15, 55.0, 14.0),
         back=(31.5, 62.8)),
     "duo": dict(
-        folder="duo_2_screens", W=FACE_W, H=35.6, shift=(6.3, 2.8),
+        folder="duo_2_screens", W=FACE_W, H=30.2 + NECK, shift=(6.3, 2.8),
         title="OLED DUO  1 socket, 2 screens", one_plug=True,
         mods=[("LEFT", *EYE_L, 1, False, 0), ("RIGHT", *EYE_R, 0, False, 0)],
         blocks=[(*under(*EYE_R), 0x70, True)],
         m3=[m3(*EYE_L), m3(*EYE_R, True)],
-        outline=cut(FACE_W, 35.6, 5.0),
-        logo=(15.2, 31.9, 9.0), words=(45.0, 31.7), back=EYE_R),
+        outline=neck(FACE_W, 30.2, 30.2 + NECK, 8.0),
+        logo=(FACE_W / 2, 34.0, 10.5), words=(FACE_W / 2, 40.4), back=EYE_R),
     "hands": dict(
         folder="robot_hands_5", W=106.8, H=66.4, shift=(6.3, 2.8),
         title="OLED ROBOT WITH HANDS  5 screens",

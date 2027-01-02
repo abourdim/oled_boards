@@ -40,7 +40,8 @@ ABOUT = {
     "robot8": "A whole robot head: eyebrows, eyes, cheeks, nose and mouth on "
               "eight screens, driven by two switch chips at 0x70 and 0x72.",
     "duo": "Turns any 4-pin OLED socket into two screens side by side: plug it "
-           "in where the single OLED was. Same channels as the older "
+           "in where the single OLED was. The plug is on a 20 mm neck, so the "
+           "screens stand clear of the parts around the socket. Same channels as the older "
            "dual_oled_riser, so its code still works.",
     "hands": "A robot with two eyes, a mouth and a screen in each hand: it can "
              "wave, count or play rock-paper-scissors. The face is on one "
@@ -253,7 +254,7 @@ screen to save weight.
 
 Set these when you order, as the Gerbers do not carry them:
 
-- **Thickness:** {"1.2 mm is the better choice for this board: it is stiffer. 1.0 mm works too" if name in ("macro", "robot8", "hands") else "1.0 mm, or 1.2 mm for a stiffer board"}.
+- **Thickness:** {"**1.6 mm**: the plug is at the end of a 20 mm neck, which needs the stiffness" if name == "duo" else "1.2 mm is the better choice for this board: it is stiffer. 1.0 mm works too" if name in ("macro", "robot8", "hands") else "1.0 mm, or 1.2 mm for a stiffer board"}.
 - **Look in the picture:** black solder mask, white silkscreen, ENIG (gold)
   finish. The window frames are bare copper; HASL makes them silver.
 

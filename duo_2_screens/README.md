@@ -8,7 +8,7 @@
 
 ![top](top.png)
 
-Turns any 4-pin OLED socket into two screens side by side: plug it in where the single OLED was. Same channels as the older dual_oled_riser, so its code still works.
+Turns any 4-pin OLED socket into two screens side by side: plug it in where the single OLED was. The plug is on a 20 mm neck, so the screens stand clear of the parts around the socket. Same channels as the older dual_oled_riser, so its code still works.
 
 
 
@@ -24,12 +24,12 @@ the switch, then draw on 0x3C as usual.
 
 ## Size and mounting
 
-**59.4 x 34.6 mm**, 1 mm thick, with a window milled behind every
+**59.4 x 49.2 mm**, 1 mm thick, with a window milled behind every
 screen to save weight.
 
 Set these when you order, as the Gerbers do not carry them:
 
-- **Thickness:** 1.0 mm, or 1.2 mm for a stiffer board.
+- **Thickness:** **1.6 mm**: the plug is at the end of a 20 mm neck, which needs the stiffness.
 - **Look in the picture:** black solder mask, white silkscreen, ENIG (gold)
   finish. The window frames are bare copper; HASL makes them silver.
 

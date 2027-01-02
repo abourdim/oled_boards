@@ -11,7 +11,7 @@
 A stand, a brain and a battery for every OLED board: an ESP32-C3 SuperMini, a
 LiPo on top with its charger (or an 18650 underneath), and two sockets the OLED
 boards stand in. Parts of the same function sit together in a printed, named
-outline. **100 x 77 mm**, 1.6 mm thick. Not built yet: read "Check before ordering".
+outline. **88 x 68 mm**, order it 1.2 mm thick (1.6 mm if you want it stiffer). Not built yet: read "Check before ordering".
 
 ## What is on it
 
@@ -33,7 +33,7 @@ outline. **100 x 77 mm**, 1.6 mm thick. Not built yet: read "Check before orderi
 Plug P1 goes in OLED, plug P2 in SENS. The board is centred either way. Here
 you **may fit both plugs**: the two sockets carry the same bus in the right
 order, and eight pins hold a tall board better than four. Screens look to the
-front, over the A and B keys.
+front, over the battery.
 
 ## Battery: read this first
 

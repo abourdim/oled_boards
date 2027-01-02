@@ -52,7 +52,7 @@ The newest screen boards, the robot with hands and the duo:
 | Macro pad | 119.6 x 43 | 7.3 g | better 1.2 mm: you press on it |
 | Robot head | 89.3 x 127 | 9.3 g | better 1.2 mm: long arms |
 | Robot with hands | 105.8 x 65.4 | 6.6 g | better 1.2 mm: wide arms |
-| Duo | 59.4 x 34.6 | 2.7 g | 1.0 mm |
+| Duo | 59.4 x 49.2 | 2.8 g | **1.6 mm**: the plug is on a 20 mm tongue |
 
 Weights are calculated for FR4 at 1.0 mm, without parts or screens.
 

@@ -37,14 +37,14 @@ DIR = os.path.join(HERE, FOLDER)
 BASE = os.path.join(DIR, "oled_" + NAME)
 PCB, SCH = BASE + ".kicad_pcb", BASE + ".kicad_sch"
 TITLE = "OLED BASE  ESP32-C3 + LiPo"
-W, H, CX = 100.0, 77.0, 50.0
-BX = 4.0                        # the power blocks at the back sit this far right
+W, H, CX = 88.0, 68.0, 44.0
+BX = 0.0                        # the power blocks at the back sit this far right
 OX, OY = 100.0, 100.0
-THICK = 1.6
-SOCKET_Y = 28.6                 # row of the two sockets the OLED boards stand in
-BATTERY = (23.5, 32.8, 76.5, 66.8)      # on top of the board, strapped down
-OUTLINE = [(5, 0), (W - 5, 0), (W, 5), (W, H - 6), (W - 6, H), (6, H),
-           (0, H - 6), (0, 5)]
+THICK = 1.2
+SOCKET_Y = 28.7                 # row of the two sockets the OLED boards stand in
+BATTERY = (18.2, 32.9, 69.8, 66.9)      # on top of the board, strapped down
+OUTLINE = [(5, 0), (W - 5, 0), (W, 5), (W, H - 3), (W - 3, H), (3, H),
+           (0, H - 3), (0, 5)]
 
 # ---- symbols drawn as boxes: (number, name, type), left then right ----------
 BOXES = {
@@ -169,7 +169,7 @@ conn("J2", "LiPo", PH2, 32.6, 6.8, 180, ["BAT_RAW", "BAT_N"], (40, 120),
      "C173752", "JST PH 2.0 mm, + is pin 1: check your battery's plug")
 conn("J3", "LiPo", (MPT, "Phoenix_MPT-0.5-2_Edge"), 40.3, 3.6, 180, ["BAT_RAW", "BAT_N"],
      (40, 140), "C5188442", "screw terminal, same as J2: use one of them")
-part("BT1", "18650", ("oled_boards", "BatteryHolder_18650_2in1"), CX - BX, 54.0,
+part("BT1", "18650", ("oled_boards", "BatteryHolder_18650_2in1"), CX - BX, 50.0,
      "back", {"1": "BAT_RAW", "2": "BAT_N"}, ("Device", "Battery_Cell"), (60, 130),
      "C5290175", "under the board: BH-18650-A1AJ006 or BH-18650-A1BJ033 "
      "(C49215505), instead of the LiPo")
@@ -234,32 +234,32 @@ for r in ("J4", "J5"):
     PARTS[r]["nets"] = {k: "3V3" if v == "VCC_" else v
                         for k, v in PARTS[r]["nets"].items()}
 # ---- outputs and ports -----------------------------------------------------------
-conn("J6", "POWER OUT", (MPT, "Phoenix_MPT-0.5-3_Edge"), 3.6, 37.0, 270,
+conn("J6", "POWER OUT", (MPT, "Phoenix_MPT-0.5-3_Edge"), 9.5, H - 3.6, 0,
      ["5V", "GND", "3V3"], (85, 250), "C557686", "screw terminal")
-conn("J7", "PORT 3V3", PH3, W - 6.8, 42.0, 90, ["GND", "3V3", "IO4"],
+conn("J7", "PORT 3V3", PH3, 6.8, 28.7, 270, ["GND", "3V3", "IO4"],
      (130, 250), "C157929", "JST PH: sensor, GPIO4")
-conn("J8", "PORT 5V", PH3, W - 6.8, 53.5, 90, ["GND", "5V", "IO10"],
+conn("J8", "PORT 5V", PH3, W - 6.8, 32.7, 90, ["GND", "5V", "IO10"],
      (130, 272), "C157929", "JST PH: servo or LED strip, GPIO10")
 conn("J9", "UART", ("Connector_PinHeader_2.54mm",
-                    "PinHeader_1x04_P2.54mm_Vertical"), 4.0, 51.0, 0,
+                    "PinHeader_1x04_P2.54mm_Vertical"), 71.5, H - 3.6, 90,
      ["GND", "3V3", "RX", "TX"], (175, 250), "C2337", "GPIO20 / GPIO21")
-for ref, lab, x, n, sx in (("SW3", "A", 20.0, "KEY_A", 220),
-                           ("SW4", "B", 80.0, "KEY_B", 250)):
-    part(ref, lab, TACT, x, 72.0, 0, {"1": n, "2": "GND"},
+for ref, lab, x, n, sx in (("SW3", "A", 7.0, "KEY_A", 220),
+                           ("SW4", "B", W - 7.0, "KEY_B", 250)):
+    part(ref, lab, TACT, x, 40.05, 0, {"1": n, "2": "GND"},
          ("Switch", "SW_Push"), (sx, 250), "C412375", "pressed = 0")
-res("R15", "1k", 32.2, 73.6, 0, "VBUS", "LED1", (275, 245))
-part("D2", "USB", ("LED_SMD", "LED_0805_2012Metric"), 36.0, 73.6, 180,
+res("R15", "1k", 2.6, 51.6, 90, "VBUS", "LED1", (275, 245))
+part("D2", "USB", ("LED_SMD", "LED_0805_2012Metric"), 2.6, 47.4, 270,
      {"1": "GND", "2": "LED1"}, ("Device", "LED"), (297, 245), "C7496834",
      "red: charging cable in")
-res("R16", "1k", 67.8, 73.6, 180, "3V3", "LED2", (325, 245))
-part("D3", "ON", ("LED_SMD", "LED_0805_2012Metric"), 64.0, 73.6, 0,
+res("R16", "1k", W - 2.6, 51.6, 90, "3V3", "LED2", (325, 245))
+part("D3", "ON", ("LED_SMD", "LED_0805_2012Metric"), W - 2.6, 47.4, 270,
      {"1": "GND", "2": "LED2"}, ("Device", "LED"), (347, 245), "C7496832",
      "green: the 3.3 V rail is on")
 
 POWER = ["VBUS", "VBAT", "VBOOST", "VSW", "5V", "LX", "BAT_RAW", "BAT_N",
          "PROT_D"]
-HOLES = [(4.8, 28.6), (W - 4.8, 28.6), (7.0, H - 6.0), (W - 7.0, H - 6.0)]
-SLOTS = [(19.3, 42.0, 21.7, 57.0), (78.3, 42.0, 80.7, 57.0)]
+HOLES = [(20.5, 29.4), (71.4, 29.4), (3.5, H - 4.0), (W - 3.5, H - 4.0)]
+SLOTS = [(14.3, 42.6, 16.5, 54.6), (71.5, 42.6, 73.7, 54.6)]
 mode = sys.argv[1] if len(sys.argv) > 1 else ""
 
 # ---- helpers shared with the other boards ------------------------------------------
@@ -400,13 +400,13 @@ FIRST_VIAS = [("BAT_N", 42.7, 9.5), ("BAT_N", 42.7, 10.5), ("BAT_N", 42.7, 11.5)
 FIRST = [(n, l_, w_, [(x + BX, y) for x, y in pts]) for n, l_, w_, pts in FIRST]
 FIRST_VIAS = [(n, x + BX, y) for n, x, y in FIRST_VIAS]
 # to the 18650 holder: + on the left, - on the right, seen from the front
-FIRST += [("BAT_N", "B", 1.5, [(46.7, 11.5), (46.7, 22.0), (CX, 25.3), (CX, 34.0),
-                               (56.0, 40.0), (84.0, 40.0), (86.0, 42.0),
-                               (86.0, 49.5)]),
-          ("BAT_RAW", "B", 1.5, [(36.5, 11.4), (36.5, 24.0), (20.5, 40.0),
-                                 (16.0, 40.0), (14.0, 42.0), (14.0, 49.5)])]
-FIRST += [("BAT_RAW", "F", 1.4, [(36.6, 6.8), (36.6, 11.4)])]
-FIRST_VIAS += [("BAT_RAW", 36.7, 10.4), ("BAT_RAW", 36.7, 11.3)]
+FIRST += [("BAT_N", "B", 1.5, [(42.7, 11.5), (42.7, 21.0), (CX, 22.3), (CX, 31.0),
+                               (53.0, 40.0), (78.0, 40.0), (80.0, 42.0),
+                               (80.0, 45.5)]),
+          ("BAT_RAW", "B", 1.5, [(32.5, 11.4), (32.5, 24.0), (16.5, 40.0),
+                                 (10.0, 40.0), (8.0, 42.0), (8.0, 45.5)]),
+          ("BAT_RAW", "F", 1.4, [(32.6, 6.8), (32.6, 11.4)])]
+FIRST_VIAS += [("BAT_RAW", 32.7, 10.4), ("BAT_RAW", 32.7, 11.3)]
 
 if mode == "finish":
     board = pcbnew.LoadBoard(PCB)
@@ -537,8 +537,8 @@ if mode == "build":
                           round(pcbnew.ToMM(q_.GetPosition().y) - OY, 2),
                           q_.GetNumber()) for q_ in fp.Pads())
             print("holder pads", at_)
-            assert at_ == [(14.0, 49.5, "1"), (15.0, 54.0, "1"),
-                           (85.0, 54.0, "2"), (86.0, 49.5, "2")], at_
+            assert at_ == [(8.0, 45.5, "1"), (9.0, 50.0, "1"),
+                           (79.0, 50.0, "2"), (80.0, 45.5, "2")], at_
         elif p["rot"]:
             fp.SetOrientationDegrees(p["rot"])
         for pad in fp.Pads():
