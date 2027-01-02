@@ -25,7 +25,15 @@ workshop stock.
 
 ![Eight boards, front and back, same scale](assets/boards.png)
 
-The newest one, the robot with hands:
+## The base board: ESP32-C3 + LiPo
+
+[base_c3_lipo](base_c3_lipo) is a stand for any of these boards: ESP32-C3
+SuperMini, LiPo with charger and protection (IP5306-I2C), JST and screw
+terminals, two keys.
+
+![Base board](base_c3_lipo/top.png)
+
+The newest screen board, the robot with hands:
 
 ![Robot with hands](robot_hands_5/top.png)
 
@@ -141,6 +149,7 @@ ESPHome configs, `launch.sh`): edit there, then run
 ./make_board.sh face3      # place, autoroute (Freerouting), pour GND, schematic, ERC, DRC
 ./export_all.sh            # Gerbers + renders for every board
 python3 make_readme.py     # per-board READMEs
+./make_base.sh             # the ESP32-C3 + LiPo base board
 ```
 
 `build_boards.py` holds every layout (`LAYOUTS`): add one there to make a new

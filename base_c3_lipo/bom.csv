@@ -1,0 +1,55 @@
+Ref,Value,Footprint,LCSC,Note
+J1,USB-C CHARGE,USB_C_TYPE-C-31-M-17_Edge,C283540,"charging only, 5 V"
+R1,5k1,R_0805_2012Metric,C27834,
+R2,5k1,R_0805_2012Metric,C27834,
+C1,10uF,C_0805_2012Metric,C386085,
+R3,2R,R_0805_2012Metric,C723591,damps the cable's ringing
+C2,10uF,C_0805_2012Metric,C386085,
+U2,IP5306-I2C,ESOP-8_IP5306,C488349,"INJOINIC IP5306-I2C, address 0x75 (not the plain IP5306)"
+L1,1uH,L_Taiyo-Yuden_NR-60xx,C135299,"SMNR6045-1R0M, 9.85 A saturation"
+R4,10k,R_0805_2012Metric,C2930231,
+SW2,KEY,SW_EVQP7C_Edge,C388883,"short press wakes the boost, double or long press stops it"
+R5,2k4,R_0805_2012Metric,C17526,
+R6,2k4,R_0805_2012Metric,C17526,
+C3,22uF,C_0805_2012Metric,C29277,
+C4,22uF,C_0805_2012Metric,C29277,
+C5,22uF,C_0805_2012Metric,C29277,
+J2,LiPo,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,C173752,"JST PH 2.0 mm, + is pin 1: check your battery's plug"
+J3,LiPo,Phoenix_MPT-0.5-2_Edge,C5188442,"screw terminal, same as J2: use one of them"
+Q1,AO3401A,SOT-23,C347476,blocks a battery plugged in backwards
+C6,22uF,C_0805_2012Metric,C29277,
+C7,10uF,C_0805_2012Metric,C386085,
+R7,2R,R_0805_2012Metric,C723591,
+C8,10uF,C_0805_2012Metric,C386085,
+Q2,FS8205A,TSSOP-8_4.4x3mm_P0.65mm,C16052,
+U3,DW01A,SOT-23-6,C351410,"over-charge, over-discharge and short-circuit protection"
+R8,100,R_0805_2012Metric,C17408,
+C9,100nF,C_0805_2012Metric,C314285,
+R9,1k,R_0805_2012Metric,C17513,
+R10,100k,R_0805_2012Metric,C149504,battery voltage / 2
+R11,100k,R_0805_2012Metric,C149504,
+C10,100nF,C_0805_2012Metric,C314285,
+SW1,ON/OFF,SK12D07VG4_Edge,C393937,slide switch
+Q3,AO3401A,SOT-23,C347476,load switch
+R12,100k,R_0805_2012Metric,C149504,
+D1,SK34,D_SMA,C174040,keeps the SuperMini's USB out of the boost
+C11,22uF,C_0805_2012Metric,C29277,
+U4,AP2112K-3.3,SOT-23-5,C51118,"3.3 V, 600 mA"
+C12,10uF,C_0805_2012Metric,C386085,
+C13,10uF,C_0805_2012Metric,C386085,
+C14,100nF,C_0805_2012Metric,C314285,
+U1,ESP32-C3_SuperMini,ESP32-C3_SuperMini,,on two 1x8 female headers (C429957)
+R13,4k7,R_0805_2012Metric,C17673,
+R14,4k7,R_0805_2012Metric,C17673,
+J4,OLED,PinSocket_1x04_P2.54mm_Vertical,C2718488,socket for plug P1 of an OLED board
+J5,SENS,PinSocket_1x04_P2.54mm_Vertical,C2718488,"socket for plug P2, or a VL53L0X / GY-521 style sensor"
+J6,POWER OUT,Phoenix_MPT-0.5-3_Edge,C557686,screw terminal
+J7,PORT 3V3,JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,C157929,"JST PH: sensor, GPIO4"
+J8,PORT 5V,JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,C157929,"JST PH: servo or LED strip, GPIO10"
+J9,UART,PinHeader_1x04_P2.54mm_Vertical,C2337,GPIO20 / GPIO21
+SW3,A,SW_SPST_Omron_B3FS-100xP,C412375,pressed = 0
+SW4,B,SW_SPST_Omron_B3FS-100xP,C412375,pressed = 0
+R15,1k,R_0805_2012Metric,C17513,
+D2,USB,LED_0805_2012Metric,C7496834,red: charging cable in
+R16,1k,R_0805_2012Metric,C17513,
+D3,ON,LED_0805_2012Metric,C7496832,green: the 3.3 V rail is on
